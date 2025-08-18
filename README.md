@@ -1,43 +1,43 @@
 # AI-Chabox-FE
 
-## Phát triển với Docker Compose
+## Development with Docker Compose
 
-### 1. Khởi động môi trường phát triển
+### 1. Start the development environment
 
-Chạy lệnh sau để build và khởi động container ở chế độ nền:
+Run the following command to build and start the container in detached mode:
 
 ```powershell
 docker compose up -d
 ```
 
-- Ứng dụng Next.js sẽ chạy ở port 3000 (http://localhost:3000).
-- Mã nguồn được đồng bộ giữa máy host và container qua volume.
+- The Next.js application will run on port 3000 (http://localhost:3000).
+- Source code is synchronized between the host and the container via volume.
 
-### 2. Theo dõi và tự động đồng bộ/thực thi khi thay đổi mã nguồn
+### 2. Watch and automatically sync/rebuild on source code changes
 
-Sử dụng lệnh sau để theo dõi thay đổi file và thực hiện các hành động (sync, rebuild) đã cấu hình trong `docker-compose.yml`:
+Use the following command to watch for file changes and perform actions (sync, rebuild) as configured in `docker-compose.yml`:
 
 ```powershell
 docker compose watch --no-up
 ```
 
-- Khi bạn thay đổi file trong thư mục dự án, Docker Compose sẽ tự động đồng bộ hoặc rebuild container theo cấu hình `develop.watch`.
-- Lệnh này không tự khởi động container, chỉ theo dõi và thực thi các hành động khi có thay đổi.
+- When you change files in the project directory, Docker Compose will automatically sync or rebuild the container according to the `develop.watch` configuration.
+- This command does not start the container, it only watches and performs actions when changes occur.
 
-### 3. Dừng môi trường phát triển
+### 3. Stop the development environment
 
 ```powershell
 docker compose down
 ```
 
-## Lưu ý
+## Notes
 
-- Đảm bảo Docker Desktop và Docker Compose phiên bản >= 2.20 để sử dụng tính năng `develop.watch`.
-- Nếu gặp lỗi quyền hoặc không đồng bộ, kiểm tra lại cấu hình volume trong `docker-compose.yml` và quyền thư mục dự án.
+- Make sure Docker Desktop and Docker Compose version >= 2.20 to use the `develop.watch` feature.
+- If you encounter permission or sync issues, check the volume configuration in `docker-compose.yml` and the project directory permissions.
 
 ---
 
-**Tài liệu tham khảo:**
+**References:**
 
 - [Docker Compose Develop](https://docs.docker.com/compose/compose-file/develop/)
 - [Next.js Development with Docker](https://nextjs.org/docs/deployment#docker)
