@@ -1,28 +1,19 @@
-"use client"
-import api from "@/lib/api";
-import Image from "next/image";
-import { useEffect } from "react";
+"use client";
+import MyButton from "@components/MyButton";
+import RootLayout from "@/app/layouts/layout";
+import "@styles/home.css";
 
 export default function Home() {
-  useEffect(()=>{
+  const handleClick = () => {
+    alert("Button clicked!");
+  };
 
-    (async ()=>{
-      console.log("API_PUBLIC_URL:", process.env.NEXT_PUBLIC_API_URL);
-      console.log('Fetching data from API...');
-      const data = await api.get("/");
-      console.log('Data fetched successfully:', data);
-    })();
-
-    (async ()=>{
-      console.log("API_PUBLIC_URL:", process.env.NEXT_PUBLIC_API_URL);
-      console.log('Fetching data from API...');
-      const data = await api.get("/health");
-      console.log('Data fetched successfully:', data);
-    })();
-  },[])
   return (
-    <>
-      <h1 className="text-4xl font-bold">Xarenhezo alo</h1>
-    </>
+    <RootLayout>
+      <div className="p-6">
+        <h1 className="text-2xl font-bold">Hello Next.js</h1>
+        <MyButton label="Click me" onClick={() => handleClick()} />
+      </div>
+    </RootLayout>
   );
 }
