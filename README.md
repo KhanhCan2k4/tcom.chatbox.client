@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI-Chabox-FE
 
-## Getting Started
+## Phát triển với Docker Compose
 
-First, run the development server:
+### 1. Khởi động môi trường phát triển
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Chạy lệnh sau để build và khởi động container ở chế độ nền:
+
+```powershell
+docker compose up -d
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Ứng dụng Next.js sẽ chạy ở port 3000 (http://localhost:3000).
+- Mã nguồn được đồng bộ giữa máy host và container qua volume.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Theo dõi và tự động đồng bộ/thực thi khi thay đổi mã nguồn
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Sử dụng lệnh sau để theo dõi thay đổi file và thực hiện các hành động (sync, rebuild) đã cấu hình trong `docker-compose.yml`:
 
-## Learn More
+```powershell
+docker compose watch --no-up
+```
 
-To learn more about Next.js, take a look at the following resources:
+- Khi bạn thay đổi file trong thư mục dự án, Docker Compose sẽ tự động đồng bộ hoặc rebuild container theo cấu hình `develop.watch`.
+- Lệnh này không tự khởi động container, chỉ theo dõi và thực thi các hành động khi có thay đổi.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3. Dừng môi trường phát triển
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```powershell
+docker compose down
+```
 
-## Deploy on Vercel
+## Lưu ý
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Đảm bảo Docker Desktop và Docker Compose phiên bản >= 2.20 để sử dụng tính năng `develop.watch`.
+- Nếu gặp lỗi quyền hoặc không đồng bộ, kiểm tra lại cấu hình volume trong `docker-compose.yml` và quyền thư mục dự án.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+**Tài liệu tham khảo:**
+
+- [Docker Compose Develop](https://docs.docker.com/compose/compose-file/develop/)
+- [Next.js Development with Docker](https://nextjs.org/docs/deployment#docker)
