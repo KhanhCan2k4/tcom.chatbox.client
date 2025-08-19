@@ -1,7 +1,7 @@
 import { Metadata } from "next";
-import UserLayout from "@app/layouts/user-layout";
-import Chat from "@/app/views/chat/view";
-import "@/app/styles/home.css";
+import Layout from "@/app/layout";
+import Chat from "@/views/chat/view";
+import "@styles/home.css";
 
 export const metadata: Metadata = {
   title: "Home | Chabox",
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function ChatHome() {
   return (
-    <UserLayout>
+    <Layout>
       <Chat />
-    </UserLayout>
+    </Layout>
   );
 }

@@ -22,10 +22,10 @@
       "@/*": ["./src/*"],
       "@app/*": ["./src/app/*"],
       "@assets/*": ["./public/assets/*"],
-      "@components/*": ["./src/app/components/*"],
-      "@styles/*": ["./src/app/styles/*"],
-      "@views/*": ["./src/app/views/*"],
-      "@lib/*": ["./src/app/lib/*"]
+      "@components/*": ["./src/components/*"],
+      "@styles/*": ["./src/styles/*"],
+      "@views/*": ["./src/views/*"],
+      "@lib/*": ["./src/lib/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

@@ -12,6 +12,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const metadata: Metadata = {
+  title: "Chabox",
+  description: "An AI-powered English assistant supporting.",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
