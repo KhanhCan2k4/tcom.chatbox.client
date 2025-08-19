@@ -1,11 +1,11 @@
 import React from "react";
 
-type ButtonProps = {
+type ClickButtonProps = {
   label: string;
   onClick?: () => void;
 };
 
-export default function Button({ label, onClick }: ButtonProps) {
+export default function ClickButton({ label, onClick }: ClickButtonProps) {
   return (
     <button
       onClick={onClick}

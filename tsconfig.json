@@ -20,10 +20,11 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@app/*": ["./app/*"],
+      "@app/*": ["./src/app/*"],
       "@assets/*": ["./public/assets/*"],
       "@components/*": ["./src/app/components/*"],
       "@styles/*": ["./src/app/styles/*"],
+      "@views/*": ["./src/app/views/*"],
       "@lib/*": ["./src/app/lib/*"]
     }
   },
