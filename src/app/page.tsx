@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "An AI-powered English assistant supporting.",
 };
 
-export default function ChatHome() {
+export default function Home() {
   return (
     <Layout>
       <Chat />
