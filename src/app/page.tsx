@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import Layout from "@/app/layout";
 import Chat from "@/views/chat/view";
 import "@styles/home.css";
 
@@ -10,8 +9,6 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <Layout>
       <Chat />
-    </Layout>
   );
 }
