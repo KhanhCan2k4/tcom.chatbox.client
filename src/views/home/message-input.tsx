@@ -16,7 +16,7 @@ export default function QuestionInput({ placeholder, onSend }: TMessageInputProp
   };
 
   const handleSend = () => {
-    if (!value.trim()) return;
+    if (!value) return;
     if (onSend) onSend(value);
     setValue("");
   };
@@ -25,6 +25,7 @@ export default function QuestionInput({ placeholder, onSend }: TMessageInputProp
     if (e.key === "Enter") {
       e.preventDefault();
       handleSend();
+      setValue("");
     }
   };
 
@@ -39,9 +40,13 @@ export default function QuestionInput({ placeholder, onSend }: TMessageInputProp
   useEffect(adjustHeight, [value]);
 
   return (
-    <div className="flex flex-col items-end gap-3 bg-white dark:bg-[#303030] py-3 px-4 rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-[70%]">
+    <div
+      onClick={() => textbox.current?.focus()}
+      className="relative flex flex-col items-end gap-3 bg-background py-3 px-4 rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-[90%] md:w-[80%]"
+    >
       <textarea
         ref={textbox}
+        value={value}
         placeholder={placeholder}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
@@ -49,7 +54,7 @@ export default function QuestionInput({ placeholder, onSend }: TMessageInputProp
       />
       <button
         onClick={handleSend}
-        className="rounded-full p-2.5 cursor-pointer bg-black drak:bg-white"
+        className="rounded-full p-2.5 cursor-pointer bg-black dark:bg-white"
       >
         <FaArrowUp className="text-white dark:text-black" />
       </button>
