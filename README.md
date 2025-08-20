@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI-Chabox-FE
 
-## Getting Started
+## Development with Docker Compose
 
-First, run the development server:
+### 1. Start the development environment
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Run the following command to build and start the container in detached mode:
+
+```powershell
+docker compose up -d
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- The Next.js application will run on port 3000 (http://localhost:3000).
+- Source code is synchronized between the host and the container via volume.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Watch and automatically sync/rebuild on source code changes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Use the following command to watch for file changes and perform actions (sync, rebuild) as configured in `docker-compose.yml`:
 
-## Learn More
+```powershell
+docker compose watch --no-up
+```
 
-To learn more about Next.js, take a look at the following resources:
+- When you change files in the project directory, Docker Compose will automatically sync or rebuild the container according to the `develop.watch` configuration.
+- This command does not start the container, it only watches and performs actions when changes occur.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 3. Stop the development environment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```powershell
+docker compose down
+```
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Make sure Docker Desktop and Docker Compose version >= 2.20 to use the `develop.watch` feature.
+- If you encounter permission or sync issues, check the volume configuration in `docker-compose.yml` and the project directory permissions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+**References:**
+
+- [Docker Compose Develop](https://docs.docker.com/compose/compose-file/develop/)
+- [Next.js Development with Docker](https://nextjs.org/docs/deployment#docker)

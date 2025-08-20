@@ -1,0 +1,15 @@
+version: '3.9'
+services:
+  ai-chabox-fe:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    ports:
+      - "${APP_PORT}:${CONTAINER_PORT}"
+    env_file:
+      - .env
+    user: "0:0"
+    volumes:
+      - ./:/app
+      - /app/node_modules
+      - ./.next:/app/.next
