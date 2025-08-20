@@ -1,8 +1,8 @@
 "use client";
-import UserMessage from "@/components/UserMessage";
 import MessageInput from "@/views/home/message-input";
 import { useEffect, useRef, useState } from "react";
 import Header from "@/views/home/header";
+import ChatMessage from "@/components/chat-message";
 
 export default function HomeView() {
   const [messages, setMessages] = useState<string[]>([]);
@@ -21,25 +21,19 @@ export default function HomeView() {
 
   return (
     <div>
-      {/* Header */}
       <Header />
-
       <div className="flex flex-col items-center justify-center w-full">
-        {/* Message Container */}
         {hasMessages && (
           <div
             ref={containerRef}
             className="mx-auto overflow-y-auto pt-12 pb-36 w-[90%] md:w-[80%]"
           >
             {messages.map((msg, index) => (
-              <UserMessage key={index} label={msg} />
+              <ChatMessage key={index} label={msg} role="user" />
             ))}
-
             <div ref={bottomRef} />
           </div>
         )}
-
-        {/* Message Input */}
         <div
           className={`flex flex-col items-center justify-center w-full fixed  ${hasMessages ? " bottom-0 z-10 right-0 left-0 mx-auto" : "inset-0  "
             }`}
