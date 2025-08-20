@@ -6,7 +6,11 @@ const nextConfig: NextConfig = {
   output:"export",
   env:{
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL
-  }
+  },
+   images: {
+    unoptimized: true, // tắt tối ưu hóa ảnh
+  },
 };
+
 
 export default nextConfig;

@@ -115,7 +115,7 @@ export default function HistoryView() {
     alert(`Đã nhấn nút: ${msg}`);
   };
   return (
-    <div className="bg-black flex flex-col h-screen">
+    <div className="bg-black flex flex-col h-screen sticky left-0 top-0">
       <div className="menu px-2 py-1">
         <div className="logo pt-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5">
           <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
