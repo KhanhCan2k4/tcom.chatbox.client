@@ -30,7 +30,7 @@ export default function QuestionInput({ placeholder, onSend }: MessageInputProps
   };
 
   return (
-    <div className="flex gap-5 bg-[#303030] py-3 px-4 rounded-full border border-gray-300/20 w-[80%]">
+    <div className="flex gap-5 dark:bg-[#303030] py-3 px-4 rounded-full border border-gray-300/20 w-[80%]">
       <input
         type="text"
         placeholder={placeholder}
