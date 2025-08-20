@@ -1,5 +1,5 @@
 import Icons from "@/constants/icons";
-import Button from "@/components/Buttton";
+import Button from "@/components/button";
 
 export default function NotFound() {
   return (

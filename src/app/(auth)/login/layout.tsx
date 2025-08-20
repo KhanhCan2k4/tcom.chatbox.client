@@ -1,4 +1,4 @@
-import Button from "@/components/Buttton";
+import Button from "@/components/button";
 import Icons from "@/constants/icons";
 import React from "react";
 
