@@ -20,7 +20,7 @@ export default function Button({
 
   const variants: Record<string, string> = {
     default:
-      "px-8 py-3 border border-gray-300 bg-white text-gray-800 hover:bg-gray-50 ark:bg-transparent dark:text-white dark:border-gray-600 dark:hover:bg-gray-800",
+      "px-8 py-3 border border-gray-300 bg-white text-gray-800 hover:bg-gray-50 dark:bg-transparent dark:text-white dark:border-gray-600 dark:hover:bg-gray-800",
     pill:
       "w-full px-8 py-3 bg-black text-white hover:opacity-90",
     circle:
