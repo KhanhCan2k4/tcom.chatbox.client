@@ -5,17 +5,11 @@ services:
       context: .
       dockerfile: Dockerfile.dev
     ports:
-      - "3000:3000"
+      - "${APP_PORT}:${CONTAINER_PORT}"
+    env_file:
+      - .env
+    user: "0:0"
     volumes:
+      - ./:/app
       - /app/node_modules
-    develop:
-      watch:
-        # Sync source code for live reload
-        - action: sync
-          path: ./src
-          target: /app/src
-          ignore:
-            - node_modules/
-        # # Rebuild when package.json changes
-        - action: rebuild
-          path: package.json
+      - ./.next:/app/.next

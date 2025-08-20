@@ -5,8 +5,8 @@ FROM node:${NODE_VERSION} AS base
 # Set working directory inside the container
 WORKDIR /app
 
-# Copy package.json and package-lock.json first for caching
-COPY package.json package-lock.json ./
+# Copy package.json first for caching
+COPY package.json ./
 
 # Ensure the correct permissions for the non-root user
 RUN chown -R node:node /app
@@ -14,15 +14,21 @@ RUN chown -R node:node /app
 # Switch to the node user BEFORE installing dependencies
 USER node
 
-# Install dependencies (including devDependencies for development)
-# RUN npm install --no-audit
-RUN npm i --no-audit
+# RUN npm install
+RUN npm i
 
 # Copy the entire project (after dependencies for better caching)
 COPY --chown=node:node . .
 
-# Expose Next.js default port
-EXPOSE 3000
 
-# Default command to start the Next.js development server
-CMD ["npm", "run", "dev"]
+# production
+FROM base AS production
+
+# Install only production dependencies
+RUN npm ci --omit=dev
+
+# Build the Next.js application
+RUN npm run build
+
+# Start the application
+CMD ["npm", "start"]
