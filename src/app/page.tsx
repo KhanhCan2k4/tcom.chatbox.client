@@ -1,19 +1,14 @@
-"use client";
-import MyButton from "@components/MyButton";
-import RootLayout from "@/app/layouts/layout";
+import { Metadata } from "next";
+import Chat from "@/views/chat/view";
 import "@styles/home.css";
 
-export default function Home() {
-  const handleClick = () => {
-    alert("Button clicked!");
-  };
+export const metadata: Metadata = {
+  title: "Home | Chabox",
+  description: "An AI-powered English assistant supporting.",
+};
 
+export default function Home() {
   return (
-    <RootLayout>
-      <div className="p-6">
-        <h1 className="text-2xl font-bold">Hello Next.js</h1>
-        <MyButton label="Click me" onClick={() => handleClick()} />
-      </div>
-    </RootLayout>
+      <Chat />
   );
 }
