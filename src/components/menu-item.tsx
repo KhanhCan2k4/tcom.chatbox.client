@@ -11,7 +11,7 @@ export default function MenuItem({ icon, name, onClick }: MenuItemProps) {
   return (
     <ul className="p-0">
       <li
-        className={`flex items-center w-full h-[40px] px-1 text-left rounded-lg 
+        className={`flex items-center w-full h-12  text-left rounded-lg 
           whitespace-nowrap overflow-hidden overflow-ellipsis
           transition-colors duration-150 ease-in-out
           bg-black text-white
