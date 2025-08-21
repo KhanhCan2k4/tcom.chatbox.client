@@ -4,8 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Header from "@/views/home/header";
 import ChatMessage from "@/components/chat-message";
 import HistoryView from "../history";
+import { Message } from "@/types/message";
 
-export default function HomeView() {
+type THomeViewProps = {
+  messagesList?: Message[];
+};
+
+export default function HomeView({ messagesList }: THomeViewProps) {
   const [messages, setMessages] = useState<string[]>([]);
   const containerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -28,22 +33,24 @@ export default function HomeView() {
       <div className="col-span-8 relative">
         <Header />
         <div className="flex flex-col items-center justify-center w-full">
-          {hasMessages && (
-            <div
-              ref={containerRef}
-              className=" mx-auto overflow-y-auto pt-12 pb-36 w-[90%] md:w-[80%] min-h-[calc(100vh-12rem)]"
-            >
-              {messages.map((msg, index) => (
-                <ChatMessage key={index} label={msg} role="user" />
-              ))}
-              <div ref={bottomRef} />
-            </div>
-          )}
           <div
-            className={`flex flex-col items-center justify-center w-full ${hasMessages
-              ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
-              : "absolute inset-0 flex justify-center"
-              }`}
+            ref={containerRef}
+            className=" mx-auto overflow-y-auto pt-12 pb-36 w-[90%] md:w-[80%] min-h-[calc(100vh-12rem)]"
+          >
+            {/* {messagesList && messagesList.map((msg, index) => (
+              <ChatMessage key={index} label={msg.content} role={msg.type} />
+            ))} */}
+            {messages.map((msg, index) => (
+              <ChatMessage key={index} label={msg} role="user" />
+            ))}
+            <div ref={bottomRef} />
+          </div>
+          <div
+            className={`flex flex-col items-center justify-center w-full ${
+              hasMessages
+                ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
+                : "absolute inset-0 flex justify-center"
+            }`}
           >
             {!hasMessages && <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>}
             <MessageInput placeholder="Ask me something..." onSend={handleSend} />

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import Icons from "@/constants/icons";
-
 type TMessageInputProps = {
   placeholder: string;
   onSend?: (value: string) => void;
