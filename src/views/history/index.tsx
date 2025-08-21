@@ -32,8 +32,8 @@ const SearchModal = ({ onClose }: { onClose: () => void }) => {
   return (
     <div
       ref={modalRef}
-      className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2
-             bg-black not-first-of-type:border border-gray-600 shadow-lg rounded-lg w-220 p-4 z-50"
+      className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
+           bg-black border border-gray-600 shadow-lg rounded-lg w-220 p-4 z-50"
     >
       <button onClick={onClose} className="absolute top-2 right-2 text-white text-2xl">
         <IoIosCloseCircle />
@@ -115,7 +115,7 @@ export default function HistoryView() {
     alert(`Đã nhấn nút: ${msg}`);
   };
   return (
-    <div className="bg-black flex flex-col h-screen sticky left-0 top-0">
+    <div className="bg-black flex flex-col h-screen sticky left-0 top-0 z-100">
       <div className="menu px-2 py-1">
         <div className="logo pt-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5">
           <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
@@ -216,19 +216,20 @@ export default function HistoryView() {
         </div>
       </div>
       <div className="profile h-[60px] border-t border-gray-600 flex items-center px-2">
-        <li
-          className={`flex items-center w-full h-full px-2.5 text-left 
-        whitespace-nowrap overflow-hidden overflow-ellipsis
-        transition-colors duration-150 ease-in-out
-        bg-black text-white
-        hover:bg-gray-300/80 hover:text-gray-900 hover:shadow-md`}
-        >
+      <li
+  className={`flex items-center w-full  px-2.5 text-left 
+    whitespace-nowrap overflow-hidden overflow-ellipsis
+    transition-colors duration-150 ease-in-out rounded-2xl
+    bg-black text-white
+    hover:bg-gray-500 hover:text-gray-900 hover:shadow-md
+    mt-1`} 
+>
           <span className="flex-shrink-0 h-full aspect-square rounded-full overflow-hidden flex items-center justify-center">
             <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
           </span>
           <div className="flex flex-col justify-center ml-2 w-4/5 h-full">
-            <span className="font-bold">ABC</span>
-            <span className="text-sm text-gray-400 hover:text-gray-800">online</span>
+            <span className="font-bold">Doraemon</span>
+            <span className="text-sm hover:text-gray-800">online</span>
           </div>
         </li>
       </div>
