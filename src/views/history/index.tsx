@@ -13,10 +13,20 @@ import { IoIosCloseCircle } from "react-icons/io";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import { FaShare } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
-
+const historyList = [
+  "kết quả tìm kiếm 1 test độ dài của slidebar bên phải",
+  "kết quả tìm kiếm 2",
+  "kết quả tìm kiếm 3",
+  "kết quả tìm kiếm 4",
+  "kết quả tìm kiếm 5",
+];
+const menuOpenMoreItems = [
+  { icon: <MdDriveFileRenameOutline />, name: "Rename" },
+  { icon: <MdDelete />, name: "Delete" },
+  { icon: <FaShare />, name: "Share" },
+];
 const SearchModal = ({ onClose }: { onClose: () => void }) => {
   const modalRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
@@ -28,17 +38,18 @@ const SearchModal = ({ onClose }: { onClose: () => void }) => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [onClose]);
-
   return (
     <div
       ref={modalRef}
-      className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2
-             bg-black not-first-of-type:border border-gray-600 shadow-lg rounded-lg w-220 p-4 z-50"
+      className="fixed left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2
+           bg-black border border-gray-600 shadow-lg rounded-lg w-220 p-4 z-50"
     >
-      <button onClick={onClose} className="absolute top-2 right-2 text-white text-2xl">
-        <IoIosCloseCircle />
-      </button>
-      <h2 className="font-bold text-white mb-3">Search Conversation</h2>
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="font-bold text-white">Search Conversation</h2>
+        <button onClick={onClose} className="text-white text-2xl">
+          <IoIosCloseCircle />
+        </button>
+      </div>
       <div className="relative w-full mb-2">
         <input
           type="text"
@@ -60,21 +71,15 @@ const SearchModal = ({ onClose }: { onClose: () => void }) => {
             <Image src={logo} alt="logo" className="rounded-full object-contain" />
           </div>
         </div>
-        <HistoryItem title="ket qua tim kiem 1" />
-        <HistoryItem title="ket qua tim kiem 2" />
-        <HistoryItem title="ket qua tim kiem 3" />
-        <HistoryItem title="ket qua tim kiem 4" />
-        <HistoryItem title="ket qua tim kiem 5" />
-        <HistoryItem title="ket qua tim kiem 6" />
-        <HistoryItem title="ket qua tim kiem 7" />
-        <HistoryItem title="ket qua tim kiem" />
-        <HistoryItem title="ket qua tim kiem" />
-        <HistoryItem title="ket qua tim kiem" />
+        <div>
+          {historyList.map((title, index) => (
+            <HistoryItem key={index} title={title} />
+          ))}
+        </div>
       </div>
     </div>
   );
 };
-
 const MoreModal = ({
   onClose,
   position,
@@ -83,7 +88,6 @@ const MoreModal = ({
   position: { x: number; y: number };
 }) => {
   const modalRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
@@ -97,138 +101,92 @@ const MoreModal = ({
     <div
       ref={modalRef}
       style={{ top: position.y, left: position.x }}
-      className="absolute bg-gray-800 shadow-lg rounded-lg w-40 p-0.5 z-50 space-y-0.5"
+      className="absolute bg-gray-800 shadow-lg rounded-lg w-40 p-1 z-50 space-y-1"
     >
-      <MenuItem icon={<MdDriveFileRenameOutline />} name="Rename"></MenuItem>
-      <MenuItem icon={<MdDelete />} name="Delete"></MenuItem>
-      <MenuItem icon={<FaShare />} name="share"></MenuItem>
+      <div className="menu-list">
+        {menuOpenMoreItems.map((item, index) => (
+          <MenuItem key={index} icon={item.icon} name={item.name} />
+        ))}
+      </div>
     </div>
   );
 };
-
 export default function HistoryView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
-
   const handleClick = (msg: string) => {
     alert(`Đã nhấn nút: ${msg}`);
   };
+  const menuItems = [
+    {
+      icon: <FaQuestionCircle />,
+      name: "About Us",
+      onClick: () => handleClick("About us"),
+    },
+    {
+      icon: <TbMessageChatbotFilled />,
+      name: "New Chat With TCOM",
+      onClick: () => handleClick("TbMessageChatbotFilled"),
+    },
+    {
+      icon: <FaHistory />,
+      name: "Search Conversation",
+      onClick: () => setIsModalOpen(true),
+    },
+    {
+      icon: <BsFillPeopleFill />,
+      name: "Chat With Others",
+      onClick: () => handleClick("Chat With Others"),
+    },
+  ];
   return (
-    <div className="bg-black flex flex-col h-screen sticky left-0 top-0">
+    <div className="bg-black flex flex-col h-screen sticky left-0 top-0 z-100">
       <div className="menu px-2 py-1">
-        <div className="logo pt-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5">
+        <div className="logo pt-1 ml-2  w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5">
           <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
           <span className="flex-1 text-left font-bold">AskTcom</span>
         </div>
-
-        <div className="ListItem space-y-0.5 p-1">
-          <MenuItem
-            icon={<FaQuestionCircle />}
-            name="About Us"
-            onClick={() => handleClick("About us")}
-          />
-          <MenuItem
-            icon={<TbMessageChatbotFilled />}
-            name="New Chat With TCOM"
-            onClick={() => handleClick("TbMessageChatbotFilled")}
-          />
-          <MenuItem
-            icon={<FaHistory />}
-            name="Search Conversation"
-            onClick={() => setIsModalOpen(true)}
-          />
-          <MenuItem
-            icon={<BsFillPeopleFill />}
-            name="Chat With Others"
-            onClick={() => handleClick("Chat With Others")}
-          />
+        <div className="ListItem space-y-0.5 ">
+          {menuItems.map((item, index) => (
+            <MenuItem key={index} icon={item.icon} name={item.name} onClick={item.onClick} />
+          ))}
         </div>
       </div>
       <div className="history flex-1 overflow-y-auto px-2 py-1">
         <div className="name pt-1 w-full h-[5%] rounded-lg flex items-center gap-2 px-2 py-0.5">
-          <span className="flex-1 text-left font-bold">Chat History</span>
+          <span className="flex-1 text-left font-bold ml-2">Chat History</span>
         </div>
-        <div className="listItem overflow-y-auto max-h-[95%]  ">
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
+        <div className="listItem overflow-y-auto max-h-[95%] ml-2 ">
+          {historyList.map((title, index) => (
+            <HistoryItem
+              key={index}
+              title={title}
+              onClick={() => handleClick(`Chat item ${index + 1} clicked`)}
+              onMore={(event) => {
+                const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+                setMorePosition({ x: rect.right + 5, y: rect.top });
+                setIsMoreOpen(true);
+              }}
+            />
+          ))}
         </div>
       </div>
       <div className="profile h-[60px] border-t border-gray-600 flex items-center px-2">
         <li
-          className={`flex items-center w-full h-full px-2.5 text-left 
-        whitespace-nowrap overflow-hidden overflow-ellipsis
-        transition-colors duration-150 ease-in-out
-        bg-black text-white
-        hover:bg-gray-300/80 hover:text-gray-900 hover:shadow-md`}
+          className={`flex items-center w-full  px-2.5 text-left 
+    whitespace-nowrap overflow-hidden overflow-ellipsis
+    transition-colors duration-150 ease-in-out rounded-2xl
+    bg-black text-white
+    hover:bg-gray-500 hover:text-gray-900 hover:shadow-md
+    mt-1`}
         >
           <span className="flex-shrink-0 h-full aspect-square rounded-full overflow-hidden flex items-center justify-center">
             <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
           </span>
           <div className="flex flex-col justify-center ml-2 w-4/5 h-full">
-            <span className="font-bold">ABC</span>
-            <span className="text-sm text-gray-400 hover:text-gray-800">online</span>
+            <span className="font-bold">Doraemon</span>
+            <span className="text-sm hover:text-gray-800">online</span>
           </div>
         </li>
       </div>
