@@ -97,7 +97,7 @@ const MoreModal = ({
     <div
       ref={modalRef}
       style={{ top: position.y, left: position.x }}
-      className="absolute bg-gray-800 shadow-lg rounded-lg w-40 p-1 z-50 space-y-1"
+      className="absolute bg-gray-800 shadow-lg rounded-lg w-40 p-1 z-50 "
     >
       <MenuItem icon={<MdDriveFileRenameOutline />} name="Rename"></MenuItem>
       <MenuItem icon={<MdDelete />} name="Delete"></MenuItem>
