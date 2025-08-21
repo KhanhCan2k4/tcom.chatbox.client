@@ -90,8 +90,6 @@ export default function useIndexedDB<T>(storeName: string) {
       for (const key of keys) {
         value = await store.get(key);
 
-        console.log(key, value);
-
         if (
           value &&
           Object.entries(query).every(([key, val]) => (value?._data as any)[key] === val)
