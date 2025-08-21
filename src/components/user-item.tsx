@@ -22,12 +22,9 @@ export default function UserItem({ avatar, name, status }: Item) {
       <div className="flex flex-col justify-center ml-2 w-4/5 h-full">
         <span className="font-bold">{name}</span>
         {status && (
-          <span className="text-sm text-bla hover:text-gray-800">{status}</span>
+          <span className="text-sm text-gray-400 hover:text-gray-800">{status}</span>
         )}
       </div>
     </li>
   );
 }
-
-
-

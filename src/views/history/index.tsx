@@ -67,9 +67,9 @@ const SearchModal = ({ onClose }: { onClose: () => void }) => {
         <HistoryItem title="ket qua tim kiem 5" />
         <HistoryItem title="ket qua tim kiem 6" />
         <HistoryItem title="ket qua tim kiem 7" />
-        <HistoryItem title="ket qua tim kiem" />
-        <HistoryItem title="ket qua tim kiem" />
-        <HistoryItem title="ket qua tim kiem" />
+        <HistoryItem title="ket qua tim kiem 8" />
+        <HistoryItem title="ket qua tim kiem 9" />
+        <HistoryItem title="ket qua tim kiem 10" />
       </div>
     </div>
   );
@@ -151,7 +151,7 @@ export default function HistoryView() {
         </div>
         <div className="listItem overflow-y-auto max-h-[95%]  ">
           <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
+            title="this is history chat 01 so long to test limmit "
             onClick={() => handleClick("Chat item clicked")}
             onMore={(event) => {
               const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
@@ -160,52 +160,7 @@ export default function HistoryView() {
             }}
           />
           <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
-            onClick={() => handleClick("Chat item clicked")}
-            onMore={(event) => {
-              const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-              setMorePosition({ x: rect.right + 5, y: rect.top });
-              setIsMoreOpen(true);
-            }}
-          />
-          <HistoryItem
-            title="Đây là nội  nacbacsacsac ácbjashcjkascjbsajhcbasjkcnkajsncjkascjasncas..."
+            title="this is histoy chat 02 "
             onClick={() => handleClick("Chat item clicked")}
             onMore={(event) => {
               const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
@@ -216,14 +171,14 @@ export default function HistoryView() {
         </div>
       </div>
       <div className="profile h-[60px] border-t border-gray-600 flex items-center px-2">
-      <li
-  className={`flex items-center w-full  px-2.5 text-left 
+        <li
+          className={`flex items-center w-full  px-2.5 text-left 
     whitespace-nowrap overflow-hidden overflow-ellipsis
     transition-colors duration-150 ease-in-out rounded-2xl
     bg-black text-white
     hover:bg-gray-500 hover:text-gray-900 hover:shadow-md
-    mt-1`} 
->
+    mt-1`}
+        >
           <span className="flex-shrink-0 h-full aspect-square rounded-full overflow-hidden flex items-center justify-center">
             <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
           </span>
