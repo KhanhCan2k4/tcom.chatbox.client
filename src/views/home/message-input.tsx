@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { FaArrowUp } from "react-icons/fa6";
+import Icons from "@/constants/icons";
 
 type TMessageInputProps = {
   placeholder: string;
@@ -54,9 +54,9 @@ export default function QuestionInput({ placeholder, onSend }: TMessageInputProp
       />
       <button
         onClick={handleSend}
-        className="rounded-full p-2.5 cursor-pointer bg-black dark:bg-white"
+        className="rounded-full p-2 md:p-2.5 cursor-pointer bg-black dark:bg-white"
       >
-        <FaArrowUp className="text-white dark:text-black" />
+        <Icons.FaArrowUp className="text-white dark:text-black" />
       </button>
     </div>
   );

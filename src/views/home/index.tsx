@@ -31,7 +31,7 @@ export default function HomeView() {
           {hasMessages && (
             <div
               ref={containerRef}
-              className="mx-auto overflow-y-auto pt-12 pb-36 w-[90%] md:w-[80%] min-h-screen"
+              className=" mx-auto overflow-y-auto pt-12 pb-36 w-[90%] md:w-[80%] min-h-[calc(100vh-12rem)]"
             >
               {messages.map((msg, index) => (
                 <ChatMessage key={index} label={msg} role="user" />
@@ -40,11 +40,10 @@ export default function HomeView() {
             </div>
           )}
           <div
-            className={`flex flex-col items-center justify-center w-full ${
-              hasMessages
-                ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
-                : "absolute inset-0 flex justify-center"
-            }`}
+            className={`flex flex-col items-center justify-center w-full ${hasMessages
+              ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
+              : "absolute inset-0 flex justify-center"
+              }`}
           >
             {!hasMessages && <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>}
             <MessageInput placeholder="Ask me something..." onSend={handleSend} />
