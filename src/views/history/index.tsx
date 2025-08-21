@@ -97,7 +97,7 @@ const MoreModal = ({
     <div
       ref={modalRef}
       style={{ top: position.y, left: position.x }}
-      className="absolute bg-gray-800 shadow-lg rounded-lg w-40 p-0.5 z-50 space-y-0.5"
+      className="absolute bg-gray-800 shadow-lg rounded-lg w-40 p-1 z-50 space-y-1"
     >
       <MenuItem icon={<MdDriveFileRenameOutline />} name="Rename"></MenuItem>
       <MenuItem icon={<MdDelete />} name="Delete"></MenuItem>
@@ -117,12 +117,12 @@ export default function HistoryView() {
   return (
     <div className="bg-black flex flex-col h-screen sticky left-0 top-0 z-100">
       <div className="menu px-2 py-1">
-        <div className="logo pt-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5">
+        <div className="logo pt-1 ml-2  w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5">
           <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
           <span className="flex-1 text-left font-bold">AskTcom</span>
         </div>
 
-        <div className="ListItem space-y-0.5 p-1">
+        <div className="ListItem space-y-0.5 ">
           <MenuItem
             icon={<FaQuestionCircle />}
             name="About Us"
@@ -147,9 +147,9 @@ export default function HistoryView() {
       </div>
       <div className="history flex-1 overflow-y-auto px-2 py-1">
         <div className="name pt-1 w-full h-[5%] rounded-lg flex items-center gap-2 px-2 py-0.5">
-          <span className="flex-1 text-left font-bold">Chat History</span>
+          <span className="flex-1 text-left font-bold ml-2">Chat History</span>
         </div>
-        <div className="listItem overflow-y-auto max-h-[95%]  ">
+        <div className="listItem overflow-y-auto max-h-[95%] ml-2 ">
           <HistoryItem
             title="this is history chat 01 so long to test limmit "
             onClick={() => handleClick("Chat item clicked")}
