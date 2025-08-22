@@ -1,16 +1,16 @@
-import axios from 'axios';
+import axios from "axios";
 const api = axios.create({
   withCredentials: true,
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000",
   timeout: 60000,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
 api.interceptors.request.use(
   (config) => {
-    console.log('🚀 API Request:', {
+    console.log("🚀 API Request:", {
       method: config.method?.toUpperCase(),
       url: config.url,
       fullURL: `${config.baseURL}${config.url}`,
@@ -19,14 +19,14 @@ api.interceptors.request.use(
     return config;
   },
   (error) => {
-    console.log('Request Error:', error);
+    console.log("Request Error:", error);
     return Promise.reject(error);
-  },
+  }
 );
 
 api.interceptors.response.use(
   (response) => {
-    console.log('API Response:', {
+    console.log("API Response:", {
       method: response.config.method?.toUpperCase(),
       url: response.config.url,
       status: response.status,
@@ -35,7 +35,7 @@ api.interceptors.response.use(
     return response;
   },
   async (error) => {
-    console.log('API Error:',{
+    console.log("API Error:", {
       method: error.config?.method?.toUpperCase(),
       url: error.config?.url,
       fullURL: `${error.config?.baseURL}${error.config?.url}`,
@@ -44,7 +44,7 @@ api.interceptors.response.use(
       data: error.response?.data,
     });
     return Promise.reject(error);
-  },
+  }
 );
 
 export default api;
