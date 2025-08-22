@@ -11,8 +11,8 @@ export default function UserItem({ avatar, name, status }: Item) {
     <li
       className={`flex items-center w-full h-full px-2.5 text-left rounded-lg 
         whitespace-nowrap overflow-hidden overflow-ellipsis
-        transition-colors duration-150 ease-in-out
-        bg-black text-white
+        transition-colors duration-150 ease-in-out bg-gray-100
+        dark:bg-black text-white
         hover:bg-gray-300/80 hover:text-gray-900 hover:shadow-md`}
     >
       <span className="flex-shrink-0 h-full aspect-square rounded-full overflow-hidden flex items-center justify-center">

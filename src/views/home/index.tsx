@@ -7,31 +7,29 @@ import HistoryView from "../history";
 
 export default function HomeView() {
   const [messages, setMessages] = useState<string[]>([]);
+  const [isHistoryOpen, setIsHistoryOpen] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-
   const handleSend = (value: string) => {
     setMessages((prev) => [...prev, value]);
   };
-
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
-
   const hasMessages = messages.length > 0;
-
   return (
-    <div className="grid grid-cols-10">
-      <div className="col-span-2">
-        <HistoryView />
-      </div>
-      <div className="col-span-8 relative">
+    <div className="flex h-screen">
+      <HistoryView
+        isHistoryOpen={isHistoryOpen}
+        setIsHistoryOpen={setIsHistoryOpen}
+      />
+      <div className="flex-1 relative flex flex-col">
         <Header />
-        <div className="flex flex-col items-center justify-center w-full">
+        <div className="flex flex-col items-center justify-center flex-1">
           {hasMessages && (
             <div
               ref={containerRef}
-              className=" mx-auto overflow-y-auto pt-12 pb-36 w-[90%] md:w-[80%] min-h-[calc(100vh-12rem)]"
+              className="mx-auto overflow-y-auto pt-12 pb-36 w-[90%] md:w-[80%] min-h-[calc(100vh-12rem)]"
             >
               {messages.map((msg, index) => (
                 <ChatMessage key={index} label={msg} role="user" />
@@ -40,12 +38,15 @@ export default function HomeView() {
             </div>
           )}
           <div
-            className={`flex flex-col items-center justify-center w-full ${hasMessages
-              ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
-              : "absolute inset-0 flex justify-center"
-              }`}
+            className={`flex flex-col items-center justify-center w-full ${
+              hasMessages
+                ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
+                : "absolute inset-0 flex justify-center"
+            }`}
           >
-            {!hasMessages && <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>}
+            {!hasMessages && (
+              <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>
+            )}
             <MessageInput placeholder="Ask me something..." onSend={handleSend} />
             <div className="p-6 bg-white dark:bg-[#181818] w-full -mt-5"></div>
           </div>
