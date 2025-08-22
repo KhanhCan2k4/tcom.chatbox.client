@@ -1,9 +1,19 @@
 import { FcGoogle } from "react-icons/fc";
-import { FaGithub } from "react-icons/fa";
-import { FaFacebook } from "react-icons/fa";
-import { TbError404 } from "react-icons/tb";
-import { FaArrowUp } from "react-icons/fa6";
-import { FaSquare } from "react-icons/fa";
+import { FaGithub, FaFacebook, FaArrowUp, FaSquare } from "react-icons/fa";
+import { TbError404, TbMessageChatbot, TbUsers } from "react-icons/tb";
+import {
+  IoSettingsSharp,
+  IoHomeSharp,
+  IoDocumentsOutline,
+  IoLogOutOutline,
+  IoPersonOutline,
+  IoSettingsOutline,
+  IoChatbubbleEllipsesOutline,
+  IoCalendarOutline,
+  IoGrid,
+  IoNotificationsOutline,
+  IoArrowUpOutline,
+} from "react-icons/io5";
 const Icons: any = {
   FcGoogle,
   FaGithub,
@@ -11,6 +21,19 @@ const Icons: any = {
   TbError404,
   FaArrowUp,
   FaSquare,
+  TbMessageChatbot,
+  TbUsers,
+  IoSettingsSharp,
+  IoHomeSharp,
+  IoDocumentsOutline,
+  IoLogOutOutline,
+  IoPersonOutline,
+  IoSettingsOutline,
+  IoChatbubbleEllipsesOutline,
+  IoCalendarOutline,
+  IoGrid,
+  IoNotificationsOutline,
+  IoArrowUpOutline,
 };
 
 export default Icons;
