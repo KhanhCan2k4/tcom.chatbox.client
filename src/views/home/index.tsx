@@ -19,10 +19,7 @@ export default function HomeView() {
   const hasMessages = messages.length > 0;
   return (
     <div className="flex h-screen">
-      <HistoryView
-        isHistoryOpen={isHistoryOpen}
-        setIsHistoryOpen={setIsHistoryOpen}
-      />
+      <HistoryView isHistoryOpen={isHistoryOpen} setIsHistoryOpen={setIsHistoryOpen} />
       <div className="flex-1 relative flex flex-col">
         <Header />
         <div className="flex flex-col items-center justify-center flex-1">
@@ -44,9 +41,7 @@ export default function HomeView() {
                 : "absolute inset-0 flex justify-center"
             }`}
           >
-            {!hasMessages && (
-              <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>
-            )}
+            {!hasMessages && <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>}
             <MessageInput placeholder="Ask me something..." onSend={handleSend} />
             <div className="p-6 bg-white dark:bg-[#181818] w-full -mt-5"></div>
           </div>
