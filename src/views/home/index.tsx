@@ -8,11 +8,6 @@ import useIndexedDB from "@/hooks/useIndexedDB";
 import { ChatBotResponse } from "@/apis/AChatBot";
 import LoadingView from "./loading";
 
-enum Role {
-  USER = "user",
-  BOT = "bot",
-}
-
 export default function HomeView() {
   const [messages, setMessages] = useState<{ role: Role; content: string }[]>([]);
   const [loading, setLoading] = useState(false);
