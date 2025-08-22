@@ -9,7 +9,6 @@ import { ChatBotResponse } from "@/apis/AChatBot";
 import LoadingView from "./loading";
 import { Role } from "@/constants/enum";
 
-
 export default function HomeView() {
   const [messages, setMessages] = useState<{ role: Role; content: string }[]>([]);
   const [isHistoryOpen, setIsHistoryOpen] = useState(true);

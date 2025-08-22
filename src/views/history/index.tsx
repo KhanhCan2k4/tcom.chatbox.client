@@ -263,8 +263,7 @@ export default function HistoryView({
           </button>
         </div>
       ) : (
-        <div
-          className="smailSidebar sticky top-0 h-screen w-12 bg-gray-100 dark:bg-black flex flex-col items-center py-1 transition-all duration-300 ease-in-out">
+        <div className="smailSidebar sticky top-0 h-screen w-12 bg-gray-100 dark:bg-black flex flex-col items-center py-1 transition-all duration-300 ease-in-out">
           {sidebarActions.map((item, index) => (
             <div key={index} className="relative group w-full flex justify-center">
               <button
