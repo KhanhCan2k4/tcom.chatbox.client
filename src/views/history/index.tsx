@@ -190,10 +190,10 @@ export default function HistoryView({
   ];
 
   return (
-    <div className="flex h-screen relative">
+    <div className="">
       {isHistoryOpen ? (
         <div
-          className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 z-50
+          className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 h-screen z-50
       transition-all duration-300 ease-in-out w-64"
         >
           <div className="menu px-2 py-1">
@@ -264,9 +264,7 @@ export default function HistoryView({
         </div>
       ) : (
         <div
-          className="smailSidebar h-screen w-12 bg-gray-100 dark:bg-black relative 
-      flex flex-col items-center py-1 transition-all duration-300 ease-in-out"
-        >
+          className="smailSidebar sticky top-0 h-screen w-12 bg-gray-100 dark:bg-black flex flex-col items-center py-1 transition-all duration-300 ease-in-out">
           {sidebarActions.map((item, index) => (
             <div key={index} className="relative group w-full flex justify-center">
               <button
