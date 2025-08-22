@@ -5,7 +5,7 @@ import LinkCustom from "@/components/link-custom";
 import Icons from "@/constants/icons";
 import URLS from "@/constants/urls";
 
-function CLogin() {
+function LoginContainer() {
   return (
     <div className="w-full max-w-sm bg-white dark:bg-neutral-900 rounded-xl p-8 space-y-6">
       <h1 className="text-3xl font-semibold text-center dark:text-white">Welcome TCOM</h1>
@@ -33,4 +33,4 @@ function CLogin() {
   );
 }
 
-export default CLogin;
+export default LoginContainer;

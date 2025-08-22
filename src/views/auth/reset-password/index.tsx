@@ -5,7 +5,7 @@ import LinkCustom from "@/components/link-custom";
 import URLS from "@/constants/urls";
 import React, { useState } from "react";
 
-function CResetPassword() {
+function ResetPasswordContainer() {
   const [showModal, setShowModal] = useState(false);
 
   const handleContinue = () => {
@@ -55,4 +55,4 @@ function CResetPassword() {
   );
 }
 
-export default CResetPassword;
+export default ResetPasswordContainer;

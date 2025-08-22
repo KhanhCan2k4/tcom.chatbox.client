@@ -1,6 +1,6 @@
-import CResetPassword from "@/views/auth/reset-password";
+import ResetPasswordContainer from "@/views/auth/reset-password";
 import React from "react";
 
-const ResetPassword = () => <CResetPassword />;
+const ResetPassword = () => <ResetPasswordContainer />;
 
 export default ResetPassword;
