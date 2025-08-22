@@ -1,5 +1,5 @@
 import { FcGoogle } from "react-icons/fc";
-import { FaGithub, FaFacebook, FaArrowUp } from "react-icons/fa";
+import { FaGithub, FaFacebook, FaArrowUp, FaSquare } from "react-icons/fa";
 import { TbError404, TbMessageChatbot, TbUsers } from "react-icons/tb";
 import {
   IoSettingsSharp,
@@ -20,6 +20,7 @@ const Icons: any = {
   FaFacebook,
   TbError404,
   FaArrowUp,
+  FaSquare,
   TbMessageChatbot,
   TbUsers,
   IoSettingsSharp,
