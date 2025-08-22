@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chabox",
+  title: "Chatbox",
   description: "An AI-powered English assistant supporting.",
 };
 
