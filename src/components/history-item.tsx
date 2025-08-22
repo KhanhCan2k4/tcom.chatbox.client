@@ -1,26 +1,30 @@
 "use client";
 import { IoMdMore } from "react-icons/io";
 
-type HistoryItem = {
+type HistoryItemProps = {
   title: string;
   onClick?: () => void;
   onMore?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+  isSelected: boolean;
 };
-export default function HistoryItem({ title, onClick, onMore }: HistoryItem) {
+
+export default function HistoryItem({ title, onClick, onMore, isSelected }: HistoryItemProps) {
   return (
-    <div className="group flex items-center w-full h-12 rounded-lg dark:hover:bg-gray-500 hover:bg-gray-200 text-sm ">
+    <div
+      className={`group flex items-center w-full h-12 rounded-lg text-sm transition-colors duration-200
+        ${isSelected ? "dark:bg-gray-900 dark:hover:bg-gray-700 bg-gray-300 hover:bg-gray-700 " : "dark:hover:bg-gray-500 hover:bg-gray-200"}`}
+    >
       <button
-        className="flex-1 h-full px-2 text-left font-medium truncate cursor-pointer "
-        onClick={() => onClick?.()}
+        className="flex-1 h-full px-2 text-left font-medium truncate cursor-pointer"
+        onClick={onClick}
       >
         {title}
       </button>
       <button
-        className="h-12 w-8 flex items-center justify-center rounded-lg
-                   opacity-0 pointer-events-none cursor-pointer
-                   group-hover:opacity-100 group-hover:pointer-events-auto
-                   transition-opacity duration-200"
-        onClick={(e) => onMore?.(e)}
+        className={`h-12 w-8 flex items-center justify-center rounded-lg cursor-pointer
+          transition-opacity duration-200
+          ${isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"}`}
+        onClick={onMore}
       >
         <IoMdMore />
       </button>

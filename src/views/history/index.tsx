@@ -13,11 +13,11 @@ import { IoIosCloseCircle } from "react-icons/io";
 import { MdDriveFileRenameOutline } from "react-icons/md";
 import { FaShare } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
-import { LuPanelLeftClose } from "react-icons/lu";
-import { LuPanelRightClose } from "react-icons/lu";
+import { LuPanelLeftClose, LuPanelRightClose } from "react-icons/lu";
 import { IoSettingsSharp } from "react-icons/io5";
 import { LuLogOut } from "react-icons/lu";
 import { MdSupportAgent } from "react-icons/md";
+
 const historyList = [
   "kết quả tìm kiếm 1 test độ dài của slidebar bên phải",
   "kết quả tìm kiếm 2",
@@ -25,6 +25,7 @@ const historyList = [
   "kết quả tìm kiếm 4",
   "kết quả tìm kiếm 5",
 ];
+
 const menuOpenMoreItems = [
   { icon: <MdDriveFileRenameOutline />, name: "Rename" },
   { icon: <MdDelete />, name: "Delete" },
@@ -79,7 +80,7 @@ const SearchModal = ({ onClose }: { onClose: () => void }) => {
         </div>
         <div>
           {historyList.map((title, index) => (
-            <HistoryItem key={index} title={title} />
+            <HistoryItem key={index} title={title} isSelected={false} />
           ))}
         </div>
       </div>
@@ -107,7 +108,7 @@ const MoreModal = ({
     <div
       ref={modalRef}
       style={{ top: position.y, left: position.x }}
-      className="absolute  bg-gray-100 dark:bg-gray-900 shadow-lg rounded-lg w-30 p-1 z-50 space-y-1 "
+      className="fixed bg-gray-100 dark:bg-gray-900 shadow-lg rounded-lg w-30 p-1 z-50 space-y-1"
     >
       <div className="menu-list">
         {menuOpenMoreItems.map((item, index) => (
@@ -138,7 +139,7 @@ const ProfileModal = ({
     <div
       ref={modalRef}
       style={{ top: position.y, left: position.x }}
-      className=" h-[240px] absolute bg-gray-100 dark:bg-gray-900 shadow-lg p-2 z-50 right-0 w-64"
+      className="h-[240px] fixed bg-gray-100 dark:bg-gray-900 shadow-lg p-2 z-100 right-0 w-64"
     >
       <MenuItem icon={<LuLogOut />} name="Logout" />
       <MenuItem icon={<IoSettingsSharp />} name="Setting" />
@@ -158,8 +159,13 @@ export default function HistoryView({
   const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [profileModalPosition, setProfileModalPosition] = useState({ x: 0, y: 0 });
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const handleClick = (msg: string) => {
     alert(`Đã nhấn nút: ${msg}`);
+  };
+  const handleCloseMore = () => {
+    setIsMoreOpen(false);
+    setSelectedIndex(null);
   };
   const sidebarActions = [
     {
@@ -188,9 +194,8 @@ export default function HistoryView({
       action: () => handleClick("Chat With Others"),
     },
   ];
-
   return (
-    <div className="">
+    <div>
       {isHistoryOpen ? (
         <div
           className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 h-screen z-50
@@ -201,8 +206,7 @@ export default function HistoryView({
               <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
               <span className="flex-1 text-left font-bold cursor-pointer">AskTcom</span>
               <button
-                className="h-full w-[35px] p-1 rounded-[4px] 
-             hover:bg-gray-200 dark:hover:bg-gray-700 
+                className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 
              transition-colors flex items-center justify-center"
                 onClick={() => setIsHistoryOpen(false)}
               >
@@ -217,7 +221,7 @@ export default function HistoryView({
                 ))}
             </div>
           </div>
-          <div className="history flex-1 overflow-y-auto px-2 py-1  mt-2 ">
+          <div className="history flex-1 overflow-y-auto px-2 py-1 mt-2">
             <div className="name pt-1 w-full rounded-lg flex items-center gap-2 py-0.5">
               <span className=" text-left font-bold ml-2 cursor-pointer py-2">Chat History</span>
             </div>
@@ -226,8 +230,10 @@ export default function HistoryView({
                 <HistoryItem
                   key={index}
                   title={title}
+                  isSelected={selectedIndex === index}
                   onClick={() => handleClick(`Chat item ${index + 1} clicked`)}
                   onMore={(event) => {
+                    setSelectedIndex(index); 
                     const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
                     setMorePosition({ x: rect.right + 5, y: rect.top });
                     setIsMoreOpen(true);
@@ -301,12 +307,9 @@ export default function HistoryView({
         </div>
       )}
       {isModalOpen && <SearchModal onClose={() => setIsModalOpen(false)} />}
-      {isMoreOpen && <MoreModal position={morePosition} onClose={() => setIsMoreOpen(false)} />}
+      {isMoreOpen && <MoreModal position={morePosition} onClose={handleCloseMore} />}
       {isProfileModalOpen && (
-        <ProfileModal
-          position={profileModalPosition}
-          onClose={() => setIsProfileModalOpen(false)}
-        />
+        <ProfileModal position={profileModalPosition} onClose={() => setIsProfileModalOpen(false)} />
       )}
     </div>
   );
