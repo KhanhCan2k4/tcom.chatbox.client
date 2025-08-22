@@ -4,24 +4,114 @@ import { useEffect, useRef, useState } from "react";
 import Header from "@/views/home/header";
 import ChatMessage from "@/components/chat-message";
 import HistoryView from "../history";
-import { Message } from "@/types/message";
+import useIndexedDB from "@/hooks/useIndexedDB";
+import { ChatBotResponse } from "@/apis/AChatBot";
+import LoadingView from "./loading";
 
-type THomeViewProps = {
-  messagesList?: Message[];
-};
+enum Role {
+  USER = "user",
+  BOT = "bot",
+}
 
-export default function HomeView({ messagesList }: THomeViewProps) {
-  const [messages, setMessages] = useState<string[]>([]);
+export default function HomeView() {
+  const [messages, setMessages] = useState<{ role: Role; content: string }[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [isLoadingTyping, setIsLoadingTyping] = useState(false);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  const handleSend = (value: string) => {
-    setMessages((prev) => [...prev, value]);
+  const TYPING_SPEED = 5;
+
+  const msgDAO = useIndexedDB<{
+    chat: string;
+    role: Role;
+    content: string;
+  }>("messages");
+
+  const fetchChatBotResponse = async (userMessage: string) => {
+    setLoading(true);
+    setIsLoadingTyping(true);
+    try {
+      const response = await ChatBotResponse(userMessage);
+      return response;
+    } catch (error) {
+      setIsLoadingTyping(false);
+      console.error("Error fetching chat bot response:", error);
+      return "Lỗi khi gọi API";
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const typingEffect = (
+    fullText: string,
+    setMessages: React.Dispatch<React.SetStateAction<{ role: Role; content: string }[]>>
+  ) => {
+    if (!fullText) return;
+
+    setMessages((prev) => [...prev, { role: Role.BOT, content: "" }]);
+
+    const typeChar = (index: number) => {
+      if (index >= fullText.length) {
+        setIsLoadingTyping(false);
+        return;
+      }
+
+      setMessages((prev) => {
+        const newMessages = [...prev];
+        const lastMsg = newMessages[newMessages.length - 1];
+        if (lastMsg) {
+          newMessages[newMessages.length - 1] = {
+            ...lastMsg,
+            content: lastMsg.content + fullText[index],
+          };
+        }
+        return newMessages;
+      });
+
+      setTimeout(() => typeChar(index + 1), TYPING_SPEED);
+    };
+
+    typeChar(0);
+  };
+
+  const handleSend = async (value: string) => {
+    const userMsg = { role: Role.USER, content: value };
+    setMessages((prev) => [...prev, userMsg]);
+    await msgDAO.create(
+      { chat: "chat-1", role: Role.USER, content: value },
+      new Date().toISOString()
+    );
+
+    const botContent = await fetchChatBotResponse(value);
+    typingEffect(botContent, setMessages);
+
+    // Save the bot response to the messages state and IndexedDB
+    setTimeout(
+      async () => {
+        await msgDAO.create(
+          { chat: "chat-1", role: Role.BOT, content: botContent },
+          new Date().toISOString()
+        );
+      },
+      (botContent?.length || 0) * TYPING_SPEED
+    );
   };
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, loading]);
+
+  useEffect(() => {
+    msgDAO.findAll().then((data) => {
+      const messagesFromDB = data.map((item) => ({
+        role: item._data.role,
+        content: item._data.content,
+      }));
+      setMessages(messagesFromDB);
+    });
+  }, []);
 
   const hasMessages = messages.length > 0;
 
@@ -30,30 +120,34 @@ export default function HomeView({ messagesList }: THomeViewProps) {
       <div className="col-span-2">
         <HistoryView />
       </div>
-      <div className="col-span-8 relative">
+      <div className="col-span-8">
         <Header />
-        <div className="flex flex-col items-center justify-center w-full">
+        <div className="relative flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl mx-auto">
           <div
             ref={containerRef}
-            className=" mx-auto overflow-y-auto pt-12 pb-36 w-[90%] md:w-[80%] min-h-[calc(100vh-12rem)]"
+            className=" mx-auto overflow-y-auto pt-12 pb-12 w-full min-h-[calc(100vh-12rem)]"
           >
-            {/* {messagesList && messagesList.map((msg, index) => (
-              <ChatMessage key={index} label={msg.content} role={msg.type} />
-            ))} */}
             {messages.map((msg, index) => (
-              <ChatMessage key={index} label={msg} role="user" />
+              <ChatMessage key={index} label={msg.content} role={msg.role} />
             ))}
+
+            {loading && <LoadingView />}
+
             <div ref={bottomRef} />
           </div>
           <div
-            className={`flex flex-col items-center justify-center w-full ${
+            className={`flex flex-col items-center justify-center w-full px-4 ${
               hasMessages
                 ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
                 : "absolute inset-0 flex justify-center"
             }`}
           >
             {!hasMessages && <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>}
-            <MessageInput placeholder="Ask me something..." onSend={handleSend} />
+            <MessageInput
+              placeholder="Ask me something..."
+              onSend={handleSend}
+              isLoadingTyping={isLoadingTyping}
+            />
             <div className="p-6 bg-white dark:bg-[#181818] w-full -mt-5"></div>
           </div>
         </div>
