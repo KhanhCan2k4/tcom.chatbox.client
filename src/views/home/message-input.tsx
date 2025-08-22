@@ -6,7 +6,7 @@ type TMessageInputProps = {
   onSend?: (value: string) => void;
 };
 
-export default function QuestionInput({ placeholder, onSend }: TMessageInputProps) {
+export default function MessageInput({ placeholder, onSend }: TMessageInputProps) {
   const [value, setValue] = useState("");
   const textbox = useRef<HTMLTextAreaElement>(null);
   const MAX_HEIGHT = 200;

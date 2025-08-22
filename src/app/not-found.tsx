@@ -1,5 +1,6 @@
 import Icons from "@/constants/icons";
-import Button from "@/components/button";
+import LinkCustom from "@/components/link-custom";
+import URLS from "@/constants/urls";
 
 export default function NotFound() {
   return (
@@ -8,9 +9,9 @@ export default function NotFound() {
         <div className="flex justify-center mb-4">
           <Icons.TbError404 className="text-red-500 w-12 h-12" />
         </div>
-        <h1 className="text-3xl font-bold text-red-600 mb-2">Không tìm thấy trang</h1>
-        <p className="text-gray-600 mb-6">Trang bạn đang tìm kiếm không tồn tại.</p>
-        <Button variant="pill" label="Quay về trang chủ" />
+        <h1 className="text-3xl font-bold text-red-600 mb-2">Not Found</h1>
+        <p className="text-gray-600 mb-6">The page you are looking for does not exist.</p>
+        <LinkCustom label="Back to Login Page" href={URLS.AUTH.LOGIN} />
       </div>
     </div>
   );

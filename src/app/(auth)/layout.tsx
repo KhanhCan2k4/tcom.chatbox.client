@@ -12,20 +12,6 @@ export default function AuthLayout({
       <h1 className="text-2xl font-bold p-3">ASK TCOM</h1>
       <div className="mx-auto flex flex-col justify-center items-center">
         {children}
-        <div className="relative flex items-center w-full max-w-sm my-6">
-          <div className="flex-1 border-t border-gray-300 dark:border-neutral-700"></div>
-          <span className="mx-4 text-gray-500">OR</span>
-          <div className="flex-1 border-t border-gray-300 dark:border-neutral-700"></div>
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <Button label="Continute with Google" icon={<Icons.FcGoogle size={24} />} />
-          <Button label="Continute with Github" icon={<Icons.FaGithub size={24} />} />
-          <Button
-            label="Continute with Facebook"
-            icon={<Icons.FaFacebook size={24} color="blue" />}
-          />
-        </div>
         <div className="text-xs text-center text-gray-500 mt-6">
           <a href="#" className="hover:underline">
             Terms of Use
