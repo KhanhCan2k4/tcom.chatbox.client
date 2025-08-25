@@ -1,22 +1,15 @@
 "use client";
 import logo from "@assets/message.png";
 import Image from "next/image";
-import { FaQuestionCircle } from "react-icons/fa";
-import { TbMessageChatbotFilled } from "react-icons/tb";
-import { FaHistory } from "react-icons/fa";
-import { BsFillPeopleFill } from "react-icons/bs";
-import HistoryItem from "@/components/history-item";
-import { useEffect, useRef, useState } from "react";
+
+import {useState } from "react";
 import MenuItem from "@/components/menu-item";
-import { MdDriveFileRenameOutline } from "react-icons/md";
-import { FaShare } from "react-icons/fa";
-import { MdDelete } from "react-icons/md";
-import { LuPanelLeftClose, LuPanelRightClose } from "react-icons/lu";
 import UserItem from "@/components/user-item";
-import { IoIosArrowUp } from "react-icons/io";
+import HistoryItem from "@/components/history-item";
 import SearchModal from "./modals/search-modal";
 import ProfileModal from "./modals/profile-modal";
 import MoreModal from "./modals/more-modal";
+import Icons from "@/constants/icons";
 
 export default function HistoryView({}) {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -29,27 +22,27 @@ export default function HistoryView({}) {
   const [isHistoryOpen, setIsHistoryOpen] = useState(true);
   const sidebarActionsItem = [
     {
-      icon: <LuPanelRightClose />,
+      icon: <Icons.LuPanelRightClose />,
       name: "Open",
       action: () => setIsHistoryOpen(true),
     },
     {
-      icon: <FaQuestionCircle />,
+      icon: <Icons.FaQuestionCircle />,
       name: "About us",
       action: () => handleClick("About us"),
     },
     {
-      icon: <TbMessageChatbotFilled />,
+      icon: <Icons.TbMessageChatbotFilled />,
       name: "New Chat",
       action: () => handleClick("TbMessageChatbotFilled"),
     },
     {
-      icon: <FaHistory />,
+      icon: <Icons.FaHistory />,
       name: "Search Conversation",
       action: () => setIsModalOpen(true),
     },
     {
-      icon: <BsFillPeopleFill />,
+      icon: <Icons.BsFillPeopleFill />,
       name: "Chat With Others",
       action: () => handleClick("Chat With Others"),
     },
@@ -97,7 +90,7 @@ export default function HistoryView({}) {
              transition-colors flex items-center justify-center"
                 onClick={() => setIsHistoryOpen(false)}
               >
-                <LuPanelLeftClose className="w-5 h-5" />
+                <Icons.LuPanelLeftClose className="w-5 h-5" />
               </button>
             </div>
             <div className="ListItem space-y-0.5 transition-all duration-300 ease-in-out">
@@ -118,7 +111,7 @@ export default function HistoryView({}) {
                   key={index}
                   title={title}
                   isSelected={selectedIndex === index}
-                  isActive={activeIndex === index}
+                  isActive={activeIndex !== null ? activeIndex === index : index === 0}
                   onClick={() => handleActive(index)}
                   onMore={(event) => handleMoreClick(event, index)}
                 />
@@ -140,7 +133,7 @@ export default function HistoryView({}) {
               status="online"
             />
             <div className="mr-2 text-2xl text-black dark:text-white">
-              <IoIosArrowUp />
+              <Icons.IoIosArrowUp />
             </div>
           </button>
         </div>

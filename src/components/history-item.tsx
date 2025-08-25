@@ -1,5 +1,7 @@
 "use client";
-import { IoMdMore } from "react-icons/io";
+
+import Icons from "@/constants/icons";
+
 
 type HistoryItemProps = {
   title: string;
@@ -40,7 +42,7 @@ export default function HistoryItem({
           `}
           onClick={onMore}
         >
-          <IoMdMore />
+          <Icons.IoMdMore />
         </button>
       )}
     </div>

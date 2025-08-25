@@ -14,6 +14,16 @@ import {
   IoNotificationsOutline,
   IoArrowUpOutline,
 } from "react-icons/io5";
+
+import { FaShare } from "react-icons/fa";
+import { MdDelete,MdDriveFileRenameOutline } from "react-icons/md";
+import { IoIosArrowUp } from "react-icons/io";
+import { FaQuestionCircle } from "react-icons/fa";
+import { TbMessageChatbotFilled } from "react-icons/tb";
+import { FaHistory } from "react-icons/fa";
+import { BsFillPeopleFill } from "react-icons/bs";
+import { LuPanelLeftClose, LuPanelRightClose } from "react-icons/lu";
+import { IoMdMore } from "react-icons/io";
 const Icons: any = {
   FcGoogle,
   FaGithub,
@@ -34,6 +44,17 @@ const Icons: any = {
   IoGrid,
   IoNotificationsOutline,
   IoArrowUpOutline,
+  MdDriveFileRenameOutline,
+  FaShare,
+  MdDelete,
+  IoIosArrowUp,
+  FaQuestionCircle,
+  TbMessageChatbotFilled,
+  FaHistory,
+  BsFillPeopleFill,
+  LuPanelLeftClose,
+  LuPanelRightClose,
+  IoMdMore
 };
 
 export default Icons;

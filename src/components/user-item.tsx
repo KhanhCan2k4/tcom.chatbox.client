@@ -12,7 +12,6 @@ const UserItem: React.FC<Item> = ({ avatar, name, status }) => {
       className={`flex items-center w-full h-[60px] px-2.5 text-left rounded-xl 
         whitespace-nowrap overflow-hidden overflow-ellipsis
         transition-colors duration-150 ease-in-out 
-       
         cursor-pointer`}
     >
       <span className="flex-shrink-0 h-full aspect-square rounded-full overflow-hidden flex items-center justify-center">
@@ -25,5 +24,4 @@ const UserItem: React.FC<Item> = ({ avatar, name, status }) => {
     </div>
   );
 };
-
 export default UserItem;

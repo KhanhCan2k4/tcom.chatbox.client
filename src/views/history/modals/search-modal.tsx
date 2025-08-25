@@ -2,9 +2,9 @@ import React from "react";
 import logo from "@assets/message.png";
 import Image from "next/image";
 import HistoryItem from "@/components/history-item";
-import { useEffect, useRef, useState } from "react";
-import { IoSearchSharp } from "react-icons/io5";
-import { IoIosCloseCircle } from "react-icons/io";
+import { useEffect, useRef } from "react";
+import Icons from "@/constants/icons";
+
 
 type TSearchModalProps = {
   historyList: string[];
@@ -33,7 +33,7 @@ export default function SearchModal({ historyList, onClose }: TSearchModalProps)
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-bold dark:text-white">Search Conversation</h2>
         <button onClick={onClose} className="dark:text-white text-2xl">
-          <IoIosCloseCircle />
+          <Icons.IoIosCloseCircle />
         </button>
       </div>
       <div className="relative w-full mb-2">
@@ -43,7 +43,7 @@ export default function SearchModal({ historyList, onClose }: TSearchModalProps)
           className="w-full p-2 pr-12 border rounded-md  border-gray-600 dark:text-white dark:placeholder-white bg-white dark:bg-gray-700"
         />
         <button className="absolute right-1 top-1/2 -translate-y-1/2 dark:text-white text-xl p-1">
-          <IoSearchSharp />
+          <Icons.IoSearchSharp />
         </button>
       </div>
       <div className="result space-y-1 dark:text-white overflow-y-auto max-h-[calc(250px-80px)]">
