@@ -6,19 +6,24 @@ import { TbMessageChatbotFilled } from "react-icons/tb";
 import { FaHistory } from "react-icons/fa";
 import { BsFillPeopleFill } from "react-icons/bs";
 import HistoryItem from "@/components/history-item";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import MenuItem from "@/components/menu-item";
-import { MdDriveFileRenameOutline } from "react-icons/md";
-import { FaShare } from "react-icons/fa";
-import { MdDelete } from "react-icons/md";
 import { LuPanelLeftClose, LuPanelRightClose } from "react-icons/lu";
 import UserItem from "@/components/user-item";
 import { IoIosArrowUp } from "react-icons/io";
 import SearchModal from "./modals/search-modal";
 import ProfileModal from "./modals/profile-modal";
 import MoreModal from "./modals/more-modal";
+import { SidebarMode } from "@/global/types";
+import { ToggleSidebar } from "@/components/toggle-sidebar";
 
-export default function HistoryView({}) {
+export default function HistoryView({
+  mode,
+  setMode,
+}: {
+  mode: SidebarMode;
+  setMode: (m: SidebarMode) => void;
+}) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
@@ -86,12 +91,12 @@ export default function HistoryView({}) {
     <div>
       {isHistoryOpen ? (
         <div
-          className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 h-screen z-50
-      transition-all duration-300 ease-in-out w-64"
+          className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 min-h-screen z-50
+      transition-all duration-300 ease-in-out"
         >
           <div className="menu px-2 py-1">
             <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5 justify-between">
-              <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
+              <ToggleSidebar mode={mode} setMode={setMode} />
               <button
                 className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 
              transition-colors flex items-center justify-center"

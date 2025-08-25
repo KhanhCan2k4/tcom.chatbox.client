@@ -27,19 +27,18 @@ export default function useIndexedDB<T>(storeName: string) {
    */
   const getDB = async (): Promise<IDBPDatabase> => {
     // GET DATABASE'S CONFIGS
-    let version = +(window.localStorage.getItem(DB_VERSION) ?? 1.0);
-
-    let db = await openDB(DB_NAME, version);
+    let db = await openDB(DB_NAME);
+    let version = db.version;
 
     if (!db.objectStoreNames.contains(storeName)) {
       //   UPDATE VERSION
       db.close();
       version++;
-      window.localStorage.setItem(DB_VERSION, version + "");
 
       db = await openDB(DB_NAME, version, {
         upgrade(db) {
           db.createObjectStore(storeName);
+          version = db.version;
         },
       });
     }
