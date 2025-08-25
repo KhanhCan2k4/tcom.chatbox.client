@@ -1,11 +1,7 @@
+import { TChatMessageProps } from "@/global/types";
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-
-type TChatMessageProps = {
-  role: "user" | "bot";
-  label: string;
-};
 
 export default function ChatMessage({ role, label }: TChatMessageProps) {
   const isUser = role === "user";
