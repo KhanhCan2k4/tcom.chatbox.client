@@ -1,22 +1,15 @@
 "use client";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 import URLS from "@/constants/urls";
-import { SidebarMode } from "@/global/types";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/utils/util";
 import { v4 } from "uuid";
+import { TMode } from "@/global/types";
 
-export function MessageSidebar({
-  mode,
-  setMode,
-}: {
-  mode: SidebarMode;
-  setMode: (m: SidebarMode) => void;
-}) {
+export function MessageSidebarContainer({ mode, setMode }: TMode) {
   return (
     <div className="flex flex-col h-full bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
-      {/* Header */}
       <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
         <ToggleSidebar mode={mode} setMode={setMode} />
         <button className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm shadow hover:from-blue-600 hover:to-blue-700 transition">
@@ -24,7 +17,6 @@ export function MessageSidebar({
         </button>
       </div>
 
-      {/* Search */}
       <div className="p-3 border-b border-gray-200 dark:border-gray-700 flex items-center gap-2">
         <input
           type="text"
@@ -34,7 +26,6 @@ export function MessageSidebar({
         <button className="text-gray-500 dark:text-gray-400">🔍</button>
       </div>
 
-      {/* Chat list */}
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {[
           {

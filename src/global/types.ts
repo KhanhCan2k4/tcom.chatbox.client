@@ -1,3 +1,6 @@
+import { Role } from "@/constants/enum";
+import { Socket } from "socket.io-client";
+
 export type TButton = {
   label?: string;
   onClick?: () => void;
@@ -8,11 +11,9 @@ export type TButton = {
 };
 
 export type TChatMessageProps = {
-  role: "user" | "bot";
+  role: Role;
   label: string;
 };
-
-export type SidebarMode = "chatbot" | "user";
 
 export type TPost = {
   id: string;
@@ -20,10 +21,18 @@ export type TPost = {
   content: string;
 };
 
+export type TPostProps = {
+  postId: string;
+  socket: Socket;
+  author: string;
+  content: string;
+  isLast: boolean;
+};
+
 export type TChat = {
   id: string;
   title: string;
-  type: "bot" | "user";
+  type: Role;
   created_at: string;
   updated_at: string;
 };
@@ -34,4 +43,9 @@ export type TMessage = {
   creator_id: string;
   status?: number;
   created_at?: string;
+};
+
+export type TMode = {
+  mode: Role;
+  setMode: (m: Role) => void;
 };

@@ -14,16 +14,10 @@ import { IoIosArrowUp } from "react-icons/io";
 import SearchModal from "./modals/search-modal";
 import ProfileModal from "./modals/profile-modal";
 import MoreModal from "./modals/more-modal";
-import { SidebarMode } from "@/global/types";
+import { TMode } from "@/global/types";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 
-export default function HistoryView({
-  mode,
-  setMode,
-}: {
-  mode: SidebarMode;
-  setMode: (m: SidebarMode) => void;
-}) {
+export default function HistoryView({ mode, setMode }: TMode) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });

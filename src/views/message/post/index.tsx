@@ -1,18 +1,6 @@
-import { Socket } from "socket.io-client";
+import { TPostProps } from "@/global/types";
 
-export default function Post({
-  postId,
-  socket,
-  author,
-  content,
-  isLast,
-}: {
-  postId: string;
-  socket: Socket;
-  author: string;
-  content: string;
-  isLast: boolean;
-}) {
+export default function PostContainer({ postId, socket, author, content, isLast }: TPostProps) {
   return (
     <div
       className={`flex gap-2 w-fit ${
