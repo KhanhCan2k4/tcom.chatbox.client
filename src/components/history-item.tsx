@@ -12,7 +12,7 @@ export default function HistoryItem({ title, onClick, onMore, isSelected }: Hist
   return (
     <div
       className={`group flex items-center w-full h-12 rounded-lg text-sm transition-colors duration-200
-        ${isSelected ? "dark:bg-gray-900 dark:hover:bg-gray-700 bg-gray-300 hover:bg-gray-700 " : "dark:hover:bg-gray-500 hover:bg-gray-200"}`}
+        ${isSelected ? "dark:bg-gray-900 dark:hover:bg-gray-700 bg-gray-300 hover:bg-gray-300 " : "dark:hover:bg-gray-500 hover:bg-gray-200"}`}
     >
       <button
         className="flex-1 h-full px-2 text-left font-medium truncate cursor-pointer"

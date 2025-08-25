@@ -17,6 +17,8 @@ import { LuPanelLeftClose, LuPanelRightClose } from "react-icons/lu";
 import { IoSettingsSharp } from "react-icons/io5";
 import { LuLogOut } from "react-icons/lu";
 import { MdSupportAgent } from "react-icons/md";
+import UserItem from "@/components/user-item";
+import { IoIosArrowUp } from "react-icons/io";
 
 const historyList = [
   "kết quả tìm kiếm 1 test độ dài của slidebar bên phải",
@@ -31,6 +33,9 @@ const menuOpenMoreItems = [
   { icon: <MdDelete />, name: "Delete" },
   { icon: <FaShare />, name: "Share" },
 ];
+const Alert = () => {
+  alert("Search clicked");
+};
 
 const SearchModal = ({ onClose }: { onClose: () => void }) => {
   const modalRef = useRef<HTMLDivElement>(null);
@@ -64,8 +69,8 @@ const SearchModal = ({ onClose }: { onClose: () => void }) => {
           className="w-full p-2 pr-12 border rounded-md  border-gray-600 dark:text-white dark:placeholder-white bg-white dark:bg-gray-700"
         />
         <button
-          onClick={() => alert("Search clicked")}
-          className="absolute right-1 top-1/2 -translate-y-1/2 darK:text-white text-xl p-1"
+          onClick={Alert}
+          className="absolute right-1 top-1/2 -translate-y-1/2 dark:text-white text-xl p-1"
         >
           <IoSearchSharp />
         </button>
@@ -138,8 +143,8 @@ const ProfileModal = ({
   return (
     <div
       ref={modalRef}
-      style={{ top: position.y, left: position.x }}
-      className="h-[240px] fixed bg-gray-100 dark:bg-gray-900 shadow-lg p-2 z-100 right-0 w-64"
+      style={{ top: position.y - 5, left: position.x }}
+      className="h-[240px] px-0.5 fixed bg-gray-100 dark:bg-gray-900 rounded-2xl p-2 z-100 right-0 w-[240px] mb-5 ml-1.5 border-1 border-gray-900/20 shadow-2xl"
     >
       <MenuItem icon={<LuLogOut />} name="Logout" />
       <MenuItem icon={<IoSettingsSharp />} name="Setting" />
@@ -202,9 +207,9 @@ export default function HistoryView({
       transition-all duration-300 ease-in-out w-64"
         >
           <div className="menu px-2 py-1">
-            <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5">
+            <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5 justify-between">
               <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
-              <span className="flex-1 text-left font-bold cursor-pointer">AskTcom</span>
+
               <button
                 className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 
              transition-colors flex items-center justify-center"
@@ -230,10 +235,11 @@ export default function HistoryView({
                 <HistoryItem
                   key={index}
                   title={title}
+                  
                   isSelected={selectedIndex === index}
                   onClick={() => handleClick(`Chat item ${index + 1} clicked`)}
                   onMore={(event) => {
-                    setSelectedIndex(index); 
+                    setSelectedIndex(index);
                     const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
                     setMorePosition({ x: rect.right + 5, y: rect.top });
                     setIsMoreOpen(true);
@@ -243,29 +249,26 @@ export default function HistoryView({
             </div>
           </div>
           <button
-            className="profile h-[60px] border-t dark:border-gray-300/20 border-gray-300 
-        flex items-center px-1 transition-all duration-300 ease-in-out"
+            className={`profile h-[60px] border-t dark:border-gray-300/20 border-gray-300 
+             flex items-center px-1 transition-all duration-300 ease-in-out
+             hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer
+             ${isProfileModalOpen ? "bg-gray-300 dark:bg-gray-900" : ""}`}
             onClick={(event) => {
               const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
               setProfileModalPosition({ x: rect.left, y: rect.top - 240 });
-              setIsProfileModalOpen(true);
+              setIsProfileModalOpen(true); 
             }}
           >
-            <li
-              className={`flex items-center w-full px-2.5 text-left 
-          whitespace-nowrap overflow-hidden overflow-ellipsis
-          transition-colors duration-150 ease-in-out rounded-xl
-          dark:bg-black text-white hover:bg-gray-200
-          dark:hover:bg-gray-500 hover:text-gray-900`}
-            >
-              <span className="flex-shrink-0 h-full aspect-square rounded-full overflow-hidden flex items-center justify-center">
+            <UserItem
+              avatar={
                 <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
-              </span>
-              <div className="flex flex-col justify-center ml-2 w-4/5 h-full">
-                <span className="font-bold text-black dark:text-white">Doraemon</span>
-                <span className="text-sm text-black dark:text-white">online</span>
-              </div>
-            </li>
+              }
+              name="Doraemon"
+              status="online"
+            />
+            <div className="mr-2 text-2xl text-black dark:text-white">
+            <IoIosArrowUp />
+            </div>
           </button>
         </div>
       ) : (
@@ -290,8 +293,9 @@ export default function HistoryView({
             </div>
           ))}
           <button
-            className="mt-auto mb-2 hover:bg-gray-300 dark:bg-black dark:hover:bg-gray-600 
-         w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300 ease-in-out"
+            className="mt-auto mb-2  dark:bg-black
+         w-7 h-7 flex items-center justify-center rounded-full transition-all duration-300 ease-in-out 
+          hover:bg-gray-300/80 hover:text-gray-900 hover:dark:bg-gray-900 hover:shadow-md"
             onClick={(event) => {
               const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
               const modalHeight = 120;
@@ -309,7 +313,10 @@ export default function HistoryView({
       {isModalOpen && <SearchModal onClose={() => setIsModalOpen(false)} />}
       {isMoreOpen && <MoreModal position={morePosition} onClose={handleCloseMore} />}
       {isProfileModalOpen && (
-        <ProfileModal position={profileModalPosition} onClose={() => setIsProfileModalOpen(false)} />
+        <ProfileModal
+          position={profileModalPosition}
+          onClose={() => setIsProfileModalOpen(false)}
+        />
       )}
     </div>
   );
