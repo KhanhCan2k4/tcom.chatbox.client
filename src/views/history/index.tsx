@@ -172,9 +172,6 @@ export default function HistoryView({
     setIsMoreOpen(false);
     setSelectedIndex(null);
   };
-
-  // const createNew
-
   const sidebarActions = [
     {
       icon: <LuPanelRightClose />,
