@@ -111,41 +111,35 @@ export default function HomeView() {
 
   const hasMessages = messages.length > 0;
   return (
-    <div className="">
-      <div className="flex">
-        <HistoryView isHistoryOpen={isHistoryOpen} setIsHistoryOpen={setIsHistoryOpen} />
+    <div className="flex-1 relative flex flex-col">
+      <Header />
+      <div className="relative flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl mx-auto">
+        <div
+          ref={containerRef}
+          className=" mx-auto overflow-y-auto pt-12 pb-12 w-full min-h-[calc(100vh-12rem)]"
+        >
+          {messages.map((msg, index) => (
+            <ChatMessage key={index} label={msg.content} role={msg.role} />
+          ))}
 
-        <div className="flex-1 relative flex flex-col">
-          <Header />
-          <div className="relative flex flex-col flex-1 items-center justify-center w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl mx-auto">
-            <div
-              ref={containerRef}
-              className=" mx-auto overflow-y-auto pt-12 pb-12 w-full min-h-[calc(100vh-12rem)]"
-            >
-              {messages.map((msg, index) => (
-                <ChatMessage key={index} label={msg.content} role={msg.role} />
-              ))}
+          {loading && <LoadingView />}
 
-              {loading && <LoadingView />}
-
-              <div ref={bottomRef} />
-            </div>
-            <div
-              className={`flex flex-col items-center justify-center w-full ${
-                hasMessages
-                  ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
-                  : "absolute inset-0 flex justify-center"
-              }`}
-            >
-              {!hasMessages && <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>}
-              <MessageInput
-                placeholder="Ask me something..."
-                onSend={handleSend}
-                isLoadingTyping={isLoadingTyping}
-              />
-              <div className="p-6 bg-white dark:bg-[#181818] w-full -mt-5"></div>
-            </div>
-          </div>
+          <div ref={bottomRef} />
+        </div>
+        <div
+          className={`flex flex-col items-center justify-center w-full px-4 ${
+            hasMessages
+              ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
+              : "absolute inset-0 flex justify-center"
+          }`}
+        >
+          {!hasMessages && <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>}
+          <MessageInput
+            placeholder="Ask me something..."
+            onSend={handleSend}
+            isLoadingTyping={isLoadingTyping}
+          />
+          <div className="p-6 bg-white dark:bg-[#181818] w-full -mt-5"></div>
         </div>
       </div>
     </div>

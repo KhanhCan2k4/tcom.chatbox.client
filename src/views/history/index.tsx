@@ -172,6 +172,9 @@ export default function HistoryView({
     setIsMoreOpen(false);
     setSelectedIndex(null);
   };
+
+  // const createNew
+
   const sidebarActions = [
     {
       icon: <LuPanelRightClose />,
@@ -235,7 +238,6 @@ export default function HistoryView({
                 <HistoryItem
                   key={index}
                   title={title}
-                  
                   isSelected={selectedIndex === index}
                   onClick={() => handleClick(`Chat item ${index + 1} clicked`)}
                   onMore={(event) => {
@@ -256,7 +258,7 @@ export default function HistoryView({
             onClick={(event) => {
               const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
               setProfileModalPosition({ x: rect.left, y: rect.top - 240 });
-              setIsProfileModalOpen(true); 
+              setIsProfileModalOpen(true);
             }}
           >
             <UserItem
@@ -267,7 +269,7 @@ export default function HistoryView({
               status="online"
             />
             <div className="mr-2 text-2xl text-black dark:text-white">
-            <IoIosArrowUp />
+              <IoIosArrowUp />
             </div>
           </button>
         </div>

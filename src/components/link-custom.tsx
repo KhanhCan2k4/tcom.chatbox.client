@@ -1,14 +1,8 @@
 "use client";
+import { ILinkProps } from "@/global/interfaces";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
-
-interface ILinkProps {
-  href: string;
-  icon?: React.ReactNode;
-  label: string;
-  color?: string;
-}
 
 export default function LinkCustom({ href, icon, label, color = "blue" }: ILinkProps) {
   const pathname = usePathname();

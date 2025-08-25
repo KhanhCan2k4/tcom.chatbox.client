@@ -7,6 +7,13 @@ const URLS = {
     API_KEY: process.env.NEXT_PUBLIC_GEMINI_API_KEY,
     BASE_URL: "https://generativelanguage.googleapis.com/v1beta/models",
   },
+  MAIN: {
+    HOME: "/",
+    MESSAGE: "/message",
+    ABOUT: "/about",
+    PROFILE: "/profile",
+    HISTORY: "/history",
+  },
 };
 
 export default URLS;
