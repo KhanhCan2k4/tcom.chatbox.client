@@ -1,4 +1,4 @@
-import { TPostProps } from "@/global/types";
+import { TPostProps } from "@/constants/types";
 
 export default function PostContainer({ postId, socket, author, content, isLast }: TPostProps) {
   return (

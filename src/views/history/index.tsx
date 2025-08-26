@@ -14,7 +14,7 @@ import { IoIosArrowUp } from "react-icons/io";
 import SearchModal from "./modals/search-modal";
 import ProfileModal from "./modals/profile-modal";
 import MoreModal from "./modals/more-modal";
-import { TMode } from "@/global/types";
+import { TMode } from "@/constants/types";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 
 export default function HistoryView({ mode, setMode }: TMode) {

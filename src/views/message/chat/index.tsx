@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
 import PostContainer from "../post";
 import { useSocket } from "@/providers/socket-provider";
-import { TPost } from "@/global/types";
+import { TPost } from "@/constants/types";
 import { v4 as uuidv4 } from "uuid";
 import Icons from "@/constants/icons";
 

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/utils/util";
 import { v4 } from "uuid";
-import { TMode } from "@/global/types";
+import { TMode } from "@/constants/types";
 
 export function MessageSidebarContainer({ mode, setMode }: TMode) {
   return (
@@ -28,54 +28,6 @@ export function MessageSidebarContainer({ mode, setMode }: TMode) {
 
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {[
-          {
-            id: v4(),
-            name: "Luy Robin",
-            avatar: "/avatar1.png",
-            lastMsg: "Most of its text is made up from sections of Cicero's De finibus...",
-            time: "1m ago",
-            unread: 2,
-          },
-          {
-            id: v4(),
-            name: "Jared Sunn",
-            avatar: "/avatar2.png",
-            lastMsg: "🎤 Voice message (01:15)",
-            time: "1m ago",
-            unread: 1,
-          },
-          {
-            id: v4(),
-            name: "Nika Jerrardo",
-            avatar: "/avatar3.png",
-            lastMsg: "Cicero famously orated against his political opponent Lucius...",
-            time: "3d ago",
-            unread: 0,
-          },
-          {
-            id: v4(),
-            name: "Luy Robin",
-            avatar: "/avatar1.png",
-            lastMsg: "Most of its text is made up from sections of Cicero's De finibus...",
-            time: "1m ago",
-            unread: 2,
-          },
-          {
-            id: v4(),
-            name: "Jared Sunn",
-            avatar: "/avatar2.png",
-            lastMsg: "🎤 Voice message (01:15)",
-            time: "1m ago",
-            unread: 1,
-          },
-          {
-            id: v4(),
-            name: "Nika Jerrardo",
-            avatar: "/avatar3.png",
-            lastMsg: "Cicero famously orated against his political opponent Lucius...",
-            time: "3d ago",
-            unread: 0,
-          },
           {
             id: v4(),
             name: "Luy Robin",

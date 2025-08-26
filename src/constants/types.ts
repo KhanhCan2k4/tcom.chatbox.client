@@ -1,4 +1,5 @@
-import { Role } from "@/constants/enum";
+import { Mode, Role } from "@/constants/enum";
+import React from "react";
 import { Socket } from "socket.io-client";
 
 export type TButton = {
@@ -45,7 +46,12 @@ export type TMessage = {
   created_at?: string;
 };
 
+export type TRole = {
+  role: Role;
+  setRole: React.Dispatch<React.SetStateAction<Role>>;
+};
+
 export type TMode = {
-  mode: Role;
-  setMode: (m: Role) => void;
+  mode: Mode;
+  setMode: React.Dispatch<React.SetStateAction<Mode>>;
 };
