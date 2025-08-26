@@ -7,7 +7,7 @@ const SocketContext = createContext(socket);
 export const SocketProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     socket.connect();
-
+    console.log(socket.id);
     return () => {
       socket.disconnect();
     };

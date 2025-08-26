@@ -1,0 +1,17 @@
+import { TPostProps } from "@/constants/types";
+
+export default function PostContainer({ postId, socket, author, content, isLast }: TPostProps) {
+  return (
+    <div
+      className={`flex gap-2 w-fit ${
+        author === socket.id ? "mr-0 ml-auto" : "ml-0"
+      } ${isLast ? "mb-10" : "m-2"}`}
+    >
+      <div className="flex flex-col w-[300px]">
+        <div className="break-words relative rounded-xl border border-gray-200 bg-white text-black p-4">
+          {content}
+        </div>
+      </div>
+    </div>
+  );
+}

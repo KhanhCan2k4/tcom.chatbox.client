@@ -1,5 +1,5 @@
-import { Server, Socket } from "socket.io";
-import { v4 as uuidv4 } from "uuid";
+import { Socket } from "socket.io-client";
+const { Server } = require("socket.io");
 
 const io = new Server(4000, {
   cors: {
@@ -10,29 +10,13 @@ const io = new Server(4000, {
 io.on("connection", (socket: Socket) => {
   console.log("A user connected:", socket.id);
 
-  socket.on("message", (data: { text: string; user: string }) => {
-    const msg = {
-      id: uuidv4(), // 👈 sinh id duy nhất
-      text: data.text,
-      user: data.user, // lấy từ client truyền
-      sender: socket.id,
-      createdAt: new Date().toISOString(), // thêm timestamp nếu muốn
-    };
-
-    console.log("Received message:", msg);
+  socket.on("message", (data) => {
+    console.log("Received message:", data);
     io.emit("message", {
-      id: uuidv4(),
+      id: data.id,
       text: data.text,
-      sender: socket.id, // quan trọng
-    }); // broadcast ra cho mọi client
-  });
-
-  socket.on("handle_reaction", (data: { postId: string; name: string; userId: string }) => {
-    io.emit("handle_reaction", data);
-  });
-
-  socket.on("add_reaction", (data: { postId: string; emoji: string; userId: string }) => {
-    io.emit("add_reaction", data);
+      sender: socket.id,
+    });
   });
 
   socket.on("disconnect", () => {
@@ -40,4 +24,4 @@ io.on("connection", (socket: Socket) => {
   });
 });
 
-console.log("WebSocket server running on ws://192.168.67.100:4000");
+console.log("WebSocket server running on ws://192.168.1.34:4000");

@@ -1,6 +1,7 @@
 "use client";
 import React, { ReactNode, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { SocketProvider } from "./socket-provider";
 
 const combineProviders = (...providers: React.ComponentType<{ children: ReactNode }>[]) =>
   providers.reduce(
@@ -13,7 +14,7 @@ const combineProviders = (...providers: React.ComponentType<{ children: ReactNod
     ({ children }: { children: ReactNode }) => <>{children}</>
   );
 
-const CustomProviders = combineProviders();
+const CustomProviders = combineProviders(SocketProvider);
 
 export default function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());

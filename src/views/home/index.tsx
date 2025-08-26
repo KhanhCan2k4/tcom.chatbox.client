@@ -10,7 +10,6 @@ import { Role } from "@/constants/enum";
 
 export default function HomeView() {
   const [messages, setMessages] = useState<{ role: Role; content: string }[]>([]);
-  const [isHistoryOpen, setIsHistoryOpen] = useState(true);
   const [loading, setLoading] = useState(false);
   const [isLoadingTyping, setIsLoadingTyping] = useState(false);
 
@@ -149,6 +148,7 @@ export default function HomeView() {
   }, []);
 
   const hasMessages = messages.length > 0;
+
   return (
     <div className="flex-1 relative flex flex-col">
       <Header />

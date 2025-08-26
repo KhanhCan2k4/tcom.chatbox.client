@@ -13,7 +13,11 @@ import {
   IoGrid,
   IoNotificationsOutline,
   IoArrowUpOutline,
+  IoArrowDownOutline,
+  IoSendSharp,
 } from "react-icons/io5";
+import { BsArrowRight } from "react-icons/bs";
+import { Bot, User } from "lucide-react";
 const Icons: any = {
   FcGoogle,
   FaGithub,
@@ -34,6 +38,11 @@ const Icons: any = {
   IoGrid,
   IoNotificationsOutline,
   IoArrowUpOutline,
+  IoArrowDownOutline,
+  BsArrowRight,
+  IoSendSharp,
+  Bot,
+  User,
 };
 
 export default Icons;
