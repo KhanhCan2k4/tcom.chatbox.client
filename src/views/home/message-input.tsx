@@ -53,7 +53,7 @@ export default function MessageInput({ placeholder, isLoadingTyping, onSend }: T
       onClick={() => textbox.current?.focus()}
       className={`relative flex ${
         isMultiline ? "flex-col items-end" : "flex-row items-center"
-      } gap-3 bg-white dark:bg-[#303030] py-3 px-4 rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-full transition-all duration-200 ease-in-out`}
+      } gap-3 bg-white dark:bg-[#303030] py-2 md:py-3 px-2 md:px-4 rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-full transition-all duration-200 ease-in-out`}
     >
       <textarea
         ref={textbox}

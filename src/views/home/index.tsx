@@ -152,7 +152,7 @@ export default function HomeView() {
   return (
     <div className="flex-1 relative flex flex-col">
       <Header />
-      <div className="relative flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl mx-auto">
+      <div className="px-2 relative flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl mx-auto">
         <div
           ref={containerRef}
           className=" mx-auto overflow-y-auto pt-12 pb-12 w-full min-h-[calc(100vh-12rem)]"
@@ -166,7 +166,7 @@ export default function HomeView() {
           <div ref={bottomRef} />
         </div>
         <div
-          className={`flex flex-col items-center justify-center w-full px-4 ${
+          className={`flex flex-col items-center justify-center w-full ${
             hasMessages
               ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
               : "absolute inset-0 flex justify-center"
