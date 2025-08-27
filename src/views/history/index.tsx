@@ -47,11 +47,6 @@ export default function HistoryView({ mode, setMode }: TMode) {
       name: "Search Conversation",
       action: () => setIsModalOpen(true),
     },
-    {
-      icon: <BsFillPeopleFill />,
-      name: "Chat With Others",
-      action: () => handleClick("Chat With Others"),
-    },
   ];
   const historyList = [
     "kết quả tìm kiếm 1 test độ dài của slidebar bên phải",

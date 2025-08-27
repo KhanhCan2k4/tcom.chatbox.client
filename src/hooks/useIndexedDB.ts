@@ -1,7 +1,6 @@
 import { IDBPDatabase, openDB } from "idb";
 
 const DB_NAME = process.env.NEXT_PUBLIC_INDEXED_DB_NAME ?? "CHATBOX_AI";
-const DB_VERSION = process.env.NEXT_PUBLIC_INDEXED_DB_VERSION ?? "INDEXED_DB_VERSION";
 
 type StoredData<T> = {
   _key: string | number;

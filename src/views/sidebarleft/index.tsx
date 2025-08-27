@@ -28,7 +28,7 @@ export function SidebarLeftContainer() {
     else router.push(URLS.MAIN.MESSAGES);
   };
   return (
-    <aside className="flex flex-col">
+    <aside className="flex">
       {sidebarMode === Mode.USER ? (
         <MessageSidebarContainer mode={sidebarMode} setMode={handleSwitch} />
       ) : (

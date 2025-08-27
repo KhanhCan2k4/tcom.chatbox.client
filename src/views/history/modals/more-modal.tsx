@@ -9,11 +9,11 @@ type TMoreModalProps = {
   onClose: () => void;
   position: { x: number; y: number };
 };
-  const menuOpenMoreItems = [
-    { icon: <MdDriveFileRenameOutline />, name: "Rename" },
-    { icon: <MdDelete />, name: "Delete" },
-    { icon: <FaShare />, name: "Share" },
-  ];
+const menuOpenMoreItems = [
+  { icon: <MdDriveFileRenameOutline />, name: "Rename" },
+  { icon: <MdDelete />, name: "Delete" },
+  { icon: <FaShare />, name: "Share" },
+];
 export default function MoreModal({ onClose, position }: TMoreModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
