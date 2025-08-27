@@ -58,7 +58,6 @@ const Icons: any = {
   IoMdMore,
   LuLogOut,
   MdSupportAgent,
-
 };
 
 export default Icons;

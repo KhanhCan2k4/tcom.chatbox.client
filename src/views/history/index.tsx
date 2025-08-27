@@ -41,7 +41,6 @@ export default function HistoryView({}) {
       name: "Search Conversation",
       action: () => setIsModalOpen(true),
     },
-
   ];
   const historyList = [
     "kết quả tìm kiếm 1 test độ dài của slidebar bên phải",
@@ -66,11 +65,11 @@ export default function HistoryView({}) {
     setMorePosition({ x: rect.right + 5, y: rect.top });
     setIsMoreOpen(true);
   };
-const handleProfileClick = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-  setProfileModalPosition({ x: rect.left, y: rect.top - 240 });
-  setIsProfileModalOpen((prev) => !prev);
-};
+  const handleProfileClick = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    setProfileModalPosition({ x: rect.left, y: rect.top - 240 });
+    setIsProfileModalOpen((prev) => !prev);
+  };
   return (
     <div>
       {isHistoryOpen ? (
@@ -114,7 +113,7 @@ const handleProfileClick = (event: React.MouseEvent<HTMLButtonElement, MouseEven
               ))}
             </div>
           </div>
-          
+
           <button
             className={`profile  border-t dark:border-gray-300/20 border-gray-300
              flex items-center  transition-all duration-300 ease-in-out
@@ -127,7 +126,6 @@ const handleProfileClick = (event: React.MouseEvent<HTMLButtonElement, MouseEven
                 <Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-full" />
               }
               name="Doraemon"
-            
             />
             <div className="mr-2 text-xl text-black dark:text-white">
               <Icons.IoIosArrowUp />
