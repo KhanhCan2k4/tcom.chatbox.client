@@ -14,9 +14,10 @@ import {
   IoNotificationsOutline,
   IoArrowUpOutline,
 } from "react-icons/io5";
-
+import { LuLogOut } from "react-icons/lu";
+import { MdSupportAgent } from "react-icons/md";
 import { FaShare } from "react-icons/fa";
-import { MdDelete,MdDriveFileRenameOutline } from "react-icons/md";
+import { MdDelete, MdDriveFileRenameOutline } from "react-icons/md";
 import { IoIosArrowUp } from "react-icons/io";
 import { FaQuestionCircle } from "react-icons/fa";
 import { TbMessageChatbotFilled } from "react-icons/tb";
@@ -54,7 +55,10 @@ const Icons: any = {
   BsFillPeopleFill,
   LuPanelLeftClose,
   LuPanelRightClose,
-  IoMdMore
+  IoMdMore,
+  LuLogOut,
+  MdSupportAgent,
+
 };
 
 export default Icons;

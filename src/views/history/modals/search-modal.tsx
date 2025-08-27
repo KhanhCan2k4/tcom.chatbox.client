@@ -5,7 +5,6 @@ import HistoryItem from "@/components/history-item";
 import { useEffect, useRef } from "react";
 import Icons from "@/constants/icons";
 
-
 type TSearchModalProps = {
   historyList: string[];
   onClose: () => void;

@@ -2,7 +2,7 @@
 import logo from "@assets/message.png";
 import Image from "next/image";
 
-import {useState } from "react";
+import { useState } from "react";
 import MenuItem from "@/components/menu-item";
 import UserItem from "@/components/user-item";
 import HistoryItem from "@/components/history-item";
@@ -41,11 +41,7 @@ export default function HistoryView({}) {
       name: "Search Conversation",
       action: () => setIsModalOpen(true),
     },
-    {
-      icon: <Icons.BsFillPeopleFill />,
-      name: "Chat With Others",
-      action: () => handleClick("Chat With Others"),
-    },
+
   ];
   const historyList = [
     "kết quả tìm kiếm 1 test độ dài của slidebar bên phải",
@@ -70,11 +66,11 @@ export default function HistoryView({}) {
     setMorePosition({ x: rect.right + 5, y: rect.top });
     setIsMoreOpen(true);
   };
-  const handleProfileClick = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
-    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-    setProfileModalPosition({ x: rect.left, y: rect.top - 240 });
-    setIsProfileModalOpen(true);
-  };
+const handleProfileClick = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+  setProfileModalPosition({ x: rect.left, y: rect.top - 240 });
+  setIsProfileModalOpen((prev) => !prev);
+};
   return (
     <div>
       {isHistoryOpen ? (
@@ -82,8 +78,8 @@ export default function HistoryView({}) {
           className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 h-screen z-50
       transition-all duration-300 ease-in-out w-64"
         >
-          <div className="menu px-2 py-1">
-            <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5 justify-between">
+          <div className="menu  py-1 mx-3">
+            <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2  py-0.5 justify-between">
               <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
               <button
                 className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 
@@ -93,7 +89,7 @@ export default function HistoryView({}) {
                 <Icons.LuPanelLeftClose className="w-5 h-5" />
               </button>
             </div>
-            <div className="ListItem space-y-0.5 transition-all duration-300 ease-in-out">
+            <div className="ListItem  transition-all duration-300 ease-in-out">
               {sidebarActionsItem
                 .filter((_, index) => index !== 0)
                 .map((item, index) => (
@@ -101,11 +97,11 @@ export default function HistoryView({}) {
                 ))}
             </div>
           </div>
-          <div className="history flex-1 overflow-y-auto px-2 py-1 mt-2">
-            <div className="name pt-1 w-full rounded-lg flex items-center gap-2 py-0.5">
-              <span className=" text-left font-bold ml-2 cursor-pointer py-2">Chat History</span>
+          <div className="history flex-1 overflow-y-auto  py-1 mt-2 mx-3">
+            <div className="name w-full rounded-lg flex items-center gap-2 py-0.5">
+              <span className="text-left font-bold cursor-pointer py-2 mx-2">Chat History</span>
             </div>
-            <div className="listItem overflow-y-auto max-h-[95%]">
+            <div className="listItem overflow-y-auto max-h-[95%] ">
               {historyList.map((title, index) => (
                 <HistoryItem
                   key={index}
@@ -118,21 +114,22 @@ export default function HistoryView({}) {
               ))}
             </div>
           </div>
+          
           <button
-            className={`profile h-[60px] border-t dark:border-gray-300/20 border-gray-300 
-             flex items-center px-1 transition-all duration-300 ease-in-out
-             hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer
+            className={`profile  border-t dark:border-gray-300/20 border-gray-300
+             flex items-center  transition-all duration-300 ease-in-out
+             hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer py-2
              ${isProfileModalOpen ? "bg-gray-300 dark:bg-gray-900" : ""}`}
             onClick={handleProfileClick}
           >
             <UserItem
               avatar={
-                <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
+                <Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-full" />
               }
               name="Doraemon"
-              status="online"
+            
             />
-            <div className="mr-2 text-2xl text-black dark:text-white">
+            <div className="mr-2 text-xl text-black dark:text-white">
               <Icons.IoIosArrowUp />
             </div>
           </button>
@@ -160,11 +157,11 @@ export default function HistoryView({}) {
           ))}
           <button
             className="mt-auto mb-2  dark:bg-black
-         w-7 h-7 flex items-center justify-center rounded-full transition-all duration-300 ease-in-out 
+         w-full  flex items-center justify-center rounded-full transition-all duration-300 ease-in-out 
           hover:bg-gray-300/80 hover:text-gray-900 hover:dark:bg-gray-900 hover:shadow-md"
             onClick={handleProfileClick}
           >
-            <Image src={logo} alt="profile" className="rounded-full object-contain w-8 h-8" />
+            <Image src={logo} alt="profile" className="rounded-full object-contain w-7 h-7" />
           </button>
         </div>
       )}

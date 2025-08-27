@@ -3,16 +3,15 @@ import { useEffect, useRef } from "react";
 import MenuItem from "@/components/menu-item";
 import Icons from "@/constants/icons";
 
-
 type TMoreModalProps = {
   onClose: () => void;
   position: { x: number; y: number };
 };
-  const menuOpenMoreItems = [
-    { icon: <Icons.MdDriveFileRenameOutline />, name: "Rename" },
-    { icon: <Icons.MdDelete />, name: "Delete" },
-    { icon: <Icons.FaShare />, name: "Share" },
-  ];
+const menuOpenMoreItems = [
+  { icon: <Icons.MdDriveFileRenameOutline />, name: "Rename" },
+  { icon: <Icons.MdDelete />, name: "Delete" },
+  { icon: <Icons.FaShare />, name: "Share" },
+];
 export default function MoreModal({ onClose, position }: TMoreModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
