@@ -1,13 +1,5 @@
+import { TButton } from "@/global/types";
 import React from "react";
-
-type TButton = {
-  label?: string;
-  onClick?: () => void;
-  variant?: "circle" | "pill" | "default";
-  icon?: React.ReactNode;
-  disabled?: boolean;
-  color?: "green" | "red" | "blue" | "yellow" | "gray";
-};
 
 export default function Button({
   label,

@@ -1,7 +1,6 @@
-"use client";
 import { io } from "socket.io-client";
 
-const socket = io(`${process.env.SOCKET_PORT}/chat'`, {
+const socket = io(process.env.SOCKET_URL, {
   transports: ["websocket"],
   withCredentials: true,
   reconnection: true,

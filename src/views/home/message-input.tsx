@@ -9,6 +9,7 @@ type TMessageInputProps = {
 export default function MessageInput({ placeholder, isLoadingTyping, onSend }: TMessageInputProps) {
   const [value, setValue] = useState("");
   const textbox = useRef<HTMLTextAreaElement>(null);
+  const [isMultiline, setIsMultiline] = useState(false);
   const MAX_HEIGHT = 200;
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -22,7 +23,7 @@ export default function MessageInput({ placeholder, isLoadingTyping, onSend }: T
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter") {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSend();
       setValue("");
@@ -30,10 +31,18 @@ export default function MessageInput({ placeholder, isLoadingTyping, onSend }: T
   };
 
   function adjustHeight() {
+    const lineHeight = 28;
     if (textbox.current) {
+      if (!value.trim()) {
+        textbox.current.style.height = `${lineHeight}px`;
+        setIsMultiline(false);
+        return;
+      }
+
       textbox.current.style.maxHeight = `${MAX_HEIGHT}px`;
-      textbox.current.style.height = `${15}px`;
       textbox.current.style.height = `${textbox.current.scrollHeight}px`;
+
+      setIsMultiline(textbox.current.scrollHeight > lineHeight);
     }
   }
 
@@ -42,7 +51,9 @@ export default function MessageInput({ placeholder, isLoadingTyping, onSend }: T
   return (
     <div
       onClick={() => textbox.current?.focus()}
-      className="relative flex flex-col items-end gap-3 bg-background py-3 px-4 rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-full"
+      className={`relative flex ${
+        isMultiline ? "flex-col items-end" : "flex-row items-center"
+      } gap-3 bg-white dark:bg-[#303030] py-2 md:py-3 px-2 md:px-4 rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-full transition-all duration-200 ease-in-out`}
     >
       <textarea
         ref={textbox}
@@ -50,7 +61,7 @@ export default function MessageInput({ placeholder, isLoadingTyping, onSend }: T
         placeholder={placeholder}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
-        className="w-full h-[24px] ml-3 outline-none resize-none"
+        className="w-full h-7 ml-3 outline-none resize-none overflow-hidden transition-all duration-200 ease-in-out"
       />
       <button
         onClick={handleSend}

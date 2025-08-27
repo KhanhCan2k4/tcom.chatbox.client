@@ -10,8 +10,10 @@ import SearchModal from "./modals/search-modal";
 import ProfileModal from "./modals/profile-modal";
 import MoreModal from "./modals/more-modal";
 import Icons from "@/constants/icons";
+import { TMode } from "@/constants/types";
+import { ToggleSidebar } from "@/components/toggle-sidebar";
 
-export default function HistoryView({}) {
+export default function HistoryView({ mode, setMode }: TMode) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
@@ -43,7 +45,7 @@ export default function HistoryView({}) {
     },
   ];
   const historyList = [
-    "kết quả tìm kiếm 1 test độ dài của slidebar bên phải",
+    "kết quả tìm kiếm 1 test độ dài của slidebar bên phải 1234567890-0987654321",
     "kết quả tìm kiếm 2",
     "kết quả tìm kiếm 3",
     "kết quả tìm kiếm 4",
@@ -74,12 +76,12 @@ export default function HistoryView({}) {
     <div>
       {isHistoryOpen ? (
         <div
-          className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 h-screen z-50
-      transition-all duration-300 ease-in-out w-64"
+          className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 min-h-screen z-50
+      transition-all duration-300 ease-in-out"
         >
-          <div className="menu  py-1 mx-3">
+          <div className="menu mx-3 py-1 mt-2">
             <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2  py-0.5 justify-between">
-              <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
+              <ToggleSidebar mode={mode} setMode={setMode} />
               <button
                 className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 
              transition-colors flex items-center justify-center"
@@ -113,27 +115,29 @@ export default function HistoryView({}) {
               ))}
             </div>
           </div>
-
-          <button
-            className={`profile  border-t dark:border-gray-300/20 border-gray-300
-             flex items-center  transition-all duration-300 ease-in-out
-             hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer py-2
+          <div className="px-2 py-2 border-t dark:border-gray-300/20 border-gray-300 w-full">
+            <button
+              className={`profile  w-[98%]
+             flex justify-between items-center  transition-all duration-300 ease-in-out rounded-xl py-2 px-1 
+             hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer 
              ${isProfileModalOpen ? "bg-gray-300 dark:bg-gray-900" : ""}`}
-            onClick={handleProfileClick}
-          >
-            <UserItem
-              avatar={
-                <Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-full" />
-              }
-              name="Doraemon"
-            />
-            <div className="mr-2 text-xl text-black dark:text-white">
-              <Icons.IoIosArrowUp />
-            </div>
-          </button>
+              onClick={handleProfileClick}
+            >
+              <UserItem
+                avatar={
+                  <Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-full" />
+                }
+                name="Doraemon Doraemon Doraemon Doraemon "
+              />
+              <div className="mr-1 text-xl text-black dark:text-white">
+                <Icons.IoIosArrowUp />
+              </div>
+            </button>
+          </div>
         </div>
+        
       ) : (
-        <div className="smailSidebar sticky top-0 h-screen w-12 bg-gray-100 dark:bg-black flex flex-col items-center py-1 transition-all duration-300 ease-in-out">
+        <div className="smallSidebar sticky top-0 h-screen w-12 bg-gray-100 dark:bg-black flex flex-col items-center py-1 transition-all duration-300 ease-in-out">
           {sidebarActionsItem.map((item, index) => (
             <div key={index} className="relative group flex flex-col items-center w-full">
               <button
