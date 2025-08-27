@@ -135,7 +135,6 @@ export default function HistoryView({ mode, setMode }: TMode) {
             </button>
           </div>
         </div>
-        
       ) : (
         <div className="smallSidebar sticky top-0 h-screen w-12 bg-gray-100 dark:bg-black flex flex-col items-center py-1 transition-all duration-300 ease-in-out">
           {sidebarActionsItem.map((item, index) => (
