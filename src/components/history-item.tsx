@@ -26,7 +26,7 @@ export default function HistoryItem({
               ? "dark:bg-gray-900 dark:hover:bg-gray-700 bg-gray-300 hover:bg-gray-300"
               : "dark:hover:bg-gray-500 hover:bg-gray-200"
         }
-        ${isActive && isSelected ? "bg-red-100" : ""} `}
+        ${isActive && isSelected ? " bg-gray-400" : ""} `}
     >
       <button
         className="flex-1 h-full  text-left font-medium truncate cursor-pointer px-3"
