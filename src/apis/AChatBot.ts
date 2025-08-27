@@ -3,7 +3,7 @@ import axios from "axios";
 
 export async function ChatBotResponse(userMessage: string): Promise<string> {
   try {
-    const promt = `Trả lời câu hỏi 1 cách thân thiện thêm emoji cho sinh động và gẫn gũi: ${userMessage}`;
+    const promt = `Trả lời câu hỏi 1 cách thân thiện và gẫn gũi: ${userMessage}`;
     const res = await axios.post(
       `${URLS.CHATBOT.BASE_URL}/gemini-2.0-flash:generateContent?key=${URLS.CHATBOT.API_KEY}`,
       {
