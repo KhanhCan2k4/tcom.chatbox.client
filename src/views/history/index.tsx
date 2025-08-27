@@ -12,7 +12,6 @@ import MoreModal from "./modals/more-modal";
 import Icons from "@/constants/icons";
 
 export default function HistoryView({}) {
-  
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
