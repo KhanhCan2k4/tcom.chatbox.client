@@ -10,8 +10,9 @@ import SearchModal from "./modals/search-modal";
 import ProfileModal from "./modals/profile-modal";
 import MoreModal from "./modals/more-modal";
 import Icons from "@/constants/icons";
+import { TMode } from "@/constants/types";
 
-export default function HistoryView({}) {
+export default function HistoryView({ mode, setMode }: TMode) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
@@ -74,8 +75,8 @@ export default function HistoryView({}) {
     <div>
       {isHistoryOpen ? (
         <div
-          className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 h-screen z-50
-      transition-all duration-300 ease-in-out w-64"
+          className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 min-h-screen z-50
+      transition-all duration-300 ease-in-out"
         >
           <div className="menu  py-1 mx-3">
             <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2  py-0.5 justify-between">

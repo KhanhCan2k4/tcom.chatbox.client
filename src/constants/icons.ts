@@ -1,6 +1,8 @@
 import { FcGoogle } from "react-icons/fc";
 import { FaGithub, FaFacebook, FaArrowUp, FaSquare } from "react-icons/fa";
 import { TbError404, TbMessageChatbot, TbUsers } from "react-icons/tb";
+import { IoSearchSharp } from "react-icons/io5";
+import { IoIosCloseCircle } from "react-icons/io";
 import {
   IoSettingsSharp,
   IoHomeSharp,
@@ -13,6 +15,8 @@ import {
   IoGrid,
   IoNotificationsOutline,
   IoArrowUpOutline,
+  IoArrowDownOutline,
+  IoSendSharp,
 } from "react-icons/io5";
 import { LuLogOut } from "react-icons/lu";
 import { MdSupportAgent } from "react-icons/md";
@@ -25,6 +29,8 @@ import { FaHistory } from "react-icons/fa";
 import { BsFillPeopleFill } from "react-icons/bs";
 import { LuPanelLeftClose, LuPanelRightClose } from "react-icons/lu";
 import { IoMdMore } from "react-icons/io";
+import { BsArrowRight } from "react-icons/bs";
+import { Bot, User } from "lucide-react";
 const Icons: any = {
   FcGoogle,
   FaGithub,
@@ -58,6 +64,13 @@ const Icons: any = {
   IoMdMore,
   LuLogOut,
   MdSupportAgent,
+  IoArrowDownOutline,
+  BsArrowRight,
+  IoSendSharp,
+  Bot,
+  User,
+  IoIosCloseCircle,
+  IoSearchSharp,
 };
 
 export default Icons;

@@ -1,5 +1,3 @@
-import Button from "@/components/button";
-import Icons from "@/constants/icons";
 import React from "react";
 
 export default function AuthLayout({
@@ -12,7 +10,7 @@ export default function AuthLayout({
       <h1 className="text-2xl font-bold p-3">ASK TCOM</h1>
       <div className="mx-auto flex flex-col justify-center items-center">
         {children}
-        <div className="text-xs text-center text-gray-500 mt-6">
+        <div className="text-xs text-center text-gray-500">
           <a href="#" className="hover:underline">
             Terms of Use
           </a>{" "}
