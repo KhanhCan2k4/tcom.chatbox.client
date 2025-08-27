@@ -26,8 +26,8 @@ export default function SearchModal({ historyList, onClose }: TSearchModalProps)
   return (
     <div
       ref={modalRef}
-      className="fixed left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 bg-gray-200
-               dark:bg-gray-900 border border-gray-600 shadow-lg rounded-lg w-220 p-4 z-50"
+      className="fixed left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 bg-gray-100
+               dark:bg-gray-900 border border-gray-600 shadow-lg rounded-lg lg:w-220 md:w-100 sm:w-80 p-4 z-50"
     >
       <div className="flex items-center justify-between mb-3">
         <h2 className="font-bold dark:text-white">Search Conversation</h2>

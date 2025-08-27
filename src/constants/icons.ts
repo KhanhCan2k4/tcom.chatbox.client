@@ -15,6 +15,7 @@ import {
   IoNotificationsOutline,
   IoArrowUpOutline,
 } from "react-icons/io5";
+import { LuMenu } from "react-icons/lu";
 import { LuLogOut } from "react-icons/lu";
 import { MdSupportAgent } from "react-icons/md";
 import { FaShare } from "react-icons/fa";
@@ -61,8 +62,8 @@ const Icons: any = {
   LuLogOut,
   MdSupportAgent,
   IoSearchSharp,
-  IoIosCloseCircle
-
+  IoIosCloseCircle,
+  LuMenu,
 };
 
 export default Icons;

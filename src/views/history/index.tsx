@@ -12,6 +12,7 @@ import MoreModal from "./modals/more-modal";
 import Icons from "@/constants/icons";
 
 export default function HistoryView({}) {
+  
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
@@ -98,7 +99,7 @@ export default function HistoryView({}) {
           </div>
           <div className="history flex-1 overflow-y-auto  py-1 mt-2 mx-3">
             <div className="name w-full rounded-lg flex items-center gap-2 py-0.5">
-              <span className="text-left font-bold cursor-pointer py-2 mx-2">Chat History</span>
+              <span className="text-left font-bold cursor-pointer py-2 mx-3">Chat History</span>
             </div>
             <div className="listItem overflow-y-auto max-h-[95%] ">
               {historyList.map((title, index) => (
@@ -135,28 +136,26 @@ export default function HistoryView({}) {
       ) : (
         <div className="smailSidebar sticky top-0 h-screen w-12 bg-gray-100 dark:bg-black flex flex-col items-center py-1 transition-all duration-300 ease-in-out">
           {sidebarActionsItem.map((item, index) => (
-            <div key={index} className="relative group w-full flex justify-center">
+            <div key={index} className="relative group flex flex-col items-center w-full">
               <button
-                className="p-2 rounded mt-2 w-[95%] hover:bg-gray-200 dark:hover:bg-gray-600 
-             flex items-center justify-center transition-all duration-300 dark:text-white"
+                className="p-2 mt-2 w-full rounded flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 
+         dark:text-white transition-all duration-300"
                 onClick={item.action}
               >
                 {item.icon}
               </button>
               <span
-                className="absolute top-1/2 left-[110%] -translate-y-1/2 
-             whitespace-nowrap bg-gray-200 dark:bg-gray-800 dark:text-white 
-             text-sm px-2 py-1 rounded shadow
-             opacity-0 group-hover:opacity-100 transition-all duration-200"
+                className="absolute left-full ml-2 top-4/7 -translate-y-1/2 whitespace-nowrap 
+         bg-gray-200 dark:bg-gray-800 dark:text-white text-sm px-2 py-1.5 rounded shadow 
+         opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50"
               >
                 {item.name}
               </span>
             </div>
           ))}
           <button
-            className="mt-auto mb-2  dark:bg-black
-         w-full  flex items-center justify-center rounded-full transition-all duration-300 ease-in-out 
-          hover:bg-gray-300/80 hover:text-gray-900 hover:dark:bg-gray-900 hover:shadow-md"
+            className="mt-auto mb-2 w-full flex items-center justify-center rounded-full dark:bg-black
+     hover:bg-gray-300/80 hover:text-gray-900 hover:dark:bg-gray-900 hover:shadow-md transition-all duration-300 ease-in-out"
             onClick={handleProfileClick}
           >
             <Image src={logo} alt="profile" className="rounded-full object-contain w-7 h-7" />
