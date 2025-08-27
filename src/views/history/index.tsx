@@ -17,7 +17,7 @@ import MoreModal from "./modals/more-modal";
 import { TMode } from "@/constants/types";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 
-export default function HistoryView({ mode, setMode }: TMode) {
+export default function HistoryView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
@@ -85,7 +85,7 @@ export default function HistoryView({ mode, setMode }: TMode) {
         >
           <div className="menu px-2 py-1">
             <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5 justify-between">
-              <ToggleSidebar mode={mode} setMode={setMode} />
+              <ToggleSidebar />
               <button
                 className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 
              transition-colors flex items-center justify-center"

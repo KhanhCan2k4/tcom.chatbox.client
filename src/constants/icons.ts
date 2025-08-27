@@ -18,6 +18,7 @@ import {
 } from "react-icons/io5";
 import { BsArrowRight } from "react-icons/bs";
 import { Bot, User } from "lucide-react";
+import { AddIcon, SearchIcon } from "./svgs";
 const Icons: any = {
   FcGoogle,
   FaGithub,
@@ -43,6 +44,8 @@ const Icons: any = {
   IoSendSharp,
   Bot,
   User,
+  SearchIcon,
+  AddIcon,
 };
 
 export default Icons;

@@ -5,31 +5,38 @@ import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/utils/util";
 import { v4 } from "uuid";
-import { TMode } from "@/constants/types";
+import Icons from "@/constants/icons";
+import ButtonCustom from "@/components/button";
 
-export function MessageSidebarContainer({ mode, setMode }: TMode) {
+export function MessageSidebarContainer() {
   return (
     <div className="flex flex-col h-full bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
-      <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
-        <ToggleSidebar mode={mode} setMode={setMode} />
-        <button className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-lg text-sm shadow hover:from-blue-600 hover:to-blue-700 transition">
-          + New Chat
-        </button>
+      <div className="p-3 flex justify-between items-center">
+        <ToggleSidebar />
+        <ButtonCustom
+          variant="outline"
+          icon={<Icons.AddIcon className="size-5" />}
+          label="New Chat"
+          size="sm"
+          color="blue"
+        />
       </div>
 
-      <div className="p-3 border-b border-gray-200 dark:border-gray-700 flex items-center gap-2">
+      <div className="relative w-full pb-3 px-3">
         <input
           type="text"
-          placeholder="Search..."
-          className="flex-1 border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm bg-gray-50 dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Search documents..."
+          className="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 dark:border-gray-600
+              bg-white dark:bg-gray-900 text-sm focus:ring-2 focus:ring-blue-500
+              focus:border-blue-500 outline-none transition-all"
         />
-        <button className="text-gray-500 dark:text-gray-400">🔍</button>
+        <Icons.SearchIcon className="absolute left-6 top-5 -translate-y-1/2 w-5 h-5 text-gray-400 hover:text-blue-500 cursor-pointer" />
       </div>
 
-      <div className="flex-1 overflow-y-auto p-3 space-y-3">
+      <div className="flex-1 overflow-y-auto p-3 space-y-3 border-t border-t-gray-200 dark:border-t-gray-600">
         {[
           {
-            id: v4(),
+            id: "1",
             name: "Luy Robin",
             avatar: "/avatar1.png",
             lastMsg: "Most of its text is made up from sections of Cicero's De finibus...",
@@ -37,7 +44,7 @@ export function MessageSidebarContainer({ mode, setMode }: TMode) {
             unread: 2,
           },
           {
-            id: v4(),
+            id: "2",
             name: "Jared Sunn",
             avatar: "/avatar2.png",
             lastMsg: "🎤 Voice message (01:15)",
@@ -45,7 +52,7 @@ export function MessageSidebarContainer({ mode, setMode }: TMode) {
             unread: 1,
           },
           {
-            id: v4(),
+            id: "3",
             name: "Nika Jerrardo",
             avatar: "/avatar3.png",
             lastMsg: "Cicero famously orated against his political opponent Lucius...",
@@ -53,7 +60,7 @@ export function MessageSidebarContainer({ mode, setMode }: TMode) {
             unread: 0,
           },
           {
-            id: v4(),
+            id: "4",
             name: "Luy Robin",
             avatar: "/avatar1.png",
             lastMsg: "Most of its text is made up from sections of Cicero's De finibus...",
@@ -61,7 +68,7 @@ export function MessageSidebarContainer({ mode, setMode }: TMode) {
             unread: 2,
           },
           {
-            id: v4(),
+            id: "5",
             name: "Jared Sunn",
             avatar: "/avatar2.png",
             lastMsg: "🎤 Voice message (01:15)",
@@ -69,7 +76,7 @@ export function MessageSidebarContainer({ mode, setMode }: TMode) {
             unread: 1,
           },
           {
-            id: v4(),
+            id: "6",
             name: "Nika Jerrardo",
             avatar: "/avatar3.png",
             lastMsg: "Cicero famously orated against his political opponent Lucius...",
