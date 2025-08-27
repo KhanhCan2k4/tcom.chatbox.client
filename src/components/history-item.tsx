@@ -18,7 +18,7 @@ export default function HistoryItem({
 }: HistoryItemProps) {
   return (
     <div
-      className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 max-w-[270px]
+      className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 max-w-[280px]
         ${
           isActive
             ? "bg-gray-300 dark:hover:bg-gray-800 dark:bg-gray-700 hover:bg-gray-400 "
