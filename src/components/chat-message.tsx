@@ -16,7 +16,7 @@ export default function ChatMessage({ role, label }: TChatMessageProps) {
           {label}
         </div>
       ) : (
-        <div className="py-1.5 px-4 pt-5 pb-10 prose dark:prose-invert max-w-none">
+        <div className="py-1.5 md:pr-4 pt-5 pb-10 prose dark:prose-invert max-w-none">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{label}</ReactMarkdown>
         </div>
       )}
