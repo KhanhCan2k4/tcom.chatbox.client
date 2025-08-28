@@ -13,7 +13,7 @@ import Icons from "@/constants/icons";
 import { TMode } from "@/constants/types";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 
-export default function HistoryView({ mode, setMode }: TMode) {
+export default function HistoryView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
@@ -79,11 +79,11 @@ export default function HistoryView({ mode, setMode }: TMode) {
           className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 min-h-screen z-50
       transition-all duration-300 ease-in-out"
         >
-          <div className="menu mx-3 py-1 mt-2">
-            <div className="logo pt-1 ml-2 w-full h-[40px] rounded-lg flex items-center gap-2  py-0.5 justify-between">
-              <ToggleSidebar mode={mode} setMode={setMode} />
+          <div className="menu px-3 py-1">
+            <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-1 py-0.5 justify-between">
+              <ToggleSidebar />
               <button
-                className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 mr-2
+                className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 
              transition-colors flex items-center justify-center"
                 onClick={() => setIsHistoryOpen(false)}
               >
