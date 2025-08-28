@@ -67,14 +67,14 @@ export default function ChatContainer() {
 
   return (
     <div className="flex flex-col h-screen w-full relative bg-gray-50 dark:bg-gray-900 overflow-hidden transition-colors">
-      <div className="sticky top-0 z-10 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center gap-2 shadow-sm">
+      <div className="p-3 sticky top-0 z-10 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-70 flex items-center gap-3 shadow-sm">
         <button
-          className="md:hidden p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+          className="md:hidden rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
           onClick={() => router.push("/messages")}
         >
           <Icons.IoArrowBack size={22} className="text-gray-700 dark:text-gray-200" />
         </button>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <Image
             src={"https://i.pravatar.cc/150?img=12"}
             alt=""
@@ -85,7 +85,7 @@ export default function ChatContainer() {
           <span className="font-medium text-gray-900 dark:text-gray-100">User Name</span>
         </div>
       </div>
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4" onScroll={handleScroll}>
+      <div className="p-3 flex-1 overflow-y-auto space-y-3" onScroll={handleScroll}>
         <AnimatePresence>
           {messages.map((msg, index) => (
             <motion.div
@@ -122,7 +122,7 @@ export default function ChatContainer() {
           </motion.button>
         )}
       </AnimatePresence>
-      <div className="sticky bottom-0 border-t border-gray-200 dark:border-gray-700 px-4 py-3 bg-white dark:bg-gray-800 flex items-center gap-2 shadow-sm">
+      <div className="p-3 sticky bottom-0 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center gap-3 shadow-sm">
         <Input
           type="text"
           label="Type a message..."
@@ -133,7 +133,7 @@ export default function ChatContainer() {
         />
         <button
           onClick={sendMessage}
-          className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+          className="rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
         >
           <Icons.IoSendSharp size={24} className="text-blue-500" />
         </button>

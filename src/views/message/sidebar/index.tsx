@@ -6,113 +6,15 @@ import Image from "next/image";
 import { cn } from "@/utils/util";
 import Icons from "@/constants/icons";
 import ButtonCustom from "@/components/button";
+import { chatList } from "@/constants/fake-data";
 
 export function MessageSidebarContainer() {
-  const chatList = [
-    {
-      id: "1",
-      name: "Luy Robin",
-      avatar: "https://i.pravatar.cc/150?img=1",
-      lastMsg: "Most of its text is made up from sections of Cicero's De finibus...",
-      time: "1m ago",
-      unread: 2,
-    },
-    {
-      id: "2",
-      name: "Jared Sunn",
-      avatar: "https://i.pravatar.cc/150?img=2",
-      lastMsg: "🎤 Voice message (01:15)",
-      time: "1m ago",
-      unread: 1,
-    },
-    {
-      id: "3",
-      name: "Nika Jerrardo",
-      avatar: "https://i.pravatar.cc/150?img=3",
-      lastMsg: "Cicero famously orated against his political opponent Lucius...",
-      time: "3d ago",
-      unread: 0,
-    },
-    {
-      id: "4",
-      name: "Luy Robin",
-      avatar: "https://i.pravatar.cc/150?img=4",
-      lastMsg: "Most of its text is made up from sections of Cicero's De finibus...",
-      time: "1m ago",
-      unread: 2,
-    },
-    {
-      id: "5",
-      name: "Jared Sunn",
-      avatar: "https://i.pravatar.cc/150?img=5",
-      lastMsg: "🎤 Voice message (01:15)",
-      time: "1m ago",
-      unread: 1,
-    },
-    {
-      id: "6",
-      name: "Nika Jerrardo",
-      avatar: "/https://i.pravatar.cc/150?img=5",
-      lastMsg: "Cicero famously orated against his political opponent Lucius...",
-      time: "3d ago",
-      unread: 0,
-    },
-    {
-      id: "7",
-      name: "Luy Robin",
-      avatar: "https://i.pravatar.cc/150?img=7",
-      lastMsg: "Most of its text is made up from sections of Cicero's De finibus...",
-      time: "1m ago",
-      unread: 2,
-    },
-    {
-      id: "8",
-      name: "Jared Sunn",
-      avatar: "/https://i.pravatar.cc/150?img=8",
-      lastMsg: "🎤 Voice message (01:15)",
-      time: "1m ago",
-      unread: 1,
-    },
-    {
-      id: "9",
-      name: "Nika Jerrardo",
-      avatar: "/https://i.pravatar.cc/150?img=4",
-      lastMsg: "Cicero famously orated against his political opponent Lucius...",
-      time: "3d ago",
-      unread: 0,
-    },
-    {
-      id: "10",
-      name: "Luy Robin",
-      avatar: "https://i.pravatar.cc/150?img=10",
-      lastMsg: "Most of its text is made up from sections of Cicero's De finibus...",
-      time: "1m ago",
-      unread: 2,
-    },
-    {
-      id: "11",
-      name: "Jared Sunn",
-      avatar: "https://i.pravatar.cc/150?img=11",
-      lastMsg: "🎤 Voice message (01:15)",
-      time: "1m ago",
-      unread: 1,
-    },
-    {
-      id: "12",
-      name: "Nika Jerrardo",
-      avatar: "https://i.pravatar.cc/150?img=12",
-      lastMsg: "Cicero famously orated against his political opponent Lucius...",
-      time: "3d ago",
-      unread: 0,
-    },
-  ];
-
   return (
     <div className="flex flex-col h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
-      <div className="p-3 flex justify-between items-center border-b border-gray-200 dark:border-gray-700">
+      <div className="p-3 flex flex-col justify-between items-start gap-3 border-b border-gray-200 dark:border-gray-700">
         <ToggleSidebar />
         <ButtonCustom
-          variant="outline"
+          variant="pill"
           icon={<Icons.AddIcon className="size-5" />}
           label="New Chat"
           size="sm"
