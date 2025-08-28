@@ -1,10 +1,11 @@
-import { TChatMessageProps } from "@/global/types";
+import { Role } from "@/constants/enum";
+import { TChatMessageProps } from "@/constants/types";
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 export default function ChatMessage({ role, label }: TChatMessageProps) {
-  const isUser = role === "user";
+  const isUser = role === Role.User;
 
   return (
     <div className={`flex flex-col w-full pb-2 ${isUser ? "items-end" : "items-start"}`}>

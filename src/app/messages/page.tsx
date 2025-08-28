@@ -1,5 +1,5 @@
-import MessagesContainer from "@/views/message";
+import LoadContainer from "@/views/message/load";
 
 export default function MessagePage() {
-  return <MessagesContainer />;
+  return <LoadContainer />;
 }

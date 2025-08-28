@@ -15,6 +15,7 @@ import {
   IoArrowUpOutline,
   IoArrowDownOutline,
   IoSendSharp,
+  IoArrowBack,
 } from "react-icons/io5";
 import { BsArrowRight } from "react-icons/bs";
 import { Bot, User } from "lucide-react";
@@ -46,6 +47,7 @@ const Icons: any = {
   User,
   SearchIcon,
   AddIcon,
+  IoArrowBack,
 };
 
 export default Icons;

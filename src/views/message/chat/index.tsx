@@ -1,5 +1,4 @@
 "use client";
-import Button from "@/components/button";
 import Input from "@/components/input-custom";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
@@ -8,9 +7,12 @@ import { useSocket } from "@/providers/socket-provider";
 import { TPost } from "@/constants/types";
 import { v4 as uuidv4 } from "uuid";
 import Icons from "@/constants/icons";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 export default function ChatContainer() {
   const socket = useSocket();
+  const router = useRouter();
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<TPost[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -59,12 +61,31 @@ export default function ChatContainer() {
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const target = e.currentTarget;
-    const isBottom = target.scrollHeight - target.scrollTop <= target.clientHeight;
+    const isBottom = target.scrollHeight - target.scrollTop <= target.clientHeight + 10;
     setIsAtBottom(isBottom);
   };
+
   return (
-    <div className="flex flex-col h-full w-full">
-      <div className="flex-1 overflow-y-auto px-4 py-6 space-y-4" onScroll={handleScroll}>
+    <div className="flex flex-col h-screen w-full relative bg-gray-50 dark:bg-gray-900 overflow-hidden transition-colors">
+      <div className="sticky top-0 z-10 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center gap-2 shadow-sm">
+        <button
+          className="md:hidden p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+          onClick={() => router.push("/messages")}
+        >
+          <Icons.IoArrowBack size={22} className="text-gray-700 dark:text-gray-200" />
+        </button>
+        <div className="flex items-center gap-2">
+          <Image
+            src={"https://i.pravatar.cc/150?img=12"}
+            alt=""
+            width={35}
+            height={35}
+            className="rounded-full"
+          />
+          <span className="font-medium text-gray-900 dark:text-gray-100">User Name</span>
+        </div>
+      </div>
+      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4" onScroll={handleScroll}>
         <AnimatePresence>
           {messages.map((msg, index) => (
             <motion.div
@@ -94,26 +115,28 @@ export default function ChatContainer() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="absolute bottom-20 right-6 bg-white p-2 rounded-full shadow-md border hover:bg-gray-50"
+            className="absolute bottom-20 right-6 bg-white dark:bg-gray-800 p-2 rounded-full shadow-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
             onClick={scrollToBottom}
           >
-            <Icons.IoArrowDownOutline size={22} />
+            <Icons.IoArrowDownOutline size={22} className="text-gray-800 dark:text-gray-100" />
           </motion.button>
         )}
       </AnimatePresence>
-      <div className="border-t px-4 py-3 bg-white flex items-center gap-2 shadow-sm">
+      <div className="sticky bottom-0 border-t border-gray-200 dark:border-gray-700 px-4 py-3 bg-white dark:bg-gray-800 flex items-center gap-2 shadow-sm">
         <Input
           type="text"
           label="Type a message..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+          className="flex-1"
         />
-        <Button
-          variant="circle"
+        <button
           onClick={sendMessage}
-          icon={<Icons.IoSendSharp size={24} color="blue" />}
-        />
+          className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer"
+        >
+          <Icons.IoSendSharp size={24} className="text-blue-500" />
+        </button>
       </div>
     </div>
   );
