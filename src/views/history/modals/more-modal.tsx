@@ -1,18 +1,16 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import MenuItem from "@/components/menu-item";
-import { MdDriveFileRenameOutline } from "react-icons/md";
-import { FaShare } from "react-icons/fa";
-import { MdDelete } from "react-icons/md";
+import Icons from "@/constants/icons";
 
 type TMoreModalProps = {
   onClose: () => void;
   position: { x: number; y: number };
 };
 const menuOpenMoreItems = [
-  { icon: <MdDriveFileRenameOutline />, name: "Rename" },
-  { icon: <MdDelete />, name: "Delete" },
-  { icon: <FaShare />, name: "Share" },
+  { icon: <Icons.MdDriveFileRenameOutline />, name: "Rename" },
+  { icon: <Icons.MdDelete />, name: "Delete" },
+  { icon: <Icons.FaShare />, name: "Share" },
 ];
 export default function MoreModal({ onClose, position }: TMoreModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);

@@ -1,5 +1,6 @@
 "use client";
-import { IoMdMore } from "react-icons/io";
+
+import Icons from "@/constants/icons";
 
 type HistoryItemProps = {
   title: string;
@@ -17,7 +18,7 @@ export default function HistoryItem({
 }: HistoryItemProps) {
   return (
     <div
-      className={`group flex items-center w-full h-12 rounded-lg text-sm transition-colors duration-200
+      className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 max-w-[280px]
         ${
           isActive
             ? "bg-gray-300 dark:hover:bg-gray-800 dark:bg-gray-700 hover:bg-gray-400 "
@@ -25,22 +26,22 @@ export default function HistoryItem({
               ? "dark:bg-gray-900 dark:hover:bg-gray-700 bg-gray-300 hover:bg-gray-300"
               : "dark:hover:bg-gray-500 hover:bg-gray-200"
         }
-        ${isActive && isSelected ? "bg-red-100" : ""} `}
+        ${isActive && isSelected ? " bg-gray-400" : ""} `}
     >
       <button
-        className="flex-1 h-full px-2 text-left font-medium truncate cursor-pointer"
+        className="flex-1 h-full  text-left font-medium truncate cursor-pointer px-3"
         onClick={onClick}
       >
         {title}
       </button>
       {onMore && (
         <button
-          className={`h-12 w-8 flex items-center justify-center rounded-lg cursor-pointer transition-opacity duration-200
+          className={` w-5 flex items-center justify-center rounded-lg cursor-pointer transition-opacity duration-200
             ${isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"}
           `}
           onClick={onMore}
         >
-          <IoMdMore />
+          <Icons.IoMdMore />
         </button>
       )}
     </div>

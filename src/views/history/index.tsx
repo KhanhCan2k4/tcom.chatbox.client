@@ -1,19 +1,15 @@
 "use client";
 import logo from "@assets/message.png";
 import Image from "next/image";
-import { FaQuestionCircle } from "react-icons/fa";
-import { TbMessageChatbotFilled } from "react-icons/tb";
-import { FaHistory } from "react-icons/fa";
-import { BsFillPeopleFill } from "react-icons/bs";
-import HistoryItem from "@/components/history-item";
+
 import { useState } from "react";
 import MenuItem from "@/components/menu-item";
-import { LuPanelLeftClose, LuPanelRightClose } from "react-icons/lu";
 import UserItem from "@/components/user-item";
-import { IoIosArrowUp } from "react-icons/io";
+import HistoryItem from "@/components/history-item";
 import SearchModal from "./modals/search-modal";
 import ProfileModal from "./modals/profile-modal";
 import MoreModal from "./modals/more-modal";
+import Icons from "@/constants/icons";
 import { TMode } from "@/constants/types";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 
@@ -28,28 +24,28 @@ export default function HistoryView() {
   const [isHistoryOpen, setIsHistoryOpen] = useState(true);
   const sidebarActionsItem = [
     {
-      icon: <LuPanelRightClose />,
+      icon: <Icons.LuPanelRightClose />,
       name: "Open",
       action: () => setIsHistoryOpen(true),
     },
     {
-      icon: <FaQuestionCircle />,
+      icon: <Icons.FaQuestionCircle />,
       name: "About us",
       action: () => handleClick("About us"),
     },
     {
-      icon: <TbMessageChatbotFilled />,
+      icon: <Icons.TbMessageChatbotFilled />,
       name: "New Chat",
       action: () => handleClick("TbMessageChatbotFilled"),
     },
     {
-      icon: <FaHistory />,
+      icon: <Icons.FaHistory />,
       name: "Search Conversation",
       action: () => setIsModalOpen(true),
     },
   ];
   const historyList = [
-    "kết quả tìm kiếm 1 test độ dài của slidebar bên phải",
+    "kết quả tìm kiếm 1 test độ dài của slidebar bên phải 1234567890-0987654321",
     "kết quả tìm kiếm 2",
     "kết quả tìm kiếm 3",
     "kết quả tìm kiếm 4",
@@ -74,7 +70,7 @@ export default function HistoryView() {
   const handleProfileClick = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
     setProfileModalPosition({ x: rect.left, y: rect.top - 240 });
-    setIsProfileModalOpen(true);
+    setIsProfileModalOpen((prev) => !prev);
   };
   return (
     <div>
@@ -83,18 +79,18 @@ export default function HistoryView() {
           className="dark:bg-black bg-gray-100 flex flex-col sticky top-0 min-h-screen z-50
       transition-all duration-300 ease-in-out"
         >
-          <div className="menu px-2 py-1">
-            <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-2 py-0.5 justify-between">
+          <div className="menu px-3 py-1">
+            <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2 px-1 py-0.5 justify-between">
               <ToggleSidebar />
               <button
                 className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 
              transition-colors flex items-center justify-center"
                 onClick={() => setIsHistoryOpen(false)}
               >
-                <LuPanelLeftClose className="w-5 h-5" />
+                <Icons.LuPanelLeftClose className="w-5 h-5 " />
               </button>
             </div>
-            <div className="ListItem space-y-0.5 transition-all duration-300 ease-in-out">
+            <div className="ListItem  transition-all duration-300 ease-in-out">
               {sidebarActionsItem
                 .filter((_, index) => index !== 0)
                 .map((item, index) => (
@@ -102,70 +98,69 @@ export default function HistoryView() {
                 ))}
             </div>
           </div>
-          <div className="history flex-1 overflow-y-auto px-2 py-1 mt-2">
-            <div className="name pt-1 w-full rounded-lg flex items-center gap-2 py-0.5">
-              <span className=" text-left font-bold ml-2 cursor-pointer py-2">Chat History</span>
+          <div className="history flex-1 overflow-y-auto  py-1  mx-3">
+            <div className="name w-full rounded-lg flex items-center gap-2 py-0.5">
+              <span className="text-left font-bold cursor-pointer  mx-3">Chat History</span>
             </div>
-            <div className="listItem overflow-y-auto max-h-[95%]">
+            <div className="listItem overflow-y-auto max-h-[95%] ">
               {historyList.map((title, index) => (
                 <HistoryItem
                   key={index}
                   title={title}
                   isSelected={selectedIndex === index}
-                  isActive={activeIndex === index}
+                  isActive={activeIndex !== null ? activeIndex === index : index === 0}
                   onClick={() => handleActive(index)}
                   onMore={(event) => handleMoreClick(event, index)}
                 />
               ))}
             </div>
           </div>
-          <button
-            className={`profile h-[60px] border-t dark:border-gray-300/20 border-gray-300 
-             flex items-center px-1 transition-all duration-300 ease-in-out
-             hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer
+          <div className="px-3 py-2 border-t dark:border-gray-300/20 border-gray-300 w-full">
+            <button
+              className={`profile  w-[98%]
+             flex justify-between items-center  transition-all duration-300 ease-in-out rounded-xl py-2 
+             hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer 
              ${isProfileModalOpen ? "bg-gray-300 dark:bg-gray-900" : ""}`}
-            onClick={handleProfileClick}
-          >
-            <UserItem
-              avatar={
-                <Image src={logo} alt="logo" className="rounded-full object-contain w-5 h-full" />
-              }
-              name="Doraemon"
-              status="online"
-            />
-            <div className="mr-2 text-2xl text-black dark:text-white">
-              <IoIosArrowUp />
-            </div>
-          </button>
+              onClick={handleProfileClick}
+            >
+              <UserItem
+                avatar={
+                  <Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-full" />
+                }
+                name="Doraemon "
+              />
+              <div className="mr-1 text-xl text-black dark:text-white">
+                <Icons.IoIosArrowUp />
+              </div>
+            </button>
+          </div>
         </div>
       ) : (
-        <div className="smailSidebar sticky top-0 h-screen w-12 bg-gray-100 dark:bg-black flex flex-col items-center py-1 transition-all duration-300 ease-in-out">
+        <div className="smallSidebar sticky top-0 h-screen w-12 bg-gray-100 dark:bg-black flex flex-col items-center py-1 transition-all duration-300 ease-in-out">
           {sidebarActionsItem.map((item, index) => (
-            <div key={index} className="relative group w-full flex justify-center">
+            <div key={index} className="relative group flex flex-col items-center w-full">
               <button
-                className="p-2 rounded mt-2 w-[95%] hover:bg-gray-200 dark:hover:bg-gray-600 
-             flex items-center justify-center transition-all duration-300 dark:text-white"
+                className="p-2 mt-2 w-full rounded flex items-center justify-center hover:bg-gray-200 dark:hover:bg-gray-600 
+         dark:text-white transition-all duration-300"
                 onClick={item.action}
               >
                 {item.icon}
               </button>
               <span
-                className="absolute top-1/2 left-[110%] -translate-y-1/2 
-             whitespace-nowrap bg-gray-200 dark:bg-gray-800 dark:text-white 
-             text-sm px-2 py-1 rounded shadow
-             opacity-0 group-hover:opacity-100 transition-all duration-200"
+                className="absolute left-full ml-2 top-4/7 -translate-y-1/2 whitespace-nowrap 
+         bg-gray-200 dark:bg-gray-800 dark:text-white text-sm px-2 py-1.5 rounded shadow 
+         opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50"
               >
                 {item.name}
               </span>
             </div>
           ))}
           <button
-            className="mt-auto mb-2  dark:bg-black
-         w-7 h-7 flex items-center justify-center rounded-full transition-all duration-300 ease-in-out 
-          hover:bg-gray-300/80 hover:text-gray-900 hover:dark:bg-gray-900 hover:shadow-md"
+            className="mt-auto mb-2 w-full flex items-center justify-center rounded-full dark:bg-black
+     hover:bg-gray-300/80 hover:text-gray-900 hover:dark:bg-gray-900 hover:shadow-md transition-all duration-300 ease-in-out"
             onClick={handleProfileClick}
           >
-            <Image src={logo} alt="profile" className="rounded-full object-contain w-8 h-8" />
+            <Image src={logo} alt="profile" className="rounded-full object-contain w-7 h-7" />
           </button>
         </div>
       )}

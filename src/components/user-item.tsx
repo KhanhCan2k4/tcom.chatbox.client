@@ -8,19 +8,15 @@ type Item = {
 
 const UserItem: React.FC<Item> = ({ avatar, name, status }) => {
   return (
-    <div
-      className={`flex items-center w-full h-[60px] px-2.5 text-left rounded-xl 
-        whitespace-nowrap overflow-hidden overflow-ellipsis
-        transition-colors duration-150 ease-in-out 
-       
-        cursor-pointer`}
-    >
-      <span className="flex-shrink-0 h-full aspect-square rounded-full overflow-hidden flex items-center justify-center">
-        {avatar}
-      </span>
-      <div className="flex flex-col justify-center ml-2 w-4/5 h-full">
-        <span className="font-bold text-black dark:text-white">{name}</span>
-        {status && <span className="text-sm text-gray-400 dark:text-white">{status}</span>}
+    <div className="flex items-center w-full mx-3">
+      <span className="aspect-square rounded-full overflow-hidden flex shrink-0">{avatar}</span>
+      <div className="flex flex-col justify-center ml-2 ">
+        <span className="font-bold text-black dark:text-white truncate max-w-[190px]">{name}</span>
+        {status && (
+          <span className="text-sm text-gray-400 dark:text-white truncate max-w-[120px]">
+            {status}
+          </span>
+        )}
       </div>
     </div>
   );
