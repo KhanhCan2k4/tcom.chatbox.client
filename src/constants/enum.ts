@@ -1,9 +1,9 @@
 export enum Role {
-  USER = "user",
-  BOT = "bot",
+  User = "USER",
+  Bot = "BOT",
 }
 
 export enum Mode {
-  USER = "user",
-  BOT = "bot",
+  User = "USER",
+  Bot = "BOT",
 }

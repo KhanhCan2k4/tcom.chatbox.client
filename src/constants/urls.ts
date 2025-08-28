@@ -10,13 +10,6 @@ const URLS = {
   },
   MAIN: {
     HOME: "/",
-    MESSAGE: "/message",
-    ABOUT: "/about",
-    PROFILE: "/profile",
-    HISTORY: "/history",
-  },
-  MAIN: {
-    HOME: "/",
     MESSAGES: "/messages",
     MESSAGE_DETAIL: (_id: string) => `/messages/${_id}`,
     ABOUT: "/about",

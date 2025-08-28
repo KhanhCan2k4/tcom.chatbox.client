@@ -5,10 +5,11 @@ import { Socket } from "socket.io-client";
 export type TButton = {
   label?: string;
   onClick?: () => void;
-  variant?: "circle" | "pill" | "default";
+  variant?: "circle" | "pill" | "default" | "outline" | "icon";
   icon?: React.ReactNode;
   disabled?: boolean;
   color?: "green" | "red" | "blue" | "yellow" | "gray";
+  size?: "sm" | "md" | "lg";
 };
 
 export type TChatMessageProps = {
