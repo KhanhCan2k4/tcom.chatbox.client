@@ -80,14 +80,14 @@ export default function HistoryView({ mode, setMode }: TMode) {
       transition-all duration-300 ease-in-out"
         >
           <div className="menu mx-3 py-1 mt-2">
-            <div className="logo pt-1 ml-1 w-full h-[40px] rounded-lg flex items-center gap-2  py-0.5 justify-between">
+            <div className="logo pt-1 ml-2 w-full h-[40px] rounded-lg flex items-center gap-2  py-0.5 justify-between">
               <ToggleSidebar mode={mode} setMode={setMode} />
               <button
-                className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 
+                className="h-full w-[35px] p-1 rounded-[4px] hover:bg-gray-200 dark:hover:bg-gray-700 mr-2
              transition-colors flex items-center justify-center"
                 onClick={() => setIsHistoryOpen(false)}
               >
-                <Icons.LuPanelLeftClose className="w-5 h-5" />
+                <Icons.LuPanelLeftClose className="w-5 h-5 " />
               </button>
             </div>
             <div className="ListItem  transition-all duration-300 ease-in-out">
@@ -98,9 +98,9 @@ export default function HistoryView({ mode, setMode }: TMode) {
                 ))}
             </div>
           </div>
-          <div className="history flex-1 overflow-y-auto  py-1 mt-2 mx-3">
+          <div className="history flex-1 overflow-y-auto  py-1  mx-3">
             <div className="name w-full rounded-lg flex items-center gap-2 py-0.5">
-              <span className="text-left font-bold cursor-pointer py-2 mx-3">Chat History</span>
+              <span className="text-left font-bold cursor-pointer  mx-3">Chat History</span>
             </div>
             <div className="listItem overflow-y-auto max-h-[95%] ">
               {historyList.map((title, index) => (
@@ -115,10 +115,10 @@ export default function HistoryView({ mode, setMode }: TMode) {
               ))}
             </div>
           </div>
-          <div className="px-2 py-2 border-t dark:border-gray-300/20 border-gray-300 w-full">
+          <div className="px-3 py-2 border-t dark:border-gray-300/20 border-gray-300 w-full">
             <button
               className={`profile  w-[98%]
-             flex justify-between items-center  transition-all duration-300 ease-in-out rounded-xl py-2 px-1 
+             flex justify-between items-center  transition-all duration-300 ease-in-out rounded-xl py-2 
              hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer 
              ${isProfileModalOpen ? "bg-gray-300 dark:bg-gray-900" : ""}`}
               onClick={handleProfileClick}
@@ -127,7 +127,7 @@ export default function HistoryView({ mode, setMode }: TMode) {
                 avatar={
                   <Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-full" />
                 }
-                name="Doraemon Doraemon Doraemon Doraemon "
+                name="Doraemon "
               />
               <div className="mr-1 text-xl text-black dark:text-white">
                 <Icons.IoIosArrowUp />
