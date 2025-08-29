@@ -24,6 +24,10 @@ export default function HomeView() {
     content: string;
   }>("messages");
 
+  const onChunks = (msg: string) => {
+    console.log(msg);
+  };
+
   const fetchChatBotResponse = async (userMessage: string) => {
     setLoading(true);
     setIsLoadingTyping(true);
@@ -43,18 +47,18 @@ export default function HomeView() {
     setLoading(true);
     setIsLoadingTyping(true);
     try {
-      // Trường hợp bạn dùng streaming API
       const response = await ChatBotAPIResponse(userMessage, (msg) => {
         if (onChunk) onChunk(msg);
       });
 
-      return response; // nếu BE trả về full text cuối cùng
+      return response;
     } catch (error) {
       console.error("Error fetching chat bot response:", error);
       setIsLoadingTyping(false);
       return "Lỗi khi gọi API";
     } finally {
       setLoading(false);
+      setIsLoadingTyping(false);
     }
   };
 
@@ -64,7 +68,7 @@ export default function HomeView() {
   ) => {
     if (!fullText) return;
 
-    setMessages((prev) => [...prev, { role: Role.BOT, content: "" }]);
+    setMessages((prev) => [...prev, { role: Role.Bot, content: "" }]);
 
     const typeChar = (index: number) => {
       if (index >= fullText.length) {
@@ -91,30 +95,31 @@ export default function HomeView() {
   };
 
   const handleSend = async (value: string) => {
-    const userMsg = { role: Role.USER, content: value };
+    const userMsg = { role: Role.User, content: value };
     setMessages((prev) => [...prev, userMsg]);
     await msgDAO.create(
-      { chat: "chat-1", role: Role.USER, content: value },
+      { chat: "chat-1", role: Role.User, content: value },
       new Date().toISOString()
     );
 
     // Gọi API với callback để append từng chunk
-    // setMessages((prev) => [...prev, { role: Role.BOT, content: "" }]);
-    // const botContent = await fetchChatBotResponse(value, (chunk) => {
-    //   setMessages((prev) => {
-    //     const newMessages = [...prev];
-    //     const lastMsg = newMessages[newMessages.length - 1];
-    //     if (lastMsg && lastMsg.role === Role.BOT) {
-    //       newMessages[newMessages.length - 1] = {
-    //         ...lastMsg,
-    //         content: lastMsg.content + chunk,
-    //       };
-    //     }
-    //     return newMessages;
-    //   });
-    // });
+    setMessages((prev) => [...prev, { role: Role.Bot, content: "" }]);
 
-    const botContent = await fetchChatBotResponse(value);
+    const botContent = await fetchChatBotAPIResponse(value, (chunk: string) => {
+      setMessages((prev) => {
+        const newMessages = [...prev];
+        const lastMsg = newMessages[newMessages.length - 1];
+        if (lastMsg && lastMsg.role === Role.Bot) {
+          newMessages[newMessages.length - 1] = {
+            ...lastMsg,
+            content: lastMsg.content + chunk,
+          };
+        }
+        return newMessages;
+      });
+    });
+
+    // const botContent = await fetchChatBotResponse(value);
 
     // Nếu BE không stream mà trả về nguyên cục → chạy typing effect
     if (botContent) {
@@ -124,7 +129,7 @@ export default function HomeView() {
       setTimeout(
         async () => {
           await msgDAO.create(
-            { chat: "chat-1", role: Role.BOT, content: botContent },
+            { chat: "chat-1", role: Role.Bot, content: botContent },
             new Date().toISOString()
           );
         },
