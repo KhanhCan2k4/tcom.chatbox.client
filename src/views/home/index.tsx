@@ -7,11 +7,13 @@ import useIndexedDB from "@/hooks/useIndexedDB";
 import { ChatBotAPIResponse, ChatBotResponse } from "@/apis/AChatBot";
 import LoadingView from "./loading";
 import { Role } from "@/constants/enum";
+import { useRouter } from "next/navigation";
 
 export default function HomeView() {
   const [messages, setMessages] = useState<{ role: Role; content: string }[]>([]);
   const [loading, setLoading] = useState(false);
   const [isLoadingTyping, setIsLoadingTyping] = useState(false);
+  const router = useRouter();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -23,10 +25,6 @@ export default function HomeView() {
     role: Role;
     content: string;
   }>("messages");
-
-  const onChunks = (msg: string) => {
-    console.log(msg);
-  };
 
   const fetchChatBotResponse = async (userMessage: string) => {
     setLoading(true);
@@ -95,6 +93,7 @@ export default function HomeView() {
   };
 
   const handleSend = async (value: string) => {
+    if (isLoadingTyping) return;
     const userMsg = { role: Role.User, content: value };
     setMessages((prev) => [...prev, userMsg]);
     await msgDAO.create(
@@ -105,7 +104,9 @@ export default function HomeView() {
     // Gọi API với callback để append từng chunk
     setMessages((prev) => [...prev, { role: Role.Bot, content: "" }]);
 
+    let chunksString = "";
     const botContent = await fetchChatBotAPIResponse(value, (chunk: string) => {
+      chunksString += chunk;
       setMessages((prev) => {
         const newMessages = [...prev];
         const lastMsg = newMessages[newMessages.length - 1];
@@ -118,6 +119,10 @@ export default function HomeView() {
         return newMessages;
       });
     });
+    await msgDAO.create(
+      { chat: "chat-1", role: Role.Bot, content: chunksString },
+      new Date().toISOString()
+    );
 
     // const botContent = await fetchChatBotResponse(value);
 
@@ -157,33 +162,40 @@ export default function HomeView() {
   return (
     <div className="flex-1 relative flex flex-col">
       <Header />
-      <div className="px-2 relative flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl mx-auto">
+      <div className="w-full overflow-y-auto h-[90vh]">
         <div
-          ref={containerRef}
-          className=" mx-auto overflow-y-auto pt-12 pb-12 w-full min-h-[calc(100vh-12rem)]"
+          // className="px-2 relative flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl mx-auto"
+          className="px-2 flex flex-col items-center justify-center w-full mx-auto"
         >
-          {messages.map((msg, index) => (
-            <ChatMessage key={index} label={msg.content} role={msg.role} />
-          ))}
+          <div
+            ref={containerRef}
+            className="pt-12 pb-32 w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl"
+            // className=" mx-auto overflow-y-auto pt-12 pb-12 w-full min-h-[200px]"
+          >
+            {messages.map((msg, index) => (
+              <ChatMessage key={index} label={msg.content} role={msg.role} />
+            ))}
 
-          {loading && <LoadingView />}
+            {loading && <LoadingView />}
 
-          <div ref={bottomRef} />
-        </div>
-        <div
-          className={`flex flex-col items-center justify-center w-full ${
-            hasMessages
-              ? "sticky bottom-0 z-10 right-0 left-0 mx-auto"
-              : "absolute inset-0 flex justify-center"
-          }`}
-        >
-          {!hasMessages && <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>}
-          <MessageInput
-            placeholder="Ask me something..."
-            onSend={handleSend}
-            isLoadingTyping={isLoadingTyping}
-          />
-          <div className="p-6 bg-white dark:bg-[#181818] w-full -mt-5"></div>
+            <div ref={bottomRef} />
+          </div>
+          <div
+            className={`flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl 
+              ${
+                hasMessages ? "absolute bottom-0 z-10" : "flex justify-center items-center h-[60vh]"
+              }`}
+          >
+            <div className="w-full text-center">
+              {!hasMessages && <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>}
+              <MessageInput
+                placeholder="Ask me something..."
+                onSend={handleSend}
+                isLoadingTyping={isLoadingTyping}
+              />
+              <div className="p-6 bg-white dark:bg-[#181818] w-full -mt-5"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
