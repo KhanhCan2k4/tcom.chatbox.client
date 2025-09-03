@@ -142,38 +142,30 @@ export default function HistoryView() {
           </div>
         </div>
       )}
-   <div className="px-2 py-2 border-t dark:border-gray-300/20 border-gray-300 mt-auto">
-  <button
-    className={`profile w-full flex items-center justify-center rounded-xl py-2 
+      <div className="px-2 py-2 border-t dark:border-gray-300/20 border-gray-300 mt-auto">
+        <button
+          className={`profile w-full flex items-center justify-center rounded-xl py-2 
     transition-all duration-300 hover:bg-gray-200 dark:hover:bg-gray-700 
     cursor-pointer ${isProfileModalOpen ? "bg-gray-300 dark:bg-gray-900" : ""}`}
-    onClick={handleProfileClick}
-  >
-    {isHistoryOpen ? (
-      <>
-        <UserItem
-          avatar={
-            <Image
-              src={logo}
-              alt="logo"
-              className="rounded-full object-contain w-7 h-7"
-            />
-          }
-          name="Doraemon"
-        />
-        <div className="mr-2">
-        <Icons.IoIosArrowUp className="ml-2 text-xl text-black dark:text-white" />
-        </div>
-      </>
-    ) : (
-      <Image
-        src={logo}
-        alt="logo"
-        className="rounded-full object-contain w-7 h-7"
-      />
-    )}
-  </button>
-</div>
+          onClick={handleProfileClick}
+        >
+          {isHistoryOpen ? (
+            <>
+              <UserItem
+                avatar={
+                  <Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-7" />
+                }
+                name="Doraemon"
+              />
+              <div className="mr-2">
+                <Icons.IoIosArrowUp className="ml-2 text-xl text-black dark:text-white" />
+              </div>
+            </>
+          ) : (
+            <Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-7" />
+          )}
+        </button>
+      </div>
 
       {isModalOpen && (
         <SearchModal historyList={historyList} onClose={() => setIsModalOpen(false)} />

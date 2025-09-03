@@ -32,11 +32,7 @@ export default function ProfileModal({ onClose, position }: TProfileModalProps) 
                  bg-gray-100 dark:bg-gray-900 rounded-2xl p-2 shadow-2xl
                  border border-gray-900/20 z-[100]"
     >
-      <MenuItem
-        icon={<Icons.LuLogOut />}
-        name="Logout"
-        onClick={() => router.push("/login")}
-      />
+      <MenuItem icon={<Icons.LuLogOut />} name="Logout" onClick={() => router.push("/login")} />
       <MenuItem icon={<Icons.IoSettingsSharp />} name="Setting" />
       <MenuItem icon={<Icons.MdSupportAgent />} name="Support" />
     </div>
