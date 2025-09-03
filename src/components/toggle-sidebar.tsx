@@ -10,16 +10,14 @@ import { useEffect } from "react";
 export function ToggleSidebar() {
   const { mode, setMode } = useAppProvider();
   const router = useRouter();
-  useEffect(() => {
-    if (mode === Mode.User) {
+  const toggle = () => {
+    if (mode === Mode.Bot) {
+      setMode(Mode.User);
       router.push(URLS.MAIN.MESSAGES);
     } else {
+      setMode(Mode.Bot);
       router.push(URLS.MAIN.HOME);
     }
-  }, [mode, router]);
-
-  const toggle = () => {
-    setMode(mode === Mode.Bot ? Mode.User : Mode.Bot);
   };
 
   return (
