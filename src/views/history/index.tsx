@@ -142,7 +142,7 @@ export default function HistoryView() {
           </div>
         </div>
       )}
-      <div className="px-2 py-2 border-t dark:border-gray-300/20 border-gray-300 mt-auto">
+      <div className="px-3 py-2 border-t dark:border-gray-300/20 border-gray-300 mt-auto">
         <button
           className={`profile w-full flex items-center justify-center rounded-xl py-2 
     transition-all duration-300 hover:bg-gray-200 dark:hover:bg-gray-700 
