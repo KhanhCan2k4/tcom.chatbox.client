@@ -1,13 +1,19 @@
-import React from "react";
-import { useEffect, useRef } from "react";
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import MenuItem from "@/components/menu-item";
 import Icons from "@/constants/icons";
+
 type TProfileModalProps = {
   onClose: () => void;
   position: { x: number; y: number };
 };
+
 export default function ProfileModal({ onClose, position }: TProfileModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
@@ -17,6 +23,7 @@ export default function ProfileModal({ onClose, position }: TProfileModalProps) 
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [onClose]);
+
   return (
     <div
       ref={modalRef}
@@ -25,7 +32,11 @@ export default function ProfileModal({ onClose, position }: TProfileModalProps) 
                  bg-gray-100 dark:bg-gray-900 rounded-2xl p-2 shadow-2xl
                  border border-gray-900/20 z-[100]"
     >
-      <MenuItem icon={<Icons.LuLogOut />} name="Logout" />
+      <MenuItem
+        icon={<Icons.LuLogOut />}
+        name="Logout"
+        onClick={() => router.push("/login")}
+      />
       <MenuItem icon={<Icons.IoSettingsSharp />} name="Setting" />
       <MenuItem icon={<Icons.MdSupportAgent />} name="Support" />
     </div>
