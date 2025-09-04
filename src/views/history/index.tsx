@@ -2,7 +2,7 @@
 import logo from "@assets/message.png";
 import Image from "next/image";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MenuItem from "@/components/menu-item";
 import UserItem from "@/components/user-item";
 import HistoryItem from "@/components/history-item";
@@ -22,6 +22,20 @@ export default function HistoryView() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isHistoryOpen, setIsHistoryOpen] = useState(true);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768) {
+        setIsHistoryOpen(false); // mobile -> nhỏ
+      } else {
+        setIsHistoryOpen(true); // desktop -> mở rộng
+      }
+    };
+    handleResize(); // chạy 1 lần khi load
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   const sidebarActionsItem = [
     {
       icon: <Icons.LuPanelRightClose />,
@@ -44,13 +58,15 @@ export default function HistoryView() {
       action: () => setIsModalOpen(true),
     },
   ];
+
   const historyList = [
-    "kết quả tìm kiếm 1 test độ dài của slidebar bên phải 1234567890-0987654321  dài của slidebar bên phải 1234567890-0987654321  dài của slidebar bên phải 1234567890-0987654321 dài của slidebar bên phải 1234567890-0987654321",
+    "kết quả tìm kiếm 1 test độ dài của slidebar bên phải...",
     "kết quả tìm kiếm 2",
     "kết quả tìm kiếm 3",
     "kết quả tìm kiếm 4",
     "kết quả tìm kiếm 5",
   ];
+
   const handleClick = (msg: string) => {
     alert(`Đã nhấn nút: ${msg}`);
   };
@@ -72,10 +88,11 @@ export default function HistoryView() {
     setProfileModalPosition({ x: rect.left, y: rect.top - 240 });
     setIsProfileModalOpen((prev) => !prev);
   };
+
   return (
     <div
       className={`h-screen flex flex-col transition-all duration-300 ease-in-out 
-        ${isHistoryOpen ? "w-1/4" : "w-12"} 
+        ${isHistoryOpen ? "w-3/4 md:w-1/2 lg:w-1/4" : "w-12"} 
         bg-gray-100 dark:bg-black`}
     >
       <div className="menu px-3 py-1 flex items-center justify-between">
@@ -84,7 +101,7 @@ export default function HistoryView() {
             <ToggleSidebar />
             <button
               className="h-9 w-9 p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 
-        flex items-center justify-center transition-colors"
+              flex items-center justify-center transition-colors"
               onClick={() => setIsHistoryOpen(false)}
             >
               <Icons.LuPanelLeftClose className="w-5 h-5" />
@@ -106,15 +123,15 @@ export default function HistoryView() {
             <div key={index} className="relative group flex justify-center">
               <button
                 className="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 
-        dark:text-white transition-colors flex items-center justify-center"
+                dark:text-white transition-colors flex items-center justify-center"
                 onClick={item.action}
               >
                 {item.icon}
               </button>
               <span
                 className="absolute left-full ml-2 top-1/2 -translate-y-1/2 whitespace-nowrap 
-        bg-gray-200 dark:bg-gray-800 dark:text-white text-sm px-1 py-1.5 rounded shadow 
-        opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50"
+                bg-gray-200 dark:bg-gray-800 dark:text-white text-sm px-1 py-1.5 rounded shadow 
+                opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50"
               >
                 {item.name}
               </span>
@@ -122,7 +139,6 @@ export default function HistoryView() {
           ))}
         </div>
       )}
-
       {isHistoryOpen && (
         <div className="history flex-1 overflow-y-auto py-1 mx-3">
           <div className="name w-full rounded-lg flex items-center py-0.5 mb-2">
@@ -145,16 +161,14 @@ export default function HistoryView() {
       <div className="px-3 py-2 border-t dark:border-gray-300/20 border-gray-300 mt-auto">
         <button
           className={`profile w-full flex items-center justify-center rounded-xl py-2 
-    transition-all duration-300 hover:bg-gray-200 dark:hover:bg-gray-700 
-    cursor-pointer ${isProfileModalOpen ? "bg-gray-300 dark:bg-gray-900" : ""}`}
+          transition-all duration-300 hover:bg-gray-200 dark:hover:bg-gray-700 
+          cursor-pointer ${isProfileModalOpen ? "bg-gray-300 dark:bg-gray-900" : ""}`}
           onClick={handleProfileClick}
         >
           {isHistoryOpen ? (
             <>
               <UserItem
-                avatar={
-                  <Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-7" />
-                }
+                avatar={<Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-7" />}
                 name="Doraemon"
               />
               <div className="mr-2">
@@ -166,10 +180,7 @@ export default function HistoryView() {
           )}
         </button>
       </div>
-
-      {isModalOpen && (
-        <SearchModal historyList={historyList} onClose={() => setIsModalOpen(false)} />
-      )}
+      {isModalOpen && <SearchModal historyList={historyList} onClose={() => setIsModalOpen(false)} />}
       {isMoreOpen && (
         <MoreModal
           onClose={() => {
@@ -180,10 +191,7 @@ export default function HistoryView() {
         />
       )}
       {isProfileModalOpen && (
-        <ProfileModal
-          position={profileModalPosition}
-          onClose={() => setIsProfileModalOpen(false)}
-        />
+        <ProfileModal position={profileModalPosition} onClose={() => setIsProfileModalOpen(false)} />
       )}
     </div>
   );
