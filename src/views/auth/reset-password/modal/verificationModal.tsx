@@ -2,13 +2,13 @@ import ButtonCustom from "@/components/button";
 import Input from "@/components/input-custom";
 import React, { FC, FormEvent } from "react";
 
-interface VerificationModalProps {
+interface IVerificationModalProps {
   show: boolean;
   onClose: () => void;
   onSubmit: (code: string) => void;
 }
 
-const VerificationModal: FC<VerificationModalProps> = ({ show, onClose, onSubmit }) => {
+const VerificationModal: FC<IVerificationModalProps> = ({ show, onClose, onSubmit }) => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);

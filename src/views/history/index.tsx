@@ -168,7 +168,9 @@ export default function HistoryView() {
           {isHistoryOpen ? (
             <>
               <UserItem
-                avatar={<Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-7" />}
+                avatar={
+                  <Image src={logo} alt="logo" className="rounded-full object-contain w-7 h-7" />
+                }
                 name="Doraemon"
               />
               <div className="mr-2">
@@ -180,7 +182,9 @@ export default function HistoryView() {
           )}
         </button>
       </div>
-      {isModalOpen && <SearchModal historyList={historyList} onClose={() => setIsModalOpen(false)} />}
+      {isModalOpen && (
+        <SearchModal historyList={historyList} onClose={() => setIsModalOpen(false)} />
+      )}
       {isMoreOpen && (
         <MoreModal
           onClose={() => {
@@ -191,7 +195,10 @@ export default function HistoryView() {
         />
       )}
       {isProfileModalOpen && (
-        <ProfileModal position={profileModalPosition} onClose={() => setIsProfileModalOpen(false)} />
+        <ProfileModal
+          position={profileModalPosition}
+          onClose={() => setIsProfileModalOpen(false)}
+        />
       )}
     </div>
   );

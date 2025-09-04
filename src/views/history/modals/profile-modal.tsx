@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import MenuItem from "@/components/menu-item";
 import Icons from "@/constants/icons";
+import URLS from "@/constants/urls";
 
 type TProfileModalProps = {
   onClose: () => void;
@@ -32,7 +33,7 @@ export default function ProfileModal({ onClose, position }: TProfileModalProps) 
                  bg-gray-100 dark:bg-gray-900 rounded-2xl p-2 shadow-2xl
                  border border-gray-900/20 z-[100]"
     >
-      <MenuItem icon={<Icons.LuLogOut />} name="Login" onClick={() => router.push("/login")} />
+      <MenuItem icon={<Icons.LuLogOut />} name="Login" onClick={() => router.push(URLS.AUTH.LOGIN)} />
       <MenuItem icon={<Icons.IoSettingsSharp />} name="Setting" />
       <MenuItem icon={<Icons.MdSupportAgent />} name="Support" />
     </div>

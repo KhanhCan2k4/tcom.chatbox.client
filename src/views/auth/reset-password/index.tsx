@@ -10,7 +10,6 @@ function ResetPasswordContainer() {
   const [showModal, setShowModal] = useState(false);
   const handleContinue = () => setShowModal(true);
   const handleSubmitCode = (code: string) => {
-    console.log("Verification code:", code);
     setShowModal(false);
   };
   return (
