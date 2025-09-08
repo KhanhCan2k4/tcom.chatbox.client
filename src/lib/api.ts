@@ -1,4 +1,5 @@
 import axios from "axios";
+import Cookies from "js-cookie";
 const api = axios.create({
   withCredentials: true,
   baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api` || "http://localhost:5000",
@@ -18,7 +19,7 @@ api.interceptors.request.use(
     //   data: config.data,
     // });
 
-    const token = localStorage.getItem("accessToken");
+    const token = Cookies.get("access_token");
     const clientId = localStorage.getItem("clientId");
 
     if (token) {
@@ -37,12 +38,12 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
   (response) => {
-    console.log("API Response:", {
-      method: response.config.method?.toUpperCase(),
-      url: response.config.url,
-      status: response.status,
-      data: response.data,
-    });
+    // console.log("API Response:", {
+    //   method: response.config.method?.toUpperCase(),
+    //   url: response.config.url,
+    //   status: response.status,
+    //   data: response.data,
+    // });
     return response;
   },
   async (error) => {

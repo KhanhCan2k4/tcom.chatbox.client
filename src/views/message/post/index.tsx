@@ -1,7 +1,9 @@
 import { TPostProps } from "@/constants/types";
+import { useUser } from "@/providers/user-provider";
 
 export default function PostContainer({ postId, socket, author, content, isLast }: TPostProps) {
-  const isMe = author === socket.id;
+  const { user } = useUser();
+  const isMe = author === user?.sub;
 
   return (
     <div
