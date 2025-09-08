@@ -33,3 +33,11 @@ export function parseSSEChunk(chunk: string) {
 
   return events;
 }
+
+export function getFirstAndLast(fullname?: string) {
+  if (!fullname) return "U";
+  const parts = fullname.trim().split(" ");
+
+  if (parts.length === 1) return parts[0];
+  return `${parts[0]} ${parts[parts.length - 1]}`;
+}

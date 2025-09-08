@@ -1,7 +1,7 @@
 import axios from "axios";
 const api = axios.create({
   withCredentials: true,
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000",
+  baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api` || "http://localhost:5000",
   timeout: 60000,
   headers: {
     "Content-Type": "application/json",
@@ -11,12 +11,22 @@ const api = axios.create({
 
 api.interceptors.request.use(
   (config) => {
-    console.log("🚀 API Request:", {
-      method: config.method?.toUpperCase(),
-      url: config.url,
-      fullURL: `${config.baseURL}${config.url}`,
-      data: config.data,
-    });
+    // console.log("🚀 API Request:", {
+    //   method: config.method?.toUpperCase(),
+    //   url: config.url,
+    //   fullURL: `${config.baseURL}${config.url}`,
+    //   data: config.data,
+    // });
+
+    const token = localStorage.getItem("accessToken");
+    const clientId = localStorage.getItem("clientId");
+
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    if (clientId) {
+      config.headers["x-client-id"] = clientId;
+    }
     return config;
   },
   (error) => {
