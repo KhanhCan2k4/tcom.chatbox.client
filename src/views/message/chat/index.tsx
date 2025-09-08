@@ -1,7 +1,7 @@
 "use client";
 import Input from "@/components/input-custom";
 import { AnimatePresence, motion } from "framer-motion";
-import React, { useEffect, useRef, useState } from "react";
+import React, { use, useEffect, useRef, useState } from "react";
 import PostContainer from "../post";
 import { useSocket } from "@/providers/socket-provider";
 import { TPost } from "@/constants/types";
@@ -11,33 +11,69 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useChat } from "@/providers/chat-provider";
 import { getFirstAndLast } from "@/utils/util";
-import { Content } from "next/font/google";
-import { USER_ID } from "@/constants/fake-data";
+import { useUser } from "@/providers/user-provider";
+import { MessageAPI } from "@/apis/AMessage";
+import SIZE from "@/constants/size";
+import { Message } from "@/models/message";
 
 export default function ChatContainer() {
   const socket = useSocket();
   const router = useRouter();
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<TPost[]>([]);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [isAtBottom, setIsAtBottom] = useState(true);
   const { currentChat } = useChat();
+  const { user } = useUser();
 
   const sendMessage = () => {
     if (socket && message.trim() && socket.id) {
       const messageId = uuidv4();
-      const newMsg = { id: messageId, author: socket.id, content: message };
+      const newMsg = { id: messageId, author: user!.sub, content: message };
       socket.emit("sendMessage", {
         query: {
           chatId: currentChat?.id,
           content: message,
         },
-        creatorId: localStorage.getItem("userId"),
+        creatorId: user?.sub,
       });
       setMessages((prev) => [...prev, newMsg]);
       setMessage("");
+      scrollToBottom();
     }
   };
+
+  const fetchMessages = async (pageNumber: number) => {
+    if (currentChat?.id === undefined) return;
+    const res = await MessageAPI.getMessages({
+      chatId: currentChat.id,
+      page: pageNumber,
+      size: SIZE.MESSAGE,
+    });
+
+    const messagesList: TPost[] = (res.data?.data ?? []).map((msg: Message) => ({
+      id: msg.id,
+      author: msg.createdByUserId,
+      content: msg.content,
+    }));
+
+    console.log("Fetched messages:", messagesList);
+
+    if (messagesList.length > 0) {
+      setMessages((prev) => [...messagesList, ...prev]);
+    }
+
+    if (!messagesList || messagesList.length < SIZE.MESSAGE) {
+      setHasMore(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMessages(1);
+  }, [currentChat]);
 
   useEffect(() => {
     if (!socket) return;
@@ -48,6 +84,7 @@ export default function ChatContainer() {
         if (prev.some((msg) => msg.id === data.id)) return prev;
         return [...prev, { id: data.id, author: data.sender, content: data.text }];
       });
+      scrollToBottom();
     };
 
     socket.on("responseMessage", handleMessage);
@@ -69,10 +106,13 @@ export default function ChatContainer() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const target = e.currentTarget;
-    const isBottom = target.scrollHeight - target.scrollTop <= target.clientHeight + 10;
-    setIsAtBottom(isBottom);
+  const handleScroll = async () => {
+    if (!scrollRef.current || !hasMore) return;
+    if (scrollRef.current.scrollTop === 0) {
+      const nextPage = page + 1;
+      await fetchMessages(nextPage);
+      setPage(nextPage);
+    }
   };
 
   return (
@@ -101,7 +141,7 @@ export default function ChatContainer() {
         <AnimatePresence>
           {messages.map((msg, index) => (
             <motion.div
-              key={msg.id}
+              key={msg.id + index}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}

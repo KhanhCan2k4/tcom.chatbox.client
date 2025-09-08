@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { Chat } from "@/models/chat";
 import { useChat } from "@/providers/chat-provider";
 import { useSocket } from "@/providers/socket-provider";
+import { useUser } from "@/providers/user-provider";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
@@ -20,6 +21,7 @@ export function MessageSidebarContainer() {
   const containerRef = useRef<HTMLDivElement>(null);
   const socket = useSocket();
   const { setCurrentChat } = useChat();
+  const userId = useUser().user?.sub;
 
   const fetchChat = async (pageNumber: number) => {
     const res = await ChatAPI.getChats({
@@ -50,7 +52,7 @@ export function MessageSidebarContainer() {
 
   const handleChatRegister = (chat: Chat) => {
     setCurrentChat(chat);
-    socket.emit("register", chat.id);
+    socket.emit("register", { chatId: chat.id, userId: userId });
   };
 
   useEffect(() => {
