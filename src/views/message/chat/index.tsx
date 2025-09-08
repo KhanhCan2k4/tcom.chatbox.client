@@ -9,6 +9,10 @@ import { v4 as uuidv4 } from "uuid";
 import Icons from "@/constants/icons";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { useChat } from "@/providers/chat-provider";
+import { getFirstAndLast } from "@/utils/util";
+import { Content } from "next/font/google";
+import { USER_ID } from "@/constants/fake-data";
 
 export default function ChatContainer() {
   const socket = useSocket();
@@ -17,15 +21,20 @@ export default function ChatContainer() {
   const [messages, setMessages] = useState<TPost[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [isAtBottom, setIsAtBottom] = useState(true);
+  const { currentChat } = useChat();
 
   const sendMessage = () => {
     if (socket && message.trim() && socket.id) {
       const messageId = uuidv4();
-      socket.emit("message", {
-        id: messageId,
-        text: message,
-        sender: socket.id,
+      const newMsg = { id: messageId, author: socket.id, content: message };
+      socket.emit("sendMessage", {
+        query: {
+          chatId: currentChat?.id,
+          content: message,
+        },
+        creatorId: localStorage.getItem("userId"),
       });
+      setMessages((prev) => [...prev, newMsg]);
       setMessage("");
     }
   };
@@ -34,15 +43,16 @@ export default function ChatContainer() {
     if (!socket) return;
 
     const handleMessage = (data: { id: string; text: string; sender: string }) => {
+      console.log("Welcome event:", data);
       setMessages((prev) => {
         if (prev.some((msg) => msg.id === data.id)) return prev;
         return [...prev, { id: data.id, author: data.sender, content: data.text }];
       });
     };
 
-    socket.on("message", handleMessage);
+    socket.on("responseMessage", handleMessage);
     return () => {
-      socket.off("message", handleMessage);
+      socket.off("responseMessage", handleMessage);
     };
   }, [socket]);
 
@@ -76,13 +86,15 @@ export default function ChatContainer() {
         </button>
         <div className="flex items-center gap-3">
           <Image
-            src={"https://i.pravatar.cc/150?img=12"}
+            src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(currentChat?.user?.fullname) || "U"}`}
             alt=""
             width={35}
             height={35}
             className="rounded-full"
           />
-          <span className="font-medium text-gray-900 dark:text-gray-100">User Name</span>
+          <span className="font-medium text-gray-900 dark:text-gray-100">
+            {currentChat?.user?.fullname}
+          </span>
         </div>
       </div>
       <div className="p-3 flex-1 overflow-y-auto space-y-3" onScroll={handleScroll}>

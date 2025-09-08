@@ -1,0 +1,9 @@
+import { User } from "./user";
+
+export interface Chat {
+  id: string;
+  title: string;
+  createdAt: string;
+  type: number;
+  user?: User;
+}
