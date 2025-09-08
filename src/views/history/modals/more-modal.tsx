@@ -1,40 +1,112 @@
 "use client";
-import { useEffect, useRef } from "react";
-import MenuItem from "@/components/menu-item";
-import Icons from "@/constants/icons";
-
-type TMoreModalProps = {
+import React, { useEffect, useRef } from "react";
+import { useFloating, offset, flip, shift, autoUpdate } from "@floating-ui/react";
+type Props = {
+  referenceEl: HTMLElement | null;
+  rootElement?: HTMLElement | null; 
+  historyId: string;
   onClose: () => void;
-  position: { x: number; y: number };
+  onRename: (id: string) => void;
+  onDelete: (id: string) => void;
 };
-const menuOpenMoreItems = [
-  { icon: <Icons.MdDriveFileRenameOutline />, name: "Rename" },
-  { icon: <Icons.MdDelete />, name: "Delete" },
-  { icon: <Icons.FaShare />, name: "Share" },
+const menuItems = [
+  { key: "rename", label: "Rename" },
+  { key: "delete", label: "Delete" },
+  // { key: "share", label: "Share" },
 ];
-export default function MoreModal({ onClose, position }: TMoreModalProps) {
-  const modalRef = useRef<HTMLDivElement>(null);
+export default function MoreModal({
+  referenceEl,
+  rootElement = null,
+  historyId,
+  onClose,
+  onRename,
+  onDelete,
+}: Props) {
+  const floatingRef = useRef<HTMLDivElement | null>(null);
+  const { x, y, strategy, refs } = useFloating({
+    placement: "right-start",
+    middleware: [offset(8), flip(), shift()],
+    whileElementsMounted: autoUpdate,
+  });
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
-        onClose();
+    if (referenceEl) {
+      refs.setReference(referenceEl);
+    }
+  }, [referenceEl, refs]);
+  useEffect(() => {
+    if (floatingRef.current) refs.setFloating(floatingRef.current);
+  }, [refs]);
+  useEffect(() => {
+    if (!referenceEl) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const ent = entries[0];
+        if (!ent.isIntersecting) {
+          onClose();
+        }
+      },
+      {
+        root: rootElement ?? null,
+        threshold: 0, 
       }
+    );
+    obs.observe(referenceEl);
+    return () => obs.disconnect();
+  }, [referenceEl, rootElement, onClose]);
+  useEffect(() => {
+    const handler = (ev: PointerEvent) => {
+      const target = ev.target as Node | null;
+      if (!target) return;
+      if (floatingRef.current?.contains(target)) return;
+      if (referenceEl && referenceEl.contains(target)) return;
+      onClose();
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerdown", handler);
+    return () => document.removeEventListener("pointerdown", handler);
+  }, [referenceEl, onClose]);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
+
+  if (!referenceEl) return null; 
   return (
     <div
-      ref={modalRef}
-      style={{ top: position.y, left: position.x }}
-      className="fixed bg-gray-100 dark:bg-gray-900 shadow-lg 
-                 rounded-lg w-30 p-1 z-[50] space-y-1"
+      ref={floatingRef}
+      style={{
+        position: strategy, 
+        left: x ?? 0,
+        top: y ?? 0,
+        minWidth: 160,
+      }}
+      className="z-[100] bg-[#0F172A] text-white shadow-lg rounded-xl py-2"
+      role="menu"
+      aria-orientation="vertical"
     >
-      <div className="menu-list">
-        {menuOpenMoreItems.map((item, index) => (
-          <MenuItem key={index} icon={item.icon} name={item.name} />
-        ))}
-      </div>
+      {menuItems.map((item) => (
+        <button
+          key={item.key}
+          role="menuitem"
+          className="flex items-center gap-3 w-full px-4 py-2 text-left hover:bg-gray-700 transition "
+          onClick={() => {
+            if (item.key === "rename") {
+              onRename(historyId);
+              onClose();
+            } else if (item.key === "delete") {
+              onDelete(historyId);
+              onClose();
+            } else {
+              onClose();
+            }
+          }}
+        >
+          <span>{item.label}</span>
+        </button>
+      ))}
     </div>
   );
 }

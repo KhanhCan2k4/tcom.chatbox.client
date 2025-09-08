@@ -64,7 +64,7 @@ export default function HomeView() {
   ) => {
     if (!fullText) return;
 
-    setMessages((prev) => [...prev, { role: Role.BOT, content: "" }]);
+    setMessages((prev) => [...prev, { role: Role.Bot, content: "" }]);
 
     const typeChar = (index: number) => {
       if (index >= fullText.length) {
@@ -91,10 +91,10 @@ export default function HomeView() {
   };
 
   const handleSend = async (value: string) => {
-    const userMsg = { role: Role.USER, content: value };
+    const userMsg = { role: Role.User, content: value };
     setMessages((prev) => [...prev, userMsg]);
     await msgDAO.create(
-      { chat: "chat-1", role: Role.USER, content: value },
+      { chat: "chat-1", role: Role.User, content: value },
       new Date().toISOString()
     );
 
@@ -124,7 +124,7 @@ export default function HomeView() {
       setTimeout(
         async () => {
           await msgDAO.create(
-            { chat: "chat-1", role: Role.BOT, content: botContent },
+            { chat: "chat-1", role: Role.Bot, content: botContent },
             new Date().toISOString()
           );
         },
