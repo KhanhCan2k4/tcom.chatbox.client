@@ -1,5 +1,4 @@
 "use client";
-import MessageInput from "@/views/home/message-input";
 import { useEffect, useRef, useState } from "react";
 import Header from "@/views/home/header";
 import ChatMessage from "@/components/chat-message";
@@ -8,6 +7,7 @@ import { ChatBotAPIResponse, ChatBotResponse } from "@/apis/AChatBot";
 import LoadingView from "./loading";
 import { Role } from "@/constants/enum";
 import { useRouter } from "next/navigation";
+import MessageInput from "@/components/message-input";
 
 export default function HomeView() {
   const [messages, setMessages] = useState<{ role: Role; content: string }[]>([]);

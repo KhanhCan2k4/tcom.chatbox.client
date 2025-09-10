@@ -9,6 +9,8 @@ import { LoginAPI } from "@/apis/ALogin";
 import Cookies from "js-cookie";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/providers/user-provider";
+import { TOKEN } from "@/constants/token";
+import socket from "@/lib/socket";
 
 function LoginContainers() {
   const router = useRouter();
@@ -24,11 +26,17 @@ function LoginContainers() {
   };
 
   const handleLoginSuccess = (token: string) => {
+    getMe();
     Cookies.set("access_token", token, {
       expires: 7,
-      secure: true,
-      sameSite: "Strict",
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "Lax",
     });
+  };
+
+  const getMe = async () => {
+    const res = await LoginAPI.getMe();
+    setUser(res.data);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -39,7 +47,7 @@ function LoginContainers() {
 
       if (res.data) {
         const tolken = res.data.tokens.accessToken;
-        setUser(res.data.user);
+        socket.emit("register", { userId: res.data.user.userId });
         handleLoginSuccess(tolken);
       }
       router.push("/");

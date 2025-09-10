@@ -5,5 +5,5 @@ export interface Chat {
   title: string;
   createdAt: string;
   type: number;
-  user?: User;
+  receiver?: User;
 }
