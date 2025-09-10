@@ -1,6 +1,6 @@
 const SIZE = {
   CHAT: 8,
-  MESSAGE: 100,
+  MESSAGE: 20,
 };
 
 export default SIZE;

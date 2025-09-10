@@ -5,7 +5,7 @@ import { LoginDTO, LoginResponseDTO, UserDTO } from "@/models/user";
 export const LoginAPI = {
   async login(loginDto: LoginDTO) {
     try {
-      const res = await api.post<ApiResponse<LoginResponseDTO>>(`/auth/login`, loginDto);
+      const res = await api.post<any>(`/auth/login`, loginDto);
       if (res.data.statusCode !== 200) {
         console.error("Error:", res.data.message);
       }

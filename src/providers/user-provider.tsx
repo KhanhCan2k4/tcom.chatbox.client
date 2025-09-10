@@ -1,6 +1,7 @@
 "use client";
 
 import { LoginAPI } from "@/apis/ALogin";
+import { TOKEN } from "@/constants/token";
 import { UserDTO } from "@/models/user";
 import Cookies from "js-cookie";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
@@ -25,7 +26,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    const token = Cookies.get("access_token");
+    const token = Cookies.get(TOKEN.ACCESS);
     if (!token) return;
     if (token) {
       fetchUser();
