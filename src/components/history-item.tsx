@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import Icons from "@/constants/icons";
 
-type HistoryItemProps = {
+type THistoryItemProps = {
   title: string;
   onClick?: () => void;
   onMore?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
@@ -19,7 +19,7 @@ export default function HistoryItem({
   isSelected,
   isRenaming = false,
   onRenameDone,
-}: HistoryItemProps) {
+}: THistoryItemProps) {
   const [value, setValue] = useState(title);
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {

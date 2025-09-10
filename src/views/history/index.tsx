@@ -15,7 +15,7 @@ import { ToggleSidebar } from "@/components/toggle-sidebar";
 import axios from "axios";
 import { ChatAPI } from "@/apis/Achat";
 import { TChatFilter } from "@/utils/chat";
-interface ChatHistoryItem {
+interface TChatHistoryItem {
   id: string;
   title?: string;
   [key: string]: any;
@@ -29,7 +29,7 @@ export default function HistoryView() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isHistoryOpen, setIsHistoryOpen] = useState(true);
-  const [historyList, setHistoryList] = useState<ChatHistoryItem[]>([]);
+  const [historyList, setHistoryList] = useState<TChatHistoryItem[]>([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [totalPage, setTotalPage] = useState(1);
@@ -49,26 +49,23 @@ export default function HistoryView() {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  useEffect(() => {
+    fetchHistory(page);
+  }, []);
   const fetchHistory = async (page: number) => {
     try {
       setIsLoading(true);
-
-      // chuẩn bị filter s (tham số cho API)
       const filters: TChatFilter = {
         page,
         size: SIZE,
         type: 0,
       };
-
-      // gọi API qua ChatAPI
       const res = await ChatAPI.getChats(filters);
-
       const items = res?.data?.data || [];
       const totalPage = res?.data?.totalPage || 1;
-
       setHistoryList((prev) => [...prev, ...items]);
       setTotalPage(totalPage);
-
       setHasMore(page < totalPage);
     } catch (error) {
       console.error("❌ Error fetching chat history:", error);
@@ -76,10 +73,6 @@ export default function HistoryView() {
       setIsLoading(false);
     }
   };
-  useEffect(() => {
-    fetchHistory(page);
-  }, []);
-
   const sidebarActionsItem = [
     {
       icon: <Icons.LuPanelRightClose />,
@@ -151,7 +144,6 @@ export default function HistoryView() {
       console.error("❌ Delete failed in component:", error);
     }
   };
-
   return (
     <div
       className={`h-screen flex flex-col transition-all duration-300 ease-in-out 

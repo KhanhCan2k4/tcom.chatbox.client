@@ -2,20 +2,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useFloating, offset, flip, shift, autoUpdate } from "@floating-ui/react";
 
-type Props = {
+type TProps = {
   referenceEl: HTMLElement | null;
   rootElement?: HTMLElement | null;
   historyId: string;
   onClose: () => void;
   onRename: (id: string) => void;
-  onDelete: (id: string) => Promise<void>; // should return a promise
+  onDelete: (id: string) => Promise<void>; 
 };
-
 const menuItems = [
   { key: "rename", label: "Rename" },
   { key: "delete", label: "Delete" },
 ];
-
 export default function MoreModal({
   referenceEl,
   rootElement = null,
@@ -23,7 +21,7 @@ export default function MoreModal({
   onClose,
   onRename,
   onDelete,
-}: Props) {
+}: TProps) {
   const floatingRef = useRef<HTMLDivElement | null>(null);
   const { x, y, strategy, refs } = useFloating({
     placement: "right-start",
@@ -41,8 +39,6 @@ export default function MoreModal({
   useEffect(() => {
     if (floatingRef.current) refs.setFloating(floatingRef.current);
   }, [refs]);
-
-  // IntersectionObserver để tự đóng menu nếu refElement biến mất
   useEffect(() => {
     if (!referenceEl) return;
     const obs = new IntersectionObserver(
@@ -57,8 +53,6 @@ export default function MoreModal({
     obs.observe(referenceEl);
     return () => obs.disconnect();
   }, [referenceEl, rootElement, onClose, showConfirm]);
-
-  // click outside để đóng
   useEffect(() => {
     const handler = (ev: PointerEvent) => {
       const target = ev.target as Node | null;
@@ -70,8 +64,6 @@ export default function MoreModal({
     document.addEventListener("pointerdown", handler);
     return () => document.removeEventListener("pointerdown", handler);
   }, [referenceEl, onClose]);
-
-  // ESC
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {

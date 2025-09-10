@@ -50,7 +50,7 @@ export const ChatAPI = {
           "x-client-id": "app",
           Accept: "application/json",
         },
-        data: { id }, // axios DELETE có thể gửi body như này nếu backend yêu cầu
+        data: { id }, 
       });
       return res.data;
     } catch (error: any) {
@@ -58,7 +58,7 @@ export const ChatAPI = {
       throw error;
     }
   },
-   async search(page: number, searchKeyword: string, size: number = 10, type: number = 0) {
+  async search(page: number, searchKeyword: string, size: number = 10, type: number = 0) {
     try {
       const res = await api.get("/chat/batched", {
         params: { page, size, type, searchKeyword },
