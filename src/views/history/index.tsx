@@ -13,19 +13,17 @@ import Icons from "@/constants/icons";
 import { TMode } from "@/constants/types";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 import axios from "axios";
+import { ChatAPI } from "@/apis/Achat";
+import { TChatFilter } from "@/utils/chat";
 interface ChatHistoryItem {
   id: string;
   title?: string;
   [key: string]: any;
 }
-
 const SIZE = 20;
-const AI_CHAT = 0;
-
 export default function HistoryView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
-  const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [profileModalPosition, setProfileModalPosition] = useState({ x: 0, y: 0 });
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -39,7 +37,6 @@ export default function HistoryView() {
   const [selectedHistoryId, setSelectedHistoryId] = useState<string | null>(null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [referenceEl, setReferenceEl] = useState<HTMLElement | null>(null);
-  const historyContainerRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 768) {
@@ -55,23 +52,24 @@ export default function HistoryView() {
   const fetchHistory = async (page: number) => {
     try {
       setIsLoading(true);
-      const response = await axios.get("http://192.168.1.16:3001/api/chat/batched", {
-        params: { page: page, size: SIZE, type: AI_CHAT },
-        headers: {
-          Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjZjJhNjQ3YS1kMTVlLTQxYjQtOTkyNS05YTlmMTc4NjY1MTMiLCJlbWFpbCI6InZhbmJAZ21haWwuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU2NDUxMjE1LCJleHAiOjIxNzU2NDUxMjE1fQ.PhHlmDcuVHWTdBy_1ffHmhpbJIf8_4T0Yhd-m8SlNog`,
-          "x-client-id": "app",
-          Accept: "application/json",
-        },
-      });
-      const items = response.data?.data?.data || [];
-      const totalPage = response.data?.data?.totalPage;
+
+      // chuẩn bị filter s (tham số cho API)
+      const filters: TChatFilter = {
+        page,
+        size: SIZE,
+        type: 0,
+      };
+
+      // gọi API qua ChatAPI
+      const res = await ChatAPI.getChats(filters);
+
+      const items = res?.data?.data || [];
+      const totalPage = res?.data?.totalPage || 1;
+
       setHistoryList((prev) => [...prev, ...items]);
       setTotalPage(totalPage);
-      if (page >= totalPage) {
-        setHasMore(false);
-      } else {
-        setHasMore(true);
-      }
+
+      setHasMore(page < totalPage);
     } catch (error) {
       console.error("❌ Error fetching chat history:", error);
     } finally {
@@ -124,7 +122,7 @@ export default function HistoryView() {
   ) => {
     event.stopPropagation();
     setSelectedHistoryId(historyList[index].id);
-    setReferenceEl(event.currentTarget as HTMLElement); 
+    setReferenceEl(event.currentTarget as HTMLElement);
     setIsMoreOpen(true);
   };
   const handleProfileClick = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
@@ -134,40 +132,23 @@ export default function HistoryView() {
   };
   const handleRenameDone = async (id: string, newTitle: string) => {
     try {
-      const response = await axios.put(
-        `http://192.168.1.16:3001/api/chat`,
-        { id, title: newTitle },
-        {
-          headers: {
-            Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjZjJhNjQ3YS1kMTVlLTQxYjQtOTkyNS05YTlmMTc4NjY1MTMiLCJlbWFpbCI6InZhbmJAZ21haWwuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU2NDUxMjE1LCJleHAiOjIxNzU2NDUxMjE1fQ.PhHlmDcuVHWTdBy_1ffHmhpbJIf8_4T0Yhd-m8SlNog`,
-            "x-client-id": "app",
-            Accept: "application/json",
-          },
-        }
-      );
+      const data = await ChatAPI.renameChat(id, newTitle);
       setHistoryList((prev) =>
         prev.map((item) => (item.id === id ? { ...item, title: newTitle } : item))
       );
-      setRenamingId(null); 
-      console.log("✅ Rename success:", response.data);
+      setRenamingId(null);
+      console.log("✅ Rename success:", data);
     } catch (error) {
       console.error("❌ Rename failed:", error);
     }
   };
   const handleDelete = async (id: string) => {
     try {
-      const response = await axios.delete(`http://192.168.1.16:3001/api/chat/${id}`, {
-        headers: {
-          Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjZjJhNjQ3YS1kMTVlLTQxYjQtOTkyNS05YTlmMTc4NjY1MTMiLCJlbWFpbCI6InZhbmJAZ21haWwuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU2NDUxMjE1LCJleHAiOjIxNzU2NDUxMjE1fQ.PhHlmDcuVHWTdBy_1ffHmhpbJIf8_4T0Yhd-m8SlNog`,
-          "x-client-id": "app",
-          Accept: "application/json",
-        },
-        data: { id },
-      });
-
+      await ChatAPI.deleteChat(id);
       setHistoryList((prev) => prev.filter((item) => item.id !== id));
+      console.log("✅ Delete success");
     } catch (error) {
-      console.error("❌ Delete failed:", error);
+      console.error("❌ Delete failed in component:", error);
     }
   };
 
@@ -239,7 +220,7 @@ export default function HistoryView() {
                 <HistoryItem
                   key={item.id || index}
                   title={item.title + ""}
-                  isSelected={selectedHistoryId === item.id}  
+                  isSelected={selectedHistoryId === item.id}
                   isActive={activeIndex !== null ? activeIndex === index : index === 0}
                   onClick={() => handleActive(index)}
                   onMore={(event) => handleMoreClick(event, index)}
@@ -292,7 +273,7 @@ export default function HistoryView() {
             setSelectedHistoryId(null);
             setReferenceEl(null);
           }}
-          referenceEl={referenceEl} 
+          referenceEl={referenceEl}
           historyId={selectedHistoryId}
           onRename={(id) => setRenamingId(id)}
           onDelete={async (id) => await handleDelete(id)}

@@ -11,7 +11,9 @@ export function buildChatQuery(filter: TChatFilter): string {
 
   if (filter.page) params.append("page", filter.page.toString());
   if (filter.size) params.append("size", filter.size.toString());
-  if (filter.type) params.append("type", filter.type.toString());
+  if (filter.type !== undefined && filter.type !== null) {
+    params.append("type", filter.type.toString());
+  }
   if (filter.search) params.append("search", filter.search);
 
   return params.toString();

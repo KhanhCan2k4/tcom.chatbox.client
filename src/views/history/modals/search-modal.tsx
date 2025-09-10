@@ -5,6 +5,7 @@ import logo from "@assets/message.png";
 import HistoryItem from "@/components/history-item";
 import Icons from "@/constants/icons";
 import axios from "axios";
+import { ChatAPI } from "@/apis/Achat";
 
 type TSearchModalProps = {
   onClose: () => void;
@@ -32,28 +33,20 @@ export default function SearchModal({ onClose }: TSearchModalProps) {
     if (!hasMore && pageNum !== 1) return;
     setIsLoading(true);
     try {
-      const response = await axios.get("http://192.168.1.16:3001/api/chat/batched", {
-        params: { page: pageNum, size, type: 0, searchKeyword },
-        headers: {
-          Authorization: `Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjZjJhNjQ3YS1kMTVlLTQxYjQtOTkyNS05YTlmMTc4NjY1MTMiLCJlbWFpbCI6InZhbmJAZ21haWwuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU2NDUxMjE1LCJleHAiOjIxNzU2NDUxMjE1fQ.PhHlmDcuVHWTdBy_1ffHmhpbJIf8_4T0Yhd-m8SlNog`,
-          "x-client-id": "app",
-          Accept: "application/json",
-        },
-      });
-      const items = response.data?.data?.data || [];
+      const items = await ChatAPI.search(pageNum, searchKeyword, size, 0);
       if (pageNum === 1) {
         setHistoryList(items);
       } else {
         setHistoryList((prev) => [...prev, ...items]);
       }
-      if (items.length < size) setHasMore(false);
-      else setHasMore(true);
+      setHasMore(items.length >= size);
     } catch (err) {
-      console.error(err);
+      console.error("❌ Fetch history failed:", err);
     } finally {
       setIsLoading(false);
     }
   };
+
   useEffect(() => {
     if (debounceTimer.current) clearTimeout(debounceTimer.current);
 
