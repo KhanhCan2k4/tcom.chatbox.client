@@ -1,7 +1,7 @@
 "use client";
 import Input from "@/components/input-custom";
 import { AnimatePresence, motion } from "framer-motion";
-import React, { useEffect, useRef, useState } from "react";
+import React, { use, useEffect, useRef, useState } from "react";
 import PostContainer from "../post";
 import { useSocket } from "@/providers/socket-provider";
 import { TPost } from "@/constants/types";
@@ -9,40 +9,87 @@ import { v4 as uuidv4 } from "uuid";
 import Icons from "@/constants/icons";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { useChat } from "@/providers/chat-provider";
+import { getFirstAndLast } from "@/utils/util";
+import { useUser } from "@/providers/user-provider";
+import { MessageAPI } from "@/apis/AMessage";
+import SIZE from "@/constants/size";
+import { Message } from "@/models/message";
 
 export default function ChatContainer() {
   const socket = useSocket();
   const router = useRouter();
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<TPost[]>([]);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [isAtBottom, setIsAtBottom] = useState(true);
+  const { currentChat } = useChat();
+  const { user } = useUser();
 
   const sendMessage = () => {
     if (socket && message.trim() && socket.id) {
       const messageId = uuidv4();
-      socket.emit("message", {
-        id: messageId,
-        text: message,
-        sender: socket.id,
+      const newMsg = { id: messageId, author: user!.sub, content: message };
+      socket.emit("sendMessage", {
+        query: {
+          chatId: currentChat?.id,
+          content: message,
+        },
+        creatorId: user?.sub,
       });
+      setMessages((prev) => [...prev, newMsg]);
       setMessage("");
+      scrollToBottom();
     }
   };
+
+  const fetchMessages = async (pageNumber: number) => {
+    if (currentChat?.id === undefined) return;
+    const res = await MessageAPI.getMessages({
+      chatId: currentChat.id,
+      page: pageNumber,
+      size: SIZE.MESSAGE,
+    });
+
+    const messagesList: TPost[] = (res.data?.data ?? []).map((msg: Message) => ({
+      id: msg.id,
+      author: msg.createdByUserId,
+      content: msg.content,
+    }));
+
+    console.log("Fetched messages:", messagesList);
+
+    if (messagesList.length > 0) {
+      setMessages((prev) => [...messagesList, ...prev]);
+    }
+
+    if (!messagesList || messagesList.length < SIZE.MESSAGE) {
+      setHasMore(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMessages(1);
+  }, [currentChat]);
 
   useEffect(() => {
     if (!socket) return;
 
     const handleMessage = (data: { id: string; text: string; sender: string }) => {
+      console.log("Welcome event:", data);
       setMessages((prev) => {
         if (prev.some((msg) => msg.id === data.id)) return prev;
         return [...prev, { id: data.id, author: data.sender, content: data.text }];
       });
+      scrollToBottom();
     };
 
-    socket.on("message", handleMessage);
+    socket.on("responseMessage", handleMessage);
     return () => {
-      socket.off("message", handleMessage);
+      socket.off("responseMessage", handleMessage);
     };
   }, [socket]);
 
@@ -59,10 +106,13 @@ export default function ChatContainer() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
-    const target = e.currentTarget;
-    const isBottom = target.scrollHeight - target.scrollTop <= target.clientHeight + 10;
-    setIsAtBottom(isBottom);
+  const handleScroll = async () => {
+    if (!scrollRef.current || !hasMore) return;
+    if (scrollRef.current.scrollTop === 0) {
+      const nextPage = page + 1;
+      await fetchMessages(nextPage);
+      setPage(nextPage);
+    }
   };
 
   return (
@@ -76,20 +126,22 @@ export default function ChatContainer() {
         </button>
         <div className="flex items-center gap-3">
           <Image
-            src={"https://i.pravatar.cc/150?img=12"}
+            src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(currentChat?.user?.fullname) || "U"}`}
             alt=""
             width={35}
             height={35}
             className="rounded-full"
           />
-          <span className="font-medium text-gray-900 dark:text-gray-100">User Name</span>
+          <span className="font-medium text-gray-900 dark:text-gray-100">
+            {currentChat?.user?.fullname}
+          </span>
         </div>
       </div>
       <div className="p-3 flex-1 overflow-y-auto space-y-3" onScroll={handleScroll}>
         <AnimatePresence>
           {messages.map((msg, index) => (
             <motion.div
-              key={msg.id}
+              key={msg.id + index}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}

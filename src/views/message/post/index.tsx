@@ -1,11 +1,13 @@
 import { TPostProps } from "@/constants/types";
+import { useUser } from "@/providers/user-provider";
 
 export default function PostContainer({ postId, socket, author, content, isLast }: TPostProps) {
-  const isMe = author === socket.id;
+  const { user } = useUser();
+  const isMe = author === user?.sub;
 
   return (
     <div
-      className={`flex gap-2 w-fit ${isMe ? "mr-0 ml-[25%]" : "ml-0 mr-[25%]"} ${isLast ? "mb-10" : "m-2"}`}
+      className={`flex gap-2 w-full ${isMe ? "justify-end" : "justify-start"} ${isLast ? "mb-10" : "m-2"}`}
     >
       <div className="flex flex-col max-w-xs min-w-fit">
         <div

@@ -96,3 +96,5 @@ export const chatList = [
     unread: 0,
   },
 ];
+
+export const USER_ID = "5bdce4b0-f701-4b88-aa2c-46e25692068d";

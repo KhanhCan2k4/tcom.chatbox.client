@@ -1,13 +1,15 @@
 "use client";
-
+import { useState, useEffect, useRef } from "react";
 import Icons from "@/constants/icons";
 
-type HistoryItemProps = {
+type THistoryItemProps = {
   title: string;
   onClick?: () => void;
   onMore?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
   isSelected: boolean;
   isActive?: boolean;
+  isRenaming?: boolean;
+  onRenameDone?: (newTitle: string) => void;
 };
 export default function HistoryItem({
   title,
@@ -15,7 +17,28 @@ export default function HistoryItem({
   onMore,
   isActive,
   isSelected,
-}: HistoryItemProps) {
+  isRenaming = false,
+  onRenameDone,
+}: THistoryItemProps) {
+  const [value, setValue] = useState(title);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (isRenaming && inputRef.current) {
+      inputRef.current.focus();
+    }
+  }, [isRenaming]);
+  const handleBlur = () => {
+    if (onRenameDone) {
+      onRenameDone(value);
+    }
+  };
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      if (onRenameDone) {
+        onRenameDone(value);
+      }
+    }
+  };
   return (
     <div
       className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 
@@ -28,15 +51,26 @@ export default function HistoryItem({
         }
         ${isActive && isSelected ? " bg-gray-400" : ""} `}
     >
-      <button
-        className="flex-1 h-full  text-left font-medium truncate cursor-pointer px-3"
-        onClick={onClick}
-      >
-        {title}
-      </button>
-      {onMore && (
+      {isRenaming ? (
+        <input
+          ref={inputRef}
+          className="flex-1 rounded-lg text-sm outline-none transition-all px-2"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onBlur={handleBlur}
+          onKeyDown={handleKeyDown}
+        />
+      ) : (
         <button
-          className={` w-5 flex items-center justify-center rounded-lg cursor-pointer transition-opacity duration-200
+          className="flex-1 h-full text-left font-medium truncate cursor-pointer px-3"
+          onClick={onClick}
+        >
+          {title}
+        </button>
+      )}
+      {onMore && !isRenaming && (
+        <button
+          className={`w-5 flex items-center justify-center rounded-lg cursor-pointer transition-opacity duration-200
             ${isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-100"}
           `}
           onClick={onMore}
