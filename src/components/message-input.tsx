@@ -2,11 +2,17 @@ import React, { useEffect, useRef, useState } from "react";
 import Icons from "@/constants/icons";
 type TMessageInputProps = {
   placeholder: string;
-  isLoadingTyping: boolean;
+  isLoadingTyping?: boolean;
+  isUserChat?: boolean;
   onSend?: (value: string) => void;
 };
 
-export default function MessageInput({ placeholder, isLoadingTyping, onSend }: TMessageInputProps) {
+export default function MessageInput({
+  placeholder,
+  isLoadingTyping,
+  isUserChat,
+  onSend,
+}: TMessageInputProps) {
   const [value, setValue] = useState("");
   const textbox = useRef<HTMLTextAreaElement>(null);
   const [isMultiline, setIsMultiline] = useState(false);
@@ -53,7 +59,7 @@ export default function MessageInput({ placeholder, isLoadingTyping, onSend }: T
       onClick={() => textbox.current?.focus()}
       className={`relative flex ${
         isMultiline ? "flex-col items-end" : "flex-row items-center"
-      } gap-3 bg-white dark:bg-[#303030] py-2 md:py-3 px-2 md:px-4 rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-full transition-all duration-200 ease-in-out`}
+      } gap-3 bg-white dark:bg-[#303030] ${isUserChat ? "py-1" : "py-2 md:py-3 px-2 md:px-4"}  rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-full transition-all duration-200 ease-in-out`}
     >
       <textarea
         ref={textbox}
@@ -61,13 +67,22 @@ export default function MessageInput({ placeholder, isLoadingTyping, onSend }: T
         placeholder={placeholder}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
-        className="w-full h-7 ml-3 outline-none resize-none overflow-hidden transition-all duration-200 ease-in-out"
+        className={`w-full h-7 ${isUserChat ? "ml-6" : " ml-3"} outline-none resize-none overflow-hidden transition-all duration-200 ease-in-out`}
       />
+
       <button
         onClick={handleSend}
-        className={`rounded-full p-2 md:p-2.5 cursor-pointer ${isLoadingTyping ? "bg-[#ececec] dark:bg-[#424242]" : "bg-black dark:bg-white"}`}
+        className={`rounded-full p-2 md:p-2.5 cursor-pointer ${
+          isUserChat
+            ? ""
+            : isLoadingTyping
+              ? "bg-[#ececec] dark:bg-[#424242]"
+              : "bg-black dark:bg-white"
+        }`}
       >
-        {isLoadingTyping ? (
+        {isUserChat ? (
+          <Icons.IoSendSharp size={24} className="text-blue-500" />
+        ) : isLoadingTyping ? (
           <Icons.FaSquare className="dark:text-white text-black" />
         ) : (
           <Icons.FaArrowUp className="text-white dark:text-black" />
