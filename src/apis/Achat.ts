@@ -50,7 +50,7 @@ export const ChatAPI = {
           "x-client-id": "app",
           Accept: "application/json",
         },
-        data: { id }, 
+        data: { id },
       });
       return res.data;
     } catch (error: any) {

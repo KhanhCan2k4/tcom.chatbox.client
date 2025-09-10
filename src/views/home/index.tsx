@@ -124,13 +124,10 @@ export default function HomeView() {
       new Date().toISOString()
     );
 
-    // const botContent = await fetchChatBotResponse(value);
-
     // Nếu BE không stream mà trả về nguyên cục → chạy typing effect
     if (botContent) {
       typingEffect(botContent, setMessages);
 
-      // Save the bot response to the messages state and IndexedDB
       setTimeout(
         async () => {
           await msgDAO.create(
@@ -143,10 +140,12 @@ export default function HomeView() {
     }
   };
 
+  // Auto scroll khi có message mới
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
+  // Load tin nhắn từ DB
   useEffect(() => {
     msgDAO.findAll().then((data) => {
       const messagesFromDB = data.map((item) => ({
@@ -157,20 +156,25 @@ export default function HomeView() {
     });
   }, []);
 
+  // Lắng nghe sự kiện New Chat
+  useEffect(() => {
+    const handleNewChat = () => {
+      setMessages([]); // xoá toàn bộ tin nhắn cũ
+    };
+    window.addEventListener("new-chat", handleNewChat);
+    return () => window.removeEventListener("new-chat", handleNewChat);
+  }, []);
+
   const hasMessages = messages.length > 0;
 
   return (
     <div className="flex-1 relative flex flex-col">
       <Header />
       <div className="w-full overflow-y-auto h-[90vh]">
-        <div
-          // className="px-2 relative flex flex-col items-center justify-center w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl mx-auto"
-          className="px-2 flex flex-col items-center justify-center w-full mx-auto"
-        >
+        <div className="px-2 flex flex-col items-center justify-center w-full mx-auto">
           <div
             ref={containerRef}
             className="pt-12 pb-32 w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl"
-            // className=" mx-auto overflow-y-auto pt-12 pb-12 w-full min-h-[200px]"
           >
             {messages.map((msg, index) => (
               <ChatMessage key={index} label={msg.content} role={msg.role} />

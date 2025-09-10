@@ -87,7 +87,9 @@ export default function HistoryView() {
     {
       icon: <Icons.TbMessageChatbotFilled />,
       name: "New Chat",
-      action: () => handleClick("TbMessageChatbotFilled"),
+      action: () => {
+        window.dispatchEvent(new Event("new-chat"));
+      },
     },
     {
       icon: <Icons.FaHistory />,
@@ -210,16 +212,17 @@ export default function HistoryView() {
             <div className="listItem space-y-1">
               {historyList.map((item, index) => (
                 <HistoryItem
-                  key={item.id || index}
+                  key={`${item.id}-${index}`} // tránh trùng key
                   title={item.title + ""}
                   isSelected={selectedHistoryId === item.id}
-                  isActive={activeIndex !== null ? activeIndex === index : index === 0}
+                  isActive={activeIndex === index}
                   onClick={() => handleActive(index)}
                   onMore={(event) => handleMoreClick(event, index)}
                   isRenaming={renamingId === item.id}
                   onRenameDone={(newTitle) => handleRenameDone(item.id, newTitle)}
                 />
               ))}
+
               {isLoading && hasMore && historyList.length > 0 && (
                 <div className="flex flex-row gap-2 px-3">
                   <div className="w-2 h-2 rounded-full bg-red-500 animate-bounce"></div>
