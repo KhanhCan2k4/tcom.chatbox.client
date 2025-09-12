@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useRef, useState } from "react";
 import Header from "@/views/home/header";
 import ChatMessage from "@/components/chat-message";
@@ -6,15 +7,17 @@ import useIndexedDB from "@/hooks/useIndexedDB";
 import { ChatBotAPIResponse, ChatBotResponse } from "@/apis/AChatBot";
 import LoadingView from "./loading";
 import { Role } from "@/constants/enum";
-import { useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import MessageInput from "@/components/message-input";
+import { MessageAPI } from "@/apis/AMessage";
 
 export default function HomeView() {
   const [messages, setMessages] = useState<{ role: Role; content: string }[]>([]);
   const [loading, setLoading] = useState(false);
   const [isLoadingTyping, setIsLoadingTyping] = useState(false);
-  const router = useRouter();
 
+ const params = useParams();
+  const chatId = params?.slug as string;
   const containerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -93,11 +96,12 @@ export default function HomeView() {
   };
 
   const handleSend = async (value: string) => {
-    if (isLoadingTyping) return;
+    if (isLoadingTyping || !chatId) return;
     const userMsg = { role: Role.User, content: value };
     setMessages((prev) => [...prev, userMsg]);
+
     await msgDAO.create(
-      { chat: "chat-1", role: Role.User, content: value },
+      { chat: chatId, role: Role.User, content: value },
       new Date().toISOString()
     );
 
@@ -119,8 +123,9 @@ export default function HomeView() {
         return newMessages;
       });
     });
+
     await msgDAO.create(
-      { chat: "chat-1", role: Role.Bot, content: chunksString },
+      { chat: chatId, role: Role.Bot, content: chunksString },
       new Date().toISOString()
     );
 
@@ -128,10 +133,11 @@ export default function HomeView() {
     if (botContent) {
       typingEffect(botContent, setMessages);
 
+      // Save the bot response vào IndexedDB
       setTimeout(
         async () => {
           await msgDAO.create(
-            { chat: "chat-1", role: Role.Bot, content: botContent },
+            { chat: chatId, role: Role.Bot, content: botContent },
             new Date().toISOString()
           );
         },
@@ -140,30 +146,39 @@ export default function HomeView() {
     }
   };
 
-  // Auto scroll khi có message mới
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
-
-  // Load tin nhắn từ DB
+  console.log("🔑 chatId in HomeView:", chatId);
   useEffect(() => {
-    msgDAO.findAll().then((data) => {
-      const messagesFromDB = data.map((item) => ({
-        role: item._data.role,
-        content: item._data.content,
-      }));
-      setMessages(messagesFromDB);
-    });
-  }, []);
+    if (!chatId) return;
 
-  // Lắng nghe sự kiện New Chat
-  useEffect(() => {
-    const handleNewChat = () => {
-      setMessages([]); // xoá toàn bộ tin nhắn cũ
+    const fetchMessages = async () => {
+      try {
+        const res = await MessageAPI.getMessages({ chatId, page: 1, size: 20 });
+        const items = res?.data?.data || [];
+        console.log("📩 Messages from API:", items);
+        if (items.length > 0) {
+          setMessages(items.map((item) => ({ role: item.role, content: item.content })));
+        } else {
+          // fallback IndexedDB nếu API rỗng
+          const data = await msgDAO.findAll();
+          setMessages(
+            data
+              .filter((item) => item._data.chat === chatId)
+              .map((item) => ({
+                role: item._data.role,
+                content: item._data.content,
+              }))
+          );
+        }
+      } catch (error) {
+        console.error("❌ Error fetching messages:", error);
+      }
     };
-    window.addEventListener("new-chat", handleNewChat);
-    return () => window.removeEventListener("new-chat", handleNewChat);
-  }, []);
+
+    fetchMessages();
+  }, [chatId]);
 
   const hasMessages = messages.length > 0;
 

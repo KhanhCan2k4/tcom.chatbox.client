@@ -1,7 +1,7 @@
 "use client";
 import logo from "@assets/message.png";
 import Image from "next/image";
-
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import MenuItem from "@/components/menu-item";
 import UserItem from "@/components/user-item";
@@ -37,6 +37,7 @@ export default function HistoryView() {
   const [selectedHistoryId, setSelectedHistoryId] = useState<string | null>(null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [referenceEl, setReferenceEl] = useState<HTMLElement | null>(null);
+  const router = useRouter();
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 768) {
@@ -53,6 +54,23 @@ export default function HistoryView() {
   useEffect(() => {
     fetchHistory(page);
   }, []);
+
+  useEffect(() => {
+  const handleChatSelected = (e: Event) => {
+    const chatId = (e as CustomEvent).detail.chatId as string;
+    // tìm index trong historyList
+    const index = historyList.findIndex((item) => item.id === chatId);
+    if (index !== -1) {
+      setActiveIndex(index);
+      setSelectedHistoryId(chatId);
+    }
+  };
+
+  window.addEventListener("chat-selected", handleChatSelected);
+  return () => {
+    window.removeEventListener("chat-selected", handleChatSelected);
+  };
+}, [historyList]);
   const fetchHistory = async (page: number) => {
     try {
       setIsLoading(true);
@@ -109,7 +127,12 @@ export default function HistoryView() {
     alert(`Đã nhấn nút: ${msg}`);
   };
   const handleActive = (index: number) => {
+    const chatId = historyList[index].id;
     setActiveIndex(index);
+    setSelectedHistoryId(chatId);
+
+    // 👉 Chuyển URL để HomeView đọc chatId
+    router.push(`/c/${chatId}`);
   };
   const handleMoreClick = (
     event: React.MouseEvent<HTMLButtonElement, MouseEvent>,
@@ -212,7 +235,7 @@ export default function HistoryView() {
             <div className="listItem space-y-1">
               {historyList.map((item, index) => (
                 <HistoryItem
-                  key={`${item.id}-${index}`} // tránh trùng key
+                  key={item.id || index}
                   title={item.title + ""}
                   isSelected={selectedHistoryId === item.id}
                   isActive={activeIndex === index}
@@ -222,7 +245,6 @@ export default function HistoryView() {
                   onRenameDone={(newTitle) => handleRenameDone(item.id, newTitle)}
                 />
               ))}
-
               {isLoading && hasMore && historyList.length > 0 && (
                 <div className="flex flex-row gap-2 px-3">
                   <div className="w-2 h-2 rounded-full bg-red-500 animate-bounce"></div>

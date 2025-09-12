@@ -1,6 +1,8 @@
 import type { ApiResponse } from "./api-response";
 
 export interface Pagination<T = any> {
+  items: any;
+  map(arg0: (msg: any) => { role: any; content: any; }): unknown;
   data: T[];
   size: number;
   page: number;
