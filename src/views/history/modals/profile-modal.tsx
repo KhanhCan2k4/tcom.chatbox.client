@@ -35,7 +35,7 @@ export default function ProfileModal({ onClose, position }: TProfileModalProps) 
     >
       <MenuItem
         icon={<Icons.LuLogOut />}
-        name="Login"
+        name="Change Password"
         onClick={() => router.push(URLS.AUTH.LOGIN)}
       />
       <MenuItem icon={<Icons.IoSettingsSharp />} name="Setting" />

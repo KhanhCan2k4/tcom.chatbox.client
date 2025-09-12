@@ -15,6 +15,7 @@ import { ToggleSidebar } from "@/components/toggle-sidebar";
 import axios from "axios";
 import { ChatAPI } from "@/apis/Achat";
 import { TChatFilter } from "@/utils/chat";
+import { useUser } from "@/providers/user-provider";
 interface TChatHistoryItem {
   id: string;
   title?: string;
@@ -38,6 +39,8 @@ export default function HistoryView() {
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [referenceEl, setReferenceEl] = useState<HTMLElement | null>(null);
   const router = useRouter();
+  const userId = useUser().user?.sub;
+  console.log("userId", userId);
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 768) {
@@ -50,27 +53,37 @@ export default function HistoryView() {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+  useEffect(() => {
+    const handleChatCreated = (e: Event) => {
+      const newChat = (e as CustomEvent).detail.chat as TChatHistoryItem;
+      setHistoryList((prev) => [newChat, ...prev]);
+      setActiveIndex(0);
+      setSelectedHistoryId(newChat.id);
+    };
 
+    window.addEventListener("chat-created", handleChatCreated);
+    return () => {
+      window.removeEventListener("chat-created", handleChatCreated);
+    };
+  }, []);
   useEffect(() => {
     fetchHistory(page);
   }, []);
 
   useEffect(() => {
-  const handleChatSelected = (e: Event) => {
-    const chatId = (e as CustomEvent).detail.chatId as string;
-    // tìm index trong historyList
-    const index = historyList.findIndex((item) => item.id === chatId);
-    if (index !== -1) {
-      setActiveIndex(index);
-      setSelectedHistoryId(chatId);
-    }
-  };
-
-  window.addEventListener("chat-selected", handleChatSelected);
-  return () => {
-    window.removeEventListener("chat-selected", handleChatSelected);
-  };
-}, [historyList]);
+    const handleChatSelected = (e: Event) => {
+      const chatId = (e as CustomEvent).detail.chatId as string;
+      const index = historyList.findIndex((item) => item.id === chatId);
+      if (index !== -1) {
+        setActiveIndex(index);
+        setSelectedHistoryId(chatId);
+      }
+    };
+    window.addEventListener("chat-selected", handleChatSelected);
+    return () => {
+      window.removeEventListener("chat-selected", handleChatSelected);
+    };
+  }, [historyList]);
   const fetchHistory = async (page: number) => {
     try {
       setIsLoading(true);
@@ -82,7 +95,14 @@ export default function HistoryView() {
       const res = await ChatAPI.getChats(filters);
       const items = res?.data?.data || [];
       const totalPage = res?.data?.totalPage || 1;
-      setHistoryList((prev) => [...prev, ...items]);
+
+      setHistoryList((prev) => {
+        const merged = [...prev, ...items];
+        return merged.sort(
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+      });
+
       setTotalPage(totalPage);
       setHasMore(page < totalPage);
     } catch (error) {
@@ -91,6 +111,7 @@ export default function HistoryView() {
       setIsLoading(false);
     }
   };
+
   const sidebarActionsItem = [
     {
       icon: <Icons.LuPanelRightClose />,
@@ -106,7 +127,9 @@ export default function HistoryView() {
       icon: <Icons.TbMessageChatbotFilled />,
       name: "New Chat",
       action: () => {
-        window.dispatchEvent(new Event("new-chat"));
+        setActiveIndex(null);
+        setSelectedHistoryId(null);
+        router.push("/");
       },
     },
     {

@@ -7,3 +7,8 @@ export interface Chat {
   type: number;
   receiver?: User;
 }
+
+export type CreateChatDTO = {
+  receiverId?: string,
+  message: string
+}
