@@ -113,7 +113,7 @@ export function MessageSidebarContainer() {
   useEffect(() => {
     if (!socket) return;
     const handleChatNotification = (data: any) => {
-      console.log("data handleChatNotification:", data.data);
+      // console.log("data handleChatNotification:", data.data);
       const { chatId, unreadMessages } = data.data;
       setUrMessages(unreadMessages);
       if (!chatId || !unreadMessages || unreadMessages.length === 0) return;
