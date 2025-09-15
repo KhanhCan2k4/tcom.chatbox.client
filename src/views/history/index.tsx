@@ -2,7 +2,7 @@
 import logo from "@assets/message.png";
 import Image from "next/image";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MenuItem from "@/components/menu-item";
 import UserItem from "@/components/user-item";
 import HistoryItem from "@/components/history-item";
@@ -12,30 +12,67 @@ import MoreModal from "./modals/more-modal";
 import Icons from "@/constants/icons";
 import { TMode } from "@/constants/types";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
-
+import axios from "axios";
+import { ChatAPI } from "@/apis/Achat";
+import { TChatFilter } from "@/utils/chat";
+interface TChatHistoryItem {
+  id: string;
+  title?: string;
+  [key: string]: any;
+}
+const SIZE = 20;
 export default function HistoryView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isMoreOpen, setIsMoreOpen] = useState(false);
-  const [morePosition, setMorePosition] = useState({ x: 0, y: 0 });
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [profileModalPosition, setProfileModalPosition] = useState({ x: 0, y: 0 });
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isHistoryOpen, setIsHistoryOpen] = useState(true);
-
+  const [historyList, setHistoryList] = useState<TChatHistoryItem[]>([]);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
+  const [totalPage, setTotalPage] = useState(1);
+  const [isLoading, setIsLoading] = useState(false);
+  const [selectedHistoryId, setSelectedHistoryId] = useState<string | null>(null);
+  const [renamingId, setRenamingId] = useState<string | null>(null);
+  const [referenceEl, setReferenceEl] = useState<HTMLElement | null>(null);
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 768) {
-        setIsHistoryOpen(false); // mobile -> nhỏ
+        setIsHistoryOpen(false);
       } else {
-        setIsHistoryOpen(true); // desktop -> mở rộng
+        setIsHistoryOpen(true);
       }
     };
-    handleResize(); // chạy 1 lần khi load
+    handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  useEffect(() => {
+    fetchHistory(page);
+  }, []);
+  const fetchHistory = async (page: number) => {
+    try {
+      setIsLoading(true);
+      const filters: TChatFilter = {
+        page,
+        size: SIZE,
+        type: 0,
+      };
+      const res = await ChatAPI.getChats(filters);
+      const items = res?.data?.data || [];
+      const totalPage = res?.data?.totalPage || 1;
+      setHistoryList((prev) => [...prev, ...items]);
+      setTotalPage(totalPage);
+      setHasMore(page < totalPage);
+    } catch (error) {
+      console.error("❌ Error fetching chat history:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
   const sidebarActionsItem = [
     {
       icon: <Icons.LuPanelRightClose />,
@@ -58,15 +95,14 @@ export default function HistoryView() {
       action: () => setIsModalOpen(true),
     },
   ];
-
-  const historyList = [
-    "kết quả tìm kiếm 1 test độ dài của slidebar bên phải...",
-    "kết quả tìm kiếm 2",
-    "kết quả tìm kiếm 3",
-    "kết quả tìm kiếm 4",
-    "kết quả tìm kiếm 5",
-  ];
-
+  const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const target = e.currentTarget;
+    if (hasMore && target.scrollTop + target.clientHeight >= target.scrollHeight - 20) {
+      const nextPage = page + 1;
+      setPage(nextPage);
+      fetchHistory(nextPage);
+    }
+  };
   const handleClick = (msg: string) => {
     alert(`Đã nhấn nút: ${msg}`);
   };
@@ -78,9 +114,8 @@ export default function HistoryView() {
     index: number
   ) => {
     event.stopPropagation();
-    setSelectedIndex(index);
-    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-    setMorePosition({ x: rect.right + 5, y: rect.top });
+    setSelectedHistoryId(historyList[index].id);
+    setReferenceEl(event.currentTarget as HTMLElement);
     setIsMoreOpen(true);
   };
   const handleProfileClick = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
@@ -88,7 +123,27 @@ export default function HistoryView() {
     setProfileModalPosition({ x: rect.left, y: rect.top - 240 });
     setIsProfileModalOpen((prev) => !prev);
   };
-
+  const handleRenameDone = async (id: string, newTitle: string) => {
+    try {
+      const data = await ChatAPI.renameChat(id, newTitle);
+      setHistoryList((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, title: newTitle } : item))
+      );
+      setRenamingId(null);
+      console.log("✅ Rename success:", data);
+    } catch (error) {
+      console.error("❌ Rename failed:", error);
+    }
+  };
+  const handleDelete = async (id: string) => {
+    try {
+      await ChatAPI.deleteChat(id);
+      setHistoryList((prev) => prev.filter((item) => item.id !== id));
+      console.log("✅ Delete success");
+    } catch (error) {
+      console.error("❌ Delete failed in component:", error);
+    }
+  };
   return (
     <div
       className={`h-screen flex flex-col transition-all duration-300 ease-in-out 
@@ -140,22 +195,41 @@ export default function HistoryView() {
         </div>
       )}
       {isHistoryOpen && (
-        <div className="history flex-1 overflow-y-auto py-1 mx-3">
+        <div className="history flex-1 overflow-y-auto py-1 mx-3" onScroll={handleScroll}>
           <div className="name w-full rounded-lg flex items-center py-0.5 mb-2">
             <span className="font-bold cursor-pointer mx-3">Chat History</span>
           </div>
-          <div className="listItem  space-y-1">
-            {historyList.map((title, index) => (
-              <HistoryItem
-                key={index}
-                title={title}
-                isSelected={selectedIndex === index}
-                isActive={activeIndex !== null ? activeIndex === index : index === 0}
-                onClick={() => handleActive(index)}
-                onMore={(event) => handleMoreClick(event, index)}
-              />
-            ))}
-          </div>
+          {isLoading && hasMore && historyList.length === 0 ? (
+            <div className="flex flex-row gap-2 px-3">
+              <div className="w-2 h-2 rounded-full bg-red-500 animate-bounce"></div>
+              <div className="w-2 h-2 rounded-full bg-yellow-500 animate-bounce [animation-delay:-.3s]"></div>
+              <div className="w-2 h-2 rounded-full bg-blue-500 animate-bounce [animation-delay:-.5s]"></div>
+              <div className="w-2 h-2 rounded-full bg-green-500 animate-bounce [animation-delay:-.7s]"></div>
+            </div>
+          ) : (
+            <div className="listItem space-y-1">
+              {historyList.map((item, index) => (
+                <HistoryItem
+                  key={item.id || index}
+                  title={item.title + ""}
+                  isSelected={selectedHistoryId === item.id}
+                  isActive={activeIndex !== null ? activeIndex === index : index === 0}
+                  onClick={() => handleActive(index)}
+                  onMore={(event) => handleMoreClick(event, index)}
+                  isRenaming={renamingId === item.id}
+                  onRenameDone={(newTitle) => handleRenameDone(item.id, newTitle)}
+                />
+              ))}
+              {isLoading && hasMore && historyList.length > 0 && (
+                <div className="flex flex-row gap-2 px-3">
+                  <div className="w-2 h-2 rounded-full bg-red-500 animate-bounce"></div>
+                  <div className="w-2 h-2 rounded-full bg-yellow-500 animate-bounce [animation-delay:-.3s]"></div>
+                  <div className="w-2 h-2 rounded-full bg-blue-500 animate-bounce [animation-delay:-.5s]"></div>
+                  <div className="w-2 h-2 rounded-full bg-green-500 animate-bounce [animation-delay:-.7s]"></div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
       <div className="px-3 py-2 border-t dark:border-gray-300/20 border-gray-300 mt-auto">
@@ -182,16 +256,19 @@ export default function HistoryView() {
           )}
         </button>
       </div>
-      {isModalOpen && (
-        <SearchModal historyList={historyList} onClose={() => setIsModalOpen(false)} />
-      )}
-      {isMoreOpen && (
+      {isModalOpen && <SearchModal onClose={() => setIsModalOpen(false)} />}
+      {isMoreOpen && selectedHistoryId && (
         <MoreModal
           onClose={() => {
             setIsMoreOpen(false);
             setSelectedIndex(null);
+            setSelectedHistoryId(null);
+            setReferenceEl(null);
           }}
-          position={morePosition}
+          referenceEl={referenceEl}
+          historyId={selectedHistoryId}
+          onRename={(id) => setRenamingId(id)}
+          onDelete={async (id) => await handleDelete(id)}
         />
       )}
       {isProfileModalOpen && (
