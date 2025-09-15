@@ -1,27 +1,25 @@
 "use client";
-import Input from "@/components/input-custom";
 import { AnimatePresence, motion } from "framer-motion";
 import React, { use, useEffect, useRef, useState } from "react";
 import PostContainer from "../post";
 import { useSocket } from "@/providers/socket-provider";
-import { TPost } from "@/constants/types";
 import { v4 as uuidv4 } from "uuid";
 import Icons from "@/constants/icons";
 import { useParams, useRouter } from "next/navigation";
-import Image from "next/image";
 import { useChat } from "@/providers/chat-provider";
-import { getFirstAndLast } from "@/utils/util";
 import { useUser } from "@/providers/user-provider";
 import { MessageAPI } from "@/apis/AMessage";
 import SIZE from "@/constants/size";
 import { Message } from "@/models/message";
 import MessageInput from "@/components/message-input";
 import ChatHeader from "./chat-header";
+import { SOCKET_EVENTS } from "@/constants/socket-events";
+import { useMessage } from "@/providers/unread-messages";
 
 export default function ChatContainer() {
   const socket = useSocket();
   const router = useRouter();
-  const [messages, setMessages] = useState<TPost[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -31,13 +29,12 @@ export default function ChatContainer() {
   const params = useParams();
   const routeChatId = params?.slug as string;
 
-  const { currentChat } = useChat();
+  const { currentChat, setCurrentChat } = useChat();
   const userId = useUser().user?.sub;
+  const { unreadMessages } = useMessage();
 
   // Scroll to the bottom of the messages list
   const scrollToBottom = () => {
-    console.log("Click");
-
     if (scrollRef.current) {
       scrollRef.current.scrollTo({
         top: 0,
@@ -49,16 +46,14 @@ export default function ChatContainer() {
   // Send message width socket
   const sendMessage = (value: string) => {
     if (socket && value.trim() && socket.id) {
-      const messageId = uuidv4();
-      const newMsg = { id: messageId, author: userId!, content: value };
-      socket.emit("sendMessage", {
+      socket.emit(SOCKET_EVENTS.SEND_MESSAGE, {
         query: {
           chatId: currentChat?.id,
           content: value,
         },
         creatorId: userId,
       });
-      setMessages((prev) => [newMsg, ...prev]);
+
       requestAnimationFrame(() => {
         scrollToBottom();
       });
@@ -76,11 +71,7 @@ export default function ChatContainer() {
       size: SIZE.MESSAGE,
     });
 
-    const messagesList: TPost[] = (res.data?.data ?? []).map((msg: Message) => ({
-      id: msg.id,
-      author: msg.createdByUserId,
-      content: msg.content,
-    }));
+    const messagesList = res.data?.data;
 
     if (pageNumber === 1) {
       setMessages(messagesList);
@@ -113,30 +104,73 @@ export default function ChatContainer() {
     setIsAtBottom(scrollTop < -50);
   };
 
+  const updateChatLastMessage = (messageData: Message, isDeleted = false) => {
+    setCurrentChat((prev) =>
+      prev
+        ? {
+            ...prev,
+            lastMessage: {
+              ...messageData,
+            },
+          }
+        : prev
+    );
+  };
+
   // When changing the current chat, fetch the first page of messages again
   useEffect(() => {
     fetchMessages(1);
-  }, [currentChat, routeChatId]);
+  }, [routeChatId]);
 
   // Listen for new messages from the server
   useEffect(() => {
     if (!socket) return;
-
     const handleMessage = (data: any) => {
       const messageData = data.data;
+      updateChatLastMessage(messageData);
+
       setMessages((prev) => {
-        if (prev.some((msg) => msg.id === messageData.id)) return prev;
-        return [
-          { id: messageData.id, author: messageData.createdByUserId, content: messageData.content },
-          ...prev,
-        ];
+        // if exits update content (edit)
+        if (prev.some((msg) => msg.id === messageData.id)) {
+          return prev.map((msg) => (msg.id === messageData.id ? messageData : msg));
+        }
+        // if not exits add new message
+        return [messageData, ...prev];
       });
     };
-    socket.on("responseMessage", handleMessage);
+
+    const handleMessageDeleted = (data: any) => {
+      const messageData = data.data;
+
+      updateChatLastMessage(messageData, true);
+
+      setMessages((prev) => prev.map((msg) => (msg.id === messageData.id ? messageData : msg)));
+    };
+
+    socket.on(SOCKET_EVENTS.RESPONSE_MESSAGE, handleMessage);
+    socket.on(SOCKET_EVENTS.RESPONSE_RETRIEVE_MESSAGE, handleMessageDeleted);
     return () => {
-      socket.off("responseMessage", handleMessage);
+      socket.off(SOCKET_EVENTS.RESPONSE_MESSAGE, handleMessage);
+      socket.off(SOCKET_EVENTS.RESPONSE_RETRIEVE_MESSAGE, handleMessageDeleted);
     };
   }, [socket]);
+
+  useEffect(() => {
+    if (unreadMessages && unreadMessages.length > 0) {
+      setMessages((prev) =>
+        prev.map((msg) => {
+          const unreadMsg = unreadMessages.find((u) => u.id === msg.id);
+          if (unreadMsg) {
+            return {
+              ...msg,
+              ...unreadMsg,
+            };
+          }
+          return msg;
+        })
+      );
+    }
+  }, [unreadMessages]);
 
   return (
     <div className="flex flex-col h-screen w-full relative bg-gray-50 dark:bg-gray-900 overflow-hidden transition-colors">
@@ -160,23 +194,30 @@ export default function ChatContainer() {
         onScroll={handleScroll}
       >
         <AnimatePresence>
-          {messages.map((msg, index) => (
-            <motion.div
-              key={msg.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-            >
-              <PostContainer
-                postId={msg.id}
-                socket={socket}
-                author={msg.author}
-                content={msg.content}
-                isLast={index === messages.length - 1}
-              />
-            </motion.div>
-          ))}
+          {messages.map((msg, index) => {
+            const lastReadMessageId = messages.find(
+              (msg) => msg.createdByUserId === userId && msg.isRead
+            );
+            return (
+              <motion.div
+                key={msg.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+              >
+                <PostContainer
+                  postId={msg.id}
+                  socket={socket}
+                  author={msg.createdByUserId}
+                  content={msg.content}
+                  isLast={index === messages.length - 1}
+                  deletedAt={msg.deletedAt}
+                  isLastRead={msg.id === lastReadMessageId?.id}
+                />
+              </motion.div>
+            );
+          })}
           <div ref={messagesEndRef} />
         </AnimatePresence>
       </div>

@@ -21,6 +21,8 @@ export type TPost = {
   id: string;
   author: string;
   content: string;
+  isDeleted?: boolean;
+  isRead?: boolean;
 };
 
 export type TPostProps = {
@@ -29,6 +31,8 @@ export type TPostProps = {
   author: string;
   content: string;
   isLast: boolean;
+  deletedAt?: string;
+  isLastRead?: boolean;
 };
 
 export type TChat = {
@@ -55,4 +59,25 @@ export type TRole = {
 export type TMode = {
   mode: Mode;
   setMode: React.Dispatch<React.SetStateAction<Mode>>;
+};
+
+export type TChatFilter = {
+  page: number;
+  size: number;
+  type: number;
+  search?: string;
+};
+
+export type TMessageFilter = {
+  chatId: string;
+  page: number;
+  size: number;
+  search?: string;
+};
+
+export type TUserFilter = {
+  page: number;
+  size: number;
+  status: number;
+  search?: string;
 };

@@ -1,11 +1,12 @@
+import { TMessageFilter } from "@/constants/types";
 import api from "@/lib/api";
 import { Message } from "@/models/message";
 import { PaginatedResponse } from "@/models/pagination";
-import { buildMessageQuery, TMessageFilter } from "@/utils/message";
+import { buildQuery } from "@/utils/build-query";
 
 export const MessageAPI = {
   async getMessages(filters: TMessageFilter) {
-    const query = buildMessageQuery(filters);
+    const query = buildQuery(filters);
     try {
       const res = await api.get<PaginatedResponse<Message>>(`/messages?${query}`);
       if (res.data.statusCode !== 200) {

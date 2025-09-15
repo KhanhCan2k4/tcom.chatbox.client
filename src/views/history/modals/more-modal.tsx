@@ -8,7 +8,7 @@ type TProps = {
   historyId: string;
   onClose: () => void;
   onRename: (id: string) => void;
-  onDelete: (id: string) => Promise<void>; 
+  onDelete: (id: string) => Promise<void>;
 };
 const menuItems = [
   { key: "rename", label: "Rename" },

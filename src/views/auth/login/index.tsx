@@ -10,7 +10,6 @@ import Cookies from "js-cookie";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/providers/user-provider";
 import { TOKEN } from "@/constants/token";
-import socket from "@/lib/socket";
 
 function LoginContainers() {
   const router = useRouter();
@@ -27,7 +26,7 @@ function LoginContainers() {
 
   const handleLoginSuccess = (token: string) => {
     getMe();
-    Cookies.set("access_token", token, {
+    Cookies.set(TOKEN.ACCESS, token, {
       expires: 7,
       secure: process.env.NODE_ENV === "production",
       sameSite: "Lax",
@@ -47,7 +46,6 @@ function LoginContainers() {
 
       if (res.data) {
         const tolken = res.data.tokens.accessToken;
-        socket.emit("register", { userId: res.data.user.userId });
         handleLoginSuccess(tolken);
       }
       router.push("/");

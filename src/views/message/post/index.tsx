@@ -1,25 +1,111 @@
+import Icons from "@/constants/icons";
 import { TPostProps } from "@/constants/types";
 import { useUser } from "@/providers/user-provider";
+import { useState } from "react";
+import EditMessage from "./edit-message";
+import { useChat } from "@/providers/chat-provider";
+import { SOCKET_EVENTS } from "@/constants/socket-events";
 
-export default function PostContainer({ postId, socket, author, content, isLast }: TPostProps) {
-  const { user } = useUser();
-  console.log("Author", author, "Sub", user);
+export default function PostContainer({
+  postId,
+  socket,
+  author,
+  content,
+  isLast,
+  deletedAt,
+  isLastRead,
+}: TPostProps) {
+  const userId = useUser().user?.sub;
+  const chatId = useChat().currentChat?.id;
 
-  const isMe = author === user?.sub;
+  const isMe = author === userId;
+  const [isEditing, setIsEditing] = useState(false);
+
+  const handleDeleteMessage = (messageId: string) => {
+    console.log("RETRIEVE_MESSAGE", messageId);
+
+    socket.emit(SOCKET_EVENTS.RETRIEVE_MESSAGE, {
+      messageId: messageId,
+      chatId: chatId,
+      creatorId: userId,
+    });
+  };
+
+  const handleEditMessage = (messageId: string, content: string) => {
+    console.log("EDIT_MESSAGE", messageId);
+    socket.emit(SOCKET_EVENTS.EDIT_MESSAGE, {
+      query: {
+        id: messageId,
+        content: content,
+      },
+      chatId: chatId,
+      creatorId: userId,
+    });
+  };
+
+  const handleSave = (newValue: string) => {
+    handleEditMessage(postId, newValue);
+    setIsEditing(false);
+  };
 
   return (
-    <div className={`flex min-w-fit pb-1 ${isMe ? "justify-end" : "justify-start mb-2"}`}>
+    <div
+      className={`flex min-w-fit pb-1 items-end group ${
+        isMe ? "justify-end" : "justify-start"
+      } ${postId}`}
+    >
       <div
-        className={`relative rounded-[18px] border px-4 py-1.5 max-w-[90%]
-      ${
-        isMe
-          ? "bg-blue-500 text-white border-blue-400 dark:bg-blue-600 dark:border-blue-500"
-          : "bg-gray-200 text-black border-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600"
-      }
-      break-words break-all whitespace-pre-wrap
-    `}
+        className={`flex items-center ${isEditing ? "w-[80%]" : ""} ${!isMe ? "max-w-[90%]" : ""}`}
       >
-        {content}
+        {isMe && !isEditing && !deletedAt && (
+          <div className="flex justify-center items-center mr-2 gap-2 transform translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-200 ease-in-out">
+            <button
+              onClick={() => setIsEditing(true)}
+              className="cursor-pointer p-1.5 rounded-full shadow-md border border-gray-100 hover:bg-gray-200 dark:border-gray-600 hover:border-gray-200 dark:hover:bg-gray-700 dark:hover:border-gray-700"
+            >
+              <Icons.LuPencil className="w-4 h-4 text-gray-500 dark:text-gray-300" />
+            </button>
+
+            <button
+              onClick={() => handleDeleteMessage(postId)}
+              className="cursor-pointer p-1.5 rounded-full shadow-md border border-gray-100 dark:border-gray-600 hover:bg-gray-200 hover:border-gray-200 dark:hover:bg-gray-700 dark:hover:border-gray-700"
+            >
+              <Icons.FiTrash2 className="w-4 h-4 text-red-500" />
+            </button>
+          </div>
+        )}
+
+        {isEditing ? (
+          <EditMessage
+            initialValue={content}
+            onSave={handleSave}
+            onCancel={() => setIsEditing(false)}
+          />
+        ) : (
+          <div
+            className={`relative rounded-[18px] border px-4 py-1.5
+            ${
+              isMe
+                ? "bg-blue-500 text-white border-blue-400 dark:bg-blue-600 dark:border-blue-500"
+                : "bg-gray-200 text-black border-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-600"
+            }
+            break-words break-all whitespace-pre-wrap
+        `}
+          >
+            {deletedAt ? (
+              <span
+                className={`italic  ${isMe ? "text-gray-100/80 dark:text-gray-100/50" : "text-gray-400"}`}
+              >
+                This message has been deleted
+              </span>
+            ) : (
+              <span>{content}</span>
+            )}
+          </div>
+        )}
+      </div>
+      <div className="ml-1 w-2 h-2">
+        {isMe && isLastRead && <Icons.VscEye className="text-sm" />}
       </div>
     </div>
   );
