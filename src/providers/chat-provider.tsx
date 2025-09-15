@@ -1,6 +1,8 @@
 "use client";
 
 import { ChatAPI } from "@/apis/Achat";
+import { SOCKET_EVENTS } from "@/constants/socket-events";
+import socket from "@/lib/socket";
 import { Chat } from "@/models/chat";
 import { useParams } from "next/navigation";
 import {
@@ -8,14 +10,16 @@ import {
   useContext,
   useState,
   ReactNode,
+  useEffect,
   Dispatch,
   SetStateAction,
-  useEffect,
 } from "react";
+import { useUser } from "./user-provider";
+import { useMessage } from "./unread-messages";
 
 interface ChatContextType {
   currentChat: Chat | null;
-  setCurrentChat: (chat: Chat | null) => void;
+  setCurrentChat: Dispatch<SetStateAction<Chat | null>>;
 }
 
 const ChatContext = createContext<ChatContextType | undefined>(undefined);
@@ -24,18 +28,41 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
   const [currentChat, setCurrentChat] = useState<Chat | null>(null);
   const params = useParams();
   const routeChatId = params?.slug as string | undefined;
+  const userId = useUser().user?.sub;
+  const { setUnreadMessages } = useMessage();
 
   useEffect(() => {
+    if (!userId) return;
+
+    let previousChatId: string | undefined;
+
     if (routeChatId) {
+      // If there is a new chat → leave the old chat first
+      if (previousChatId && previousChatId !== routeChatId) {
+        socket.emit(SOCKET_EVENTS.LEAVE_CHAT, { userId, chatId: previousChatId });
+      }
+
+      // Join new chat
+      socket.emit(SOCKET_EVENTS.JOIN_CHAT, { userId, chatId: routeChatId });
+
       ChatAPI.getChat(routeChatId)
         .then((res) => {
-          if (res?.data) {
-            setCurrentChat(res.data);
-          }
+          if (res?.data) setCurrentChat(res.data);
         })
         .catch((err) => console.error("Error fetching chat detail:", err));
+
+      previousChatId = routeChatId;
+
+      return () => {
+        // When leaving the chat (unmount) → leave
+        socket.emit(SOCKET_EVENTS.LEAVE_CHAT, { userId, chatId: routeChatId });
+      };
+    } else {
+      // If there are no more chats → leave
+      socket.emit(SOCKET_EVENTS.LEAVE_CHAT, { userId });
+      setCurrentChat(null);
     }
-  }, [routeChatId]);
+  }, [routeChatId, userId]);
 
   return (
     <ChatContext.Provider value={{ currentChat, setCurrentChat }}>{children}</ChatContext.Provider>
