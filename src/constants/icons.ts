@@ -35,6 +35,7 @@ import { IoMdMore } from "react-icons/io";
 import { BsArrowRight } from "react-icons/bs";
 import { Bot, User } from "lucide-react";
 import { AddIcon, SearchIcon } from "./svgs";
+import { MdLockReset } from "react-icons/md";
 import { FiTrash2 } from "react-icons/fi";
 import { VscEye } from "react-icons/vsc";
 const Icons: any = {
@@ -82,6 +83,7 @@ const Icons: any = {
   SearchIcon,
   AddIcon,
   IoArrowBack,
+  MdLockReset,
   FiTrash2,
   VscEye,
 };

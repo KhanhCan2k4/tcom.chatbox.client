@@ -6,6 +6,7 @@ import HistoryItem from "@/components/history-item";
 import Icons from "@/constants/icons";
 import axios from "axios";
 import { ChatAPI } from "@/apis/Achat";
+import { useRouter } from "next/navigation";
 
 type TSearchModalProps = {
   onClose: () => void;
@@ -20,6 +21,7 @@ export default function SearchModal({ onClose }: TSearchModalProps) {
   const [isLoading, setIsLoading] = useState(false);
   const size = 6;
   const debounceTimer = useRef<NodeJS.Timeout | null>(null);
+  const router = useRouter();
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
@@ -111,6 +113,13 @@ export default function SearchModal({ onClose }: TSearchModalProps) {
                 key={item.id || index}
                 title={item.title || `Chat ${index + 1}`}
                 isSelected={false}
+                onClick={() => {
+                  router.push(`/c/${item.id}`);
+                  window.dispatchEvent(
+                    new CustomEvent("chat-selected", { detail: { chatId: item.id } })
+                  );
+                  onClose();
+                }}
               />
             ))}
             {isLoading && hasMore && (

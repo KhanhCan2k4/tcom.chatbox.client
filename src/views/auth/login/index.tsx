@@ -57,12 +57,12 @@ function LoginContainers() {
   };
 
   return (
-    <div className="flex h-screen items-start justify-center pt-36">
-      <div className="w-240 max-w-sm bg-white dark:bg-gray-900 rounded-xl p-8 space-y-6 border-gray-100 border  shadow-lg min-h-150   ">
+    <div className="flex h-screen items-center justify-center  ">
+      <div className="min-w-72 max-w-sm bg-white dark:bg-gray-900 rounded-xl p-8 space-y-6 border-gray-100 border  shadow-lg min-h-150   ">
         <div className="flex justify-center">
-          <img src="/assets/message.png" alt="Message" className="w-24 h-24" />
+          <img src="/assets/message.png" alt="Message" className="w-20 h-20" />
         </div>
-        <h1 className="text-3xl m-0 font-semibold text-center dark:text-white">Welcome TCOM</h1>
+        <h1 className="text-xl m-0 font-semibold text-center dark:text-white">Welcome TCOM</h1>
         <h2 className="text-center mb-12">bạn sẽ trãi nghiệm nhiều hơn với Tcom khi đăng nhập!</h2>
         <form className="space-y-4" onSubmit={handleSubmit}>
           <Input

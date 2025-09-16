@@ -1,42 +1,159 @@
 import ButtonCustom from "@/components/button";
 import Input from "@/components/input-custom";
-import React, { FC, FormEvent } from "react";
+import React, { FC, useRef, useState } from "react";
+import { AuthAPI } from "@/apis/AAuth";
+import { useRouter } from "next/navigation";
 
 interface IVerificationModalProps {
   show: boolean;
+  email: string;
   onClose: () => void;
-  onSubmit: (code: string) => void;
 }
 
-const VerificationModal: FC<IVerificationModalProps> = ({ show, onClose, onSubmit }) => {
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const code = formData.get("verificationCode") as string;
-    onSubmit(code);
+const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }) => {
+  const [loading, setLoading] = useState(false);
+  const [resending, setResending] = useState(false);
+  const router = useRouter();
+  const [otpError, setOtpError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [confirmPasswordError, setConfirmPasswordError] = useState("");
+  const [apiError, setApiError] = useState("");
+  const [resendSuccess, setResendSuccess] = useState("");
+
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const handleVerify = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!formRef.current) return;
+
+    const formData = new FormData(formRef.current);
+    const otp = formData.get("verificationCode") as string;
+    const newPassword = formData.get("newPassword") as string;
+    const confirmPassword = formData.get("confirmPassword") as string;
+
+    let hasError = false;
+
+    if (!otp) {
+      setOtpError("⚠️ Vui lòng nhập OTP!");
+      hasError = true;
+    } else {
+      setOtpError("");
+    }
+
+    if (!newPassword) {
+      setPasswordError("⚠️ Vui lòng nhập mật khẩu mới!");
+      hasError = true;
+    } else if (newPassword.length < 8 || newPassword.length > 36) {
+      setPasswordError("⚠️ Mật khẩu phải từ 8 đến 36 ký tự!");
+      hasError = true;
+    } else {
+      setPasswordError("");
+    }
+
+    if (!confirmPassword) {
+      setConfirmPasswordError("⚠️ Vui lòng xác nhận lại mật khẩu!");
+      hasError = true;
+    } else if (confirmPassword !== newPassword) {
+      setConfirmPasswordError("⚠️ Mật khẩu xác nhận không khớp!");
+      hasError = true;
+    } else {
+      setConfirmPasswordError("");
+    }
+
+    if (hasError) return;
+
+    try {
+      setLoading(true);
+      setApiError("");
+      const res = await AuthAPI.resetPassword(email, otp, newPassword);
+      onClose();
+      router.push("/login");
+    } catch (error) {
+      console.error("❌ Reset password failed:", error);
+      setApiError("Reset password thất bại. Vui lòng kiểm tra lại OTP hoặc thử lại sau.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResendOTP = async () => {
+    try {
+      setResending(true);
+      setApiError("");
+      await AuthAPI.sendOTP(email);
+      setResendSuccess(" OTP đã gửi lại thành công!");
+    } catch (error) {
+      console.error("❌ Resend OTP failed:", error);
+      setApiError("Gửi lại OTP thất bại. Vui lòng thử lại sau.");
+    } finally {
+      setResending(false);
+      setTimeout(() => setResendSuccess(""), 4000);
+    }
   };
 
   if (!show) return null;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/50 dark:bg-black/70 z-50 transition-opacity duration-300 ease-out">
-      <div
-        className="absolute bg-white dark:bg-neutral-800 
-          rounded-2xl p-6 w-[90%] max-w-sm space-y-4 shadow-lg
-          transform transition-transform duration-300 ease-out scale-90 opacity-0
-          animate-modal-in"
-      >
-        <h2 className="text-xl font-bold text-start text-gray-900 dark:text-white">Enter Code</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
-            type="text"
-            placeholder="Enter verification code"
-            label="Verification code"
-            name="verificationCode"
-          />
-          <div className="flex gap-3 justify-end">
-            <ButtonCustom label="Cancel" onClick={onClose} variant="outline" color="red" />
-            <ButtonCustom label="Verify" variant="outline" color="green" />
+    <div className="fixed inset-0 flex items-center justify-center bg-white dark:bg-neutral-900 z-50">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl  w-full  p-6  max-w-sm shadow-lg border-1">
+        <div className="flex justify-center mb-5">
+          <img src="/assets/message.png" alt="Message" className="w-24 h-24" />
+        </div>
+        <h2 className=" font-bold text-center text-xl  dark:text-white mb-5 ">Reset Password</h2>
+
+        <form ref={formRef} className="space-y-4">
+          <div>
+            <Input
+              type="text"
+              placeholder="Enter verification code"
+              label="Verification Code"
+              name="verificationCode"
+            />
+            {otpError && <p className="text-yellow-500 text-sm">{otpError}</p>}
+            {resendSuccess && <p className="text-green-500 text-sm">{resendSuccess}</p>}
+          </div>
+          <div>
+            <Input
+              type="password"
+              placeholder="Enter new password"
+              label="New Password"
+              name="newPassword"
+            />
+            {passwordError && <p className="text-yellow-500 text-sm">{passwordError}</p>}
+          </div>
+
+          <div>
+            <Input
+              type="password"
+              placeholder="Confirm new password"
+              label="Confirm Password"
+              name="confirmPassword"
+            />
+            {confirmPasswordError && (
+              <p className="text-yellow-500 text-sm">{confirmPasswordError}</p>
+            )}
+          </div>
+
+          {apiError && <p className="text-yellow-500 text-sm">{apiError}</p>}
+
+          <div className="flex flex-col gap-3 mt-5">
+            <div className="flex gap-2 justify-end">
+              <ButtonCustom
+                label={resending ? "Resending..." : "Resend "}
+                onClick={handleResendOTP}
+                variant="outline"
+                color="blue"
+                disabled={resending}
+              />
+              <ButtonCustom label="Cancel" onClick={onClose} variant="outline" color="red" />
+              <ButtonCustom
+                label={loading ? "Processing..." : "Change"}
+                onClick={handleVerify}
+                variant="outline"
+                color="green"
+                disabled={loading}
+              />
+            </div>
           </div>
         </form>
       </div>
