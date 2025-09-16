@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type TEditMessageProps = {
   initialValue: string;
@@ -8,10 +8,20 @@ type TEditMessageProps = {
 
 export default function EditMessage({ initialValue, onSave, onCancel }: TEditMessageProps) {
   const [value, setValue] = useState(initialValue);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (textareaRef.current) {
+      const length = textareaRef.current.value.length;
+      textareaRef.current.focus();
+      textareaRef.current.setSelectionRange(length, length);
+    }
+  }, []);
 
   return (
     <div className="w-full flex flex-col gap-2 p-2 rounded-md border border-gray-300">
       <textarea
+        ref={textareaRef}
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onKeyDown={(e) => {

@@ -54,6 +54,22 @@ export default function MessageInput({
 
   useEffect(adjustHeight, [value]);
 
+  useEffect(() => {
+    textbox.current?.focus();
+
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement).tagName.toLowerCase();
+      if (tag === "input" || tag === "textarea") return;
+
+      if (textbox.current) {
+        textbox.current.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleGlobalKeyDown);
+    return () => window.removeEventListener("keydown", handleGlobalKeyDown);
+  }, []);
+
   return (
     <div
       onClick={() => textbox.current?.focus()}

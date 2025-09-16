@@ -6,12 +6,11 @@ import { Chat, CreateChatDTO } from "@/models/chat";
 import { PaginatedResponse } from "@/models/pagination";
 import { buildQuery } from "@/utils/build-query";
 
-
 export const ChatAPI = {
   async getChats(filters: TChatFilter) {
     const query = buildQuery(filters);
     try {
-      const res = await api.get<PaginatedResponse<Chat>>(`/chat?${query}`);
+      const res = await api.get<PaginatedResponse<Chat>>(`/chat/batched?${query}`);
       if (res.data.statusCode !== 200) {
         console.error("Error fetching chats:", res.data.message);
       }
@@ -101,4 +100,3 @@ export const ChatAPI = {
 function buildChatQuery(filters: TChatFilter) {
   throw new Error("Function not implemented.");
 }
-

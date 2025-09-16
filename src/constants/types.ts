@@ -31,6 +31,7 @@ export type TPostProps = {
   author: string;
   content: string;
   isLast: boolean;
+  createdAt: string;
   deletedAt?: string;
   isLastRead?: boolean;
 };
@@ -70,7 +71,7 @@ export type TChatFilter = {
 
 export type TMessageFilter = {
   chatId: string;
-  page: number;
+  cursor?: string;
   size: number;
   search?: string;
 };
