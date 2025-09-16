@@ -21,6 +21,8 @@ import LastMessagePreview from "../post/last-message-preview";
 import { useMessage } from "@/providers/unread-messages";
 import { Message } from "@/models/message";
 import { SOCKET_EVENTS } from "@/constants/socket-events";
+import dayjs from "@/utils/dayjs";
+import ChatTime from "./chat-time";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
@@ -220,7 +222,7 @@ export function MessageSidebarContainer() {
                   href={URLS.MAIN.MESSAGE_DETAIL(chat.id)}
                   onClick={() => handleChatRegister(chat)}
                   className={cn(
-                    "flex items-center gap-3 p-3 transition rounded-lg",
+                    "flex justify-between gap-3 p-3 transition rounded-lg",
                     isActive
                       ? "bg-gray-100 dark:bg-gray-800"
                       : "hover:bg-gray-100 dark:hover:bg-gray-800"
@@ -241,13 +243,19 @@ export function MessageSidebarContainer() {
                       <span className="font-semibold text-gray-900 dark:text-gray-100">
                         {chat.receiver?.fullname}
                       </span>
-                      {/* <span className="text-xs text-gray-400">{chat.createdAt}</span> */}
+                      <ChatTime date={chat.lastMessage?.createdAt!} />
                     </div>
-                    <LastMessagePreview
-                      message={chat.lastMessage}
-                      currentUserId={userId!}
-                      isActive={isActive}
-                    />
+                    <div className="flex justify-between items-center">
+                      <LastMessagePreview
+                        message={chat.lastMessage}
+                        currentUserId={userId!}
+                        isActive={isActive}
+                      />
+                      {!chat.lastMessage?.isRead &&
+                        chat.lastMessage?.createdByUserId !== userId && (
+                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                        )}
+                    </div>
                   </div>
                 </Link>
               );
