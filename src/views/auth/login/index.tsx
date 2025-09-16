@@ -59,7 +59,7 @@ function LoginContainers() {
   };
 
   return (
-    <div className="flex h-screen items-start justify-center pt-15 ">
+    <div className="flex h-screen items-center justify-center  ">
       <div className="min-w-72 max-w-sm bg-white dark:bg-gray-900 rounded-xl p-8 space-y-6 border-gray-100 border  shadow-lg min-h-150   ">
         <div className="flex justify-center">
           <img src="/assets/message.png" alt="Message" className="w-20 h-20" />

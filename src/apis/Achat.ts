@@ -12,7 +12,7 @@ export const ChatAPI = {
     const query = buildChatQuery(filters);
     // console.log("📡 GET:", `/chat/batched?${query}`);
     try {
-      const res = await api.get<PaginatedResponse<Chat>>(`/chat/batched?${query}`);
+      const res = await api.get<PaginatedResponse<Chat>>(`/chat?${query}`);
       if (res.data.statusCode !== 200) {
         console.error("Error fetching chats:", res.data.message);
       }

@@ -9,6 +9,6 @@ export interface Chat {
 }
 
 export type CreateChatDTO = {
-  receiverId?: string,
-  message: string
-}
+  receiverId?: string;
+  message: string;
+};

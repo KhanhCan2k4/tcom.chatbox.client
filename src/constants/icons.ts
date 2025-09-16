@@ -34,6 +34,7 @@ import { IoMdMore } from "react-icons/io";
 import { BsArrowRight } from "react-icons/bs";
 import { Bot, User } from "lucide-react";
 import { AddIcon, SearchIcon } from "./svgs";
+import { MdLockReset } from "react-icons/md";
 const Icons: any = {
   FcGoogle,
   FaGithub,
@@ -78,6 +79,7 @@ const Icons: any = {
   SearchIcon,
   AddIcon,
   IoArrowBack,
+  MdLockReset
 };
 
 export default Icons;
