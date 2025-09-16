@@ -14,17 +14,31 @@ import { useChat } from "@/providers/chat-provider";
 import { useSocket } from "@/providers/socket-provider";
 import { useUser } from "@/providers/user-provider";
 import MessageSidebarSkeleton from "./skeleton";
+import { IModal } from "@/constants/interface";
+import MODAL_TYPES from "@/constants/modal-type";
+import UserModal from "../modal/user-modal";
+import LastMessagePreview from "../post/last-message-preview";
+import { useMessage } from "@/providers/unread-messages";
+import { Message } from "@/models/message";
+import { SOCKET_EVENTS } from "@/constants/socket-events";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
+  const [urMessages, setUrMessages] = useState<Message[] | null>(null);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
+  const [modal, setModal] = useState<IModal | null>(null);
+  const { currentChat } = useChat();
+  const { setUnreadMessages } = useMessage();
+
   const containerRef = useRef<HTMLDivElement>(null);
+
   const socket = useSocket();
   const { setCurrentChat } = useChat();
   const userId = useUser().user?.sub;
 
+  // Fetch chat list with pagination
   const fetchChat = async (pageNumber: number) => {
     setLoading(true);
     const res = await ChatAPI.getChats({
@@ -50,6 +64,7 @@ export function MessageSidebarContainer() {
     setLoading(false);
   };
 
+  // Handle infinite scroll to load more chats
   const handleScroll = () => {
     const el = containerRef.current;
     if (!el || !hasMore) return;
@@ -59,20 +74,104 @@ export function MessageSidebarContainer() {
     }
   };
 
+  // Register (join) a specific chat room
   const handleChatRegister = (chat: Chat) => {
     setCurrentChat(chat);
-    socket.emit("register", { userId: userId });
+    const messageIds = urMessages?.map((msg) => msg.id) ?? [];
+
+    socket.emit(SOCKET_EVENTS.JOIN_CHAT, {
+      userId,
+      chatId: chat.id,
+      messageIds: messageIds,
+    });
   };
 
+  // Open a modal with given type and extra data
+  const openModal = (type: string, extra?: Partial<IModal>) => {
+    setModal(null);
+    setTimeout(() => {
+      setModal({
+        type,
+        ...extra,
+      });
+    }, 0);
+  };
+
+  const openUserModal = () => openModal(MODAL_TYPES.VIEW);
+
+  const updateChatList = (chats: Chat[], chatId: string, messages: Message[]): Chat[] => {
+    if (!messages || messages.length === 0) return chats;
+
+    const latestMessage = messages[0];
+
+    return chats.map((chat) =>
+      chat.id === chatId ? { ...chat, lastMessage: latestMessage } : chat
+    );
+  };
+
+  // Handle socket events for chat notifications
+  useEffect(() => {
+    if (!socket) return;
+    const handleChatNotification = (data: any) => {
+      // console.log("data handleChatNotification:", data.data);
+      const { chatId, unreadMessages } = data.data;
+      setUrMessages(unreadMessages);
+      if (!chatId || !unreadMessages || unreadMessages.length === 0) return;
+      setChats((prev) => updateChatList(prev, chatId, unreadMessages));
+    };
+
+    const handleReadMessage = (data: any) => {
+      // console.log("sidebar: handleResponseReadMessage", data);
+      setUnreadMessages(data.data);
+    };
+
+    socket.on(SOCKET_EVENTS.CHAT_NOTIFICATION, handleChatNotification);
+    socket.on(SOCKET_EVENTS.RESPONSE_READ_MESSAGE, handleReadMessage);
+    return () => {
+      socket.off(SOCKET_EVENTS.CHAT_NOTIFICATION, handleChatNotification);
+      socket.off(SOCKET_EVENTS.RESPONSE_READ_MESSAGE, handleReadMessage);
+    };
+  }, [socket]);
+
+  // Initial load of chat list (first page)
   useEffect(() => {
     fetchChat(1);
   }, []);
 
+  // Load more chats when page state increases
   useEffect(() => {
     if (page > 1) {
       fetchChat(page);
     }
   }, [page]);
+
+  useEffect(() => {
+    if (currentChat) {
+      setChats((prev) => {
+        const exists = prev.some((c) => c.id === currentChat.id);
+        if (exists) return prev;
+        return [currentChat, ...prev];
+      });
+    }
+  }, [currentChat]);
+
+  useEffect(() => {
+    if (!currentChat?.lastMessage) return;
+
+    setChats((prev) =>
+      prev.map((chat) =>
+        chat.id === currentChat.id
+          ? {
+              ...chat,
+              lastMessage: {
+                ...(currentChat.lastMessage as Message),
+                isRead: true,
+              },
+            }
+          : chat
+      )
+    );
+  }, [currentChat]);
 
   return (
     <div className="flex flex-col h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
@@ -84,6 +183,7 @@ export function MessageSidebarContainer() {
           label="New Chat"
           size="sm"
           color="blue"
+          onClick={() => openUserModal()}
         />
       </div>
 
@@ -113,13 +213,17 @@ export function MessageSidebarContainer() {
         ) : (
           <>
             {chats.map((chat) => {
+              const isActive = chat.id === currentChat?.id;
               return (
                 <Link
                   key={chat.id}
                   href={URLS.MAIN.MESSAGE_DETAIL(chat.id)}
                   onClick={() => handleChatRegister(chat)}
                   className={cn(
-                    "flex items-center gap-3 p-3 rounded-lg border border-transparent hover:bg-gray-50 dark:hover:bg-gray-800 transition"
+                    "flex items-center gap-3 p-3 transition rounded-lg",
+                    isActive
+                      ? "bg-gray-100 dark:bg-gray-800"
+                      : "hover:bg-gray-100 dark:hover:bg-gray-800"
                   )}
                 >
                   <div className="relative w-10 h-10">
@@ -139,7 +243,11 @@ export function MessageSidebarContainer() {
                       </span>
                       {/* <span className="text-xs text-gray-400">{chat.createdAt}</span> */}
                     </div>
-                    {/* <p className="text-sm text-gray-600 dark:text-gray-400 truncate">{chat.lastMsg}</p> */}
+                    <LastMessagePreview
+                      message={chat.lastMessage}
+                      currentUserId={userId!}
+                      isActive={isActive}
+                    />
                   </div>
                 </Link>
               );
@@ -147,6 +255,8 @@ export function MessageSidebarContainer() {
           </>
         )}
       </div>
+
+      <UserModal modal={modal} setModal={setModal} />
     </div>
   );
 }

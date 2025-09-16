@@ -1,3 +1,4 @@
+import { Message } from "./message";
 import { User } from "./user";
 
 export interface Chat {
@@ -6,6 +7,7 @@ export interface Chat {
   createdAt: string;
   type: number;
   receiver?: User;
+  lastMessage?: Message;
 }
 
 export type CreateChatDTO = {

@@ -12,8 +12,9 @@ import MoreModal from "./modals/more-modal";
 import Icons from "@/constants/icons";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 import { ChatAPI } from "@/apis/Achat";
-import { TChatFilter } from "@/utils/chat";
+
 import { useUser } from "@/providers/user-provider";
+import { TChatFilter } from "@/constants/types";
 
 interface TChatHistoryItem {
   id: string;

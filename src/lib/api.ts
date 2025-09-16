@@ -6,7 +6,7 @@ const api = axios.create({
   timeout: 60000,
   headers: {
     "Content-Type": "application/json",
-    "x-client-id": "app",
+    "x-client-id": "admin",
   },
 });
 
@@ -20,14 +20,11 @@ api.interceptors.request.use(
     // });
 
     const token = Cookies.get("access_token");
-    const clientId = localStorage.getItem("clientId");
 
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-    if (clientId) {
-      config.headers["x-client-id"] = clientId;
-    }
+    config.headers["x-client-id"] = "admin";
     return config;
   },
   (error) => {

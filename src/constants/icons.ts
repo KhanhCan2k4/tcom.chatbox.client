@@ -21,6 +21,7 @@ import {
 } from "react-icons/io5";
 import { LuMenu } from "react-icons/lu";
 import { LuLogOut } from "react-icons/lu";
+import { LuPencil } from "react-icons/lu";
 import { MdSupportAgent } from "react-icons/md";
 import { FaShare } from "react-icons/fa";
 import { MdDelete, MdDriveFileRenameOutline } from "react-icons/md";
@@ -35,6 +36,8 @@ import { BsArrowRight } from "react-icons/bs";
 import { Bot, User } from "lucide-react";
 import { AddIcon, SearchIcon } from "./svgs";
 import { MdLockReset } from "react-icons/md";
+import { FiTrash2 } from "react-icons/fi";
+import { VscEye } from "react-icons/vsc";
 const Icons: any = {
   FcGoogle,
   FaGithub,
@@ -71,6 +74,7 @@ const Icons: any = {
   IoSearchSharp,
   IoIosCloseCircle,
   LuMenu,
+  LuPencil,
   IoArrowDownOutline,
   BsArrowRight,
   IoSendSharp,
@@ -80,6 +84,8 @@ const Icons: any = {
   AddIcon,
   IoArrowBack,
   MdLockReset,
+  FiTrash2,
+  VscEye,
 };
 
 export default Icons;

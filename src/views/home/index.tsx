@@ -95,7 +95,7 @@ export default function HomeView() {
       try {
         isCreatingChat = true;
 
-        const res = await ChatAPI.createNewChat({
+        const res = await ChatAPI.creatNewChat({
           message: value,
         });
         if (res?.data) {

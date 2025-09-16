@@ -5,4 +5,5 @@ export interface Message {
   createdByUserId: string;
   createdAt: string;
   isRead: boolean;
+  deletedAt?: string;
 }

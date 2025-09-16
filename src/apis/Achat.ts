@@ -1,16 +1,15 @@
+import { TChatFilter } from "@/constants/types";
 import api from "@/lib/api";
 import { ApiResponse } from "@/models/api-response";
 import { Chat, CreateChatDTO } from "@/models/chat";
+
 import { PaginatedResponse } from "@/models/pagination";
-import { buildChatQuery, TChatFilter } from "@/utils/chat";
+import { buildQuery } from "@/utils/build-query";
+
 
 export const ChatAPI = {
   async getChats(filters: TChatFilter) {
-    // localStorage.setItem("accessToken", "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjZjJhNjQ3YS1kMTVlLTQxYjQtOTkyNS05YTlmMTc4NjY1MTMiLCJlbWFpbCI6InZhbmJAZ21haWwuY29tIiwicm9sZSI6IkFETUlOIiwiaWF0IjoxNzU2NDUxMjE1LCJleHAiOjIxNzU2NDUxMjE1fQ.PhHlmDcuVHWTdBy_1ffHmhpbJIf8_4T0Yhd-m8SlNog");
-    // localStorage.setItem("clientId", "admin");
-
-    const query = buildChatQuery(filters);
-    // console.log("📡 GET:", `/chat/batched?${query}`);
+    const query = buildQuery(filters);
     try {
       const res = await api.get<PaginatedResponse<Chat>>(`/chat?${query}`);
       if (res.data.statusCode !== 200) {
@@ -87,7 +86,7 @@ export const ChatAPI = {
       throw new Error("Failed to fetch data");
     }
   },
-  async createNewChat(newChat: CreateChatDTO) {
+  async creatNewChat(newChat: CreateChatDTO) {
     try {
       const res = await api.post<ApiResponse<Chat>>(`/chat`, newChat);
       if (res.data.statusCode !== 200) {
@@ -99,3 +98,7 @@ export const ChatAPI = {
     }
   },
 };
+function buildChatQuery(filters: TChatFilter) {
+  throw new Error("Function not implemented.");
+}
+
