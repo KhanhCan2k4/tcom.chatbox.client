@@ -42,7 +42,7 @@ export default function HistoryView() {
 
   const router = useRouter();
   const userId = useUser().user?.sub;
-  const user= useUser().user
+  const user = useUser().user;
   useEffect(() => {
     const handleResize = () => setIsHistoryOpen(window.innerWidth >= 768);
     handleResize();
@@ -214,7 +214,7 @@ export default function HistoryView() {
           </div>
           {isLoading && historyList.length === 0 ? (
             <div className="flex gap-2 px-3">
-              {[ "red", "yellow", "blue", "green" ].map((color, i) => (
+              {["red", "yellow", "blue", "green"].map((color, i) => (
                 <div key={i} className={`w-2 h-2 rounded-full bg-${color}-500 animate-bounce`} />
               ))}
             </div>
@@ -234,8 +234,11 @@ export default function HistoryView() {
               ))}
               {isLoading && historyList.length > 0 && (
                 <div className="flex gap-2 px-3">
-                  {[ "red", "yellow", "blue", "green" ].map((color, i) => (
-                    <div key={i} className={`w-2 h-2 rounded-full bg-${color}-500 animate-bounce`} />
+                  {["red", "yellow", "blue", "green"].map((color, i) => (
+                    <div
+                      key={i}
+                      className={`w-2 h-2 rounded-full bg-${color}-500 animate-bounce`}
+                    />
                   ))}
                 </div>
               )}
@@ -254,7 +257,7 @@ export default function HistoryView() {
             <>
               <UserItem
                 avatar={<Image src={logo} alt="logo" className="rounded-full w-7 h-7" />}
-                name={user?.email+""}
+                name={user?.email + ""}
               />
               <Icons.IoIosArrowUp className="mr-2 text-xl text-black dark:text-white" />
             </>
@@ -280,7 +283,10 @@ export default function HistoryView() {
         />
       )}
       {isProfileModalOpen && (
-        <ProfileModal position={profileModalPosition} onClose={() => setIsProfileModalOpen(false)} />
+        <ProfileModal
+          position={profileModalPosition}
+          onClose={() => setIsProfileModalOpen(false)}
+        />
       )}
     </div>
   );

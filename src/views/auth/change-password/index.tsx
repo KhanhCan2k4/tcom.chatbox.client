@@ -8,16 +8,16 @@ import Input from "@/components/input-custom";
 
 function ChangePasswordContainer() {
   const [email, setEmail] = useState("");
-  const [error, setError] = useState("");  
+  const [error, setError] = useState("");
   const [showVerificationModal, setShowVerificationModal] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleContinue = async () => {
     if (!email) {
-      setError(" Vui lòng nhập email!"); 
+      setError(" Vui lòng nhập email!");
       return;
     }
-    setError(""); 
+    setError("");
     try {
       setLoading(true);
       await AuthAPI.sendOTP(email);
@@ -40,7 +40,7 @@ function ChangePasswordContainer() {
           <h1 className="text-3xl font-bold text-center text-gray-900 dark:text-white">
             Change Password
           </h1>
-       
+
           <div className="space-y-6 ">
             <Input
               type="text"
@@ -60,7 +60,7 @@ function ChangePasswordContainer() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-              <Input
+            <Input
               type="text"
               label="Confirm Your New Password"
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
@@ -81,7 +81,6 @@ function ChangePasswordContainer() {
             />
             <LinkCustom href="/" label="Back " color="green" />
           </div>
-         
         </div>
       </div>
     </div>

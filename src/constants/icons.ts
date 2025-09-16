@@ -79,7 +79,7 @@ const Icons: any = {
   SearchIcon,
   AddIcon,
   IoArrowBack,
-  MdLockReset
+  MdLockReset,
 };
 
 export default Icons;

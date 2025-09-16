@@ -16,7 +16,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
   const router = useRouter();
   const [otpError, setOtpError] = useState("");
   const [passwordError, setPasswordError] = useState("");
-  const [confirmPasswordError, setConfirmPasswordError] = useState("");  
+  const [confirmPasswordError, setConfirmPasswordError] = useState("");
   const [apiError, setApiError] = useState("");
   const [resendSuccess, setResendSuccess] = useState("");
 
@@ -29,7 +29,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
     const formData = new FormData(formRef.current);
     const otp = formData.get("verificationCode") as string;
     const newPassword = formData.get("newPassword") as string;
-    const confirmPassword = formData.get("confirmPassword") as string; 
+    const confirmPassword = formData.get("confirmPassword") as string;
 
     let hasError = false;
 

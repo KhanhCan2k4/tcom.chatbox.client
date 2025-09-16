@@ -93,7 +93,7 @@ export default function HomeView() {
     let currentChatId = chatId;
     if (!currentChatId || currentChatId === "0") {
       try {
-        isCreatingChat = true; 
+        isCreatingChat = true;
 
         const res = await ChatAPI.createNewChat({
           message: value,
@@ -105,7 +105,7 @@ export default function HomeView() {
         }
       } catch (error) {
         console.error("❌ Failed to create new chat:", error);
-        isCreatingChat = false; 
+        isCreatingChat = false;
         return;
       } finally {
         isCreatingChat = false;

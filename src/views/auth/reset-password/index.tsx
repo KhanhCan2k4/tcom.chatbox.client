@@ -8,7 +8,7 @@ import Input from "@/components/input-custom";
 
 function ResetPasswordContainer() {
   const [email, setEmail] = useState("");
-  const [error, setError] = useState(""); 
+  const [error, setError] = useState("");
   const [showVerificationModal, setShowVerificationModal] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -17,7 +17,7 @@ function ResetPasswordContainer() {
       setError("⚠️ Vui lòng nhập email!");
       return;
     }
-    setError(""); 
+    setError("");
     try {
       setLoading(true);
       await AuthAPI.sendOTP(email);
