@@ -70,7 +70,7 @@ export type TChatFilter = {
 
 export type TMessageFilter = {
   chatId: string;
-  page: number;
+  // page: number;
   size: number;
   search?: string;
 };

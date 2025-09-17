@@ -159,7 +159,7 @@ export default function HomeView() {
     if (!chatId) return;
     const fetchMessages = async () => {
       try {
-        const res = await MessageAPI.getMessages({ chatId, page: 1, size: 20 });
+        const res = await MessageAPI.getMessages({ chatId, size: 20 });
         const items = res?.data?.data || [];
         console.log("📩 Messages from API:", items);
         if (items.length > 0) {

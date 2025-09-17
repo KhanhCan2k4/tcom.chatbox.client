@@ -67,7 +67,7 @@ export default function ChatContainer() {
     setLoading(true);
     const res = await MessageAPI.getMessages({
       chatId: chatId,
-      page: pageNumber,
+      // page: pageNumber,
       size: SIZE.MESSAGE,
     });
 
