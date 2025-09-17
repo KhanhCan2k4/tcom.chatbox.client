@@ -21,11 +21,9 @@ export default function MessageSidebarSkeleton({ count = 1 }: TMessageSidebarSke
             <div className="flex justify-between items-center">
               {/* Name skeleton */}
               <Skeleton width={120} height={16} />
-              {/* Time skeleton */}
-              {/* <Skeleton width={50} height={12} /> */}
             </div>
             {/* Last message skeleton */}
-            {/* <Skeleton width={`80%`} height={14} /> */}
+            <Skeleton width={`80%`} height={12} />
           </div>
         </div>
       ))}

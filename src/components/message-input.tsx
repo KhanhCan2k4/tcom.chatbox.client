@@ -47,6 +47,8 @@ export default function MessageInput({
 
       textbox.current.style.maxHeight = `${MAX_HEIGHT}px`;
       textbox.current.style.height = `${textbox.current.scrollHeight}px`;
+      textbox.current.style.overflowY =
+        textbox.current.scrollHeight > MAX_HEIGHT ? "auto" : "hidden";
 
       setIsMultiline(textbox.current.scrollHeight > lineHeight);
     }
@@ -75,7 +77,7 @@ export default function MessageInput({
       onClick={() => textbox.current?.focus()}
       className={`relative flex ${
         isMultiline ? "flex-col items-end" : "flex-row items-center"
-      } gap-3 bg-white dark:bg-[#303030] ${isUserChat ? "py-1" : "py-2 md:py-3 px-2 md:px-4"}  rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-full transition-all duration-200 ease-in-out`}
+      } gap-3 bg-white dark:bg-[#303030] ${isUserChat ? "py-1 px-2 md:px-4" : "py-2 md:py-3 px-2 md:px-4"}  rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-full transition-all duration-200 ease-in-out`}
     >
       <textarea
         ref={textbox}
@@ -83,21 +85,21 @@ export default function MessageInput({
         placeholder={placeholder}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
-        className={`w-full h-7 ${isUserChat ? "ml-6" : " ml-3"} outline-none resize-none overflow-hidden transition-all duration-200 ease-in-out`}
+        className={`w-full h-7 ml-3 outline-none resize-none overflow-hidden transition-all duration-200 ease-in-out`}
       />
 
       <button
         onClick={handleSend}
-        className={`rounded-full p-2 md:p-2.5 cursor-pointer ${
+        className={`rounded-full cursor-pointer ${isUserChat ? "py-2 md:py-2.5" : "p-2 md:p-2.5"} ${
           isUserChat
             ? ""
             : isLoadingTyping
-              ? "bg-[#ececec] dark:bg-[#424242]"
+              ? "bg-[#ececec] dark:bg-[#424242] "
               : "bg-black dark:bg-white"
         }`}
       >
         {isUserChat ? (
-          <Icons.IoSendSharp size={24} className="text-blue-500" />
+          <Icons.IoSendSharp size={20} className="text-blue-500" />
         ) : isLoadingTyping ? (
           <Icons.FaSquare className="dark:text-white text-black" />
         ) : (

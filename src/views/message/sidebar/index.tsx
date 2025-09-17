@@ -8,7 +8,7 @@ import Icons from "@/constants/icons";
 import ButtonCustom from "@/components/button";
 import { ChatAPI } from "@/apis/Achat";
 import SIZE from "@/constants/size";
-import { useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import { Chat } from "@/models/chat";
 import { useChat } from "@/providers/chat-provider";
 import { useSocket } from "@/providers/socket-provider";
@@ -21,8 +21,9 @@ import LastMessagePreview from "../post/last-message-preview";
 import { useMessage } from "@/providers/unread-messages";
 import { Message } from "@/models/message";
 import { SOCKET_EVENTS } from "@/constants/socket-events";
-import dayjs from "@/utils/dayjs";
 import ChatTime from "./chat-time";
+import ChatMenu from "./chat-menu";
+import { log } from "node:console";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
@@ -31,10 +32,14 @@ export function MessageSidebarContainer() {
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [modal, setModal] = useState<IModal | null>(null);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [unreadMap, setUnreadMap] = useState<Record<string, number>>({});
+  const [totalUnread, setTotalUnread] = useState(0);
   const { currentChat } = useChat();
   const { setUnreadMessages } = useMessage();
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const originalTitleRef = useRef<string>("");
 
   const socket = useSocket();
   const { setCurrentChat } = useChat();
@@ -116,8 +121,17 @@ export function MessageSidebarContainer() {
     if (!socket) return;
     const handleChatNotification = (data: any) => {
       // console.log("data handleChatNotification:", data.data);
-      const { chatId, unreadMessages } = data.data;
+      const { chatId, unreadMessages, unreadCount } = data.data;
+
+      setUnreadMap((prev) => {
+        const updated = { ...prev, [chatId]: unreadCount };
+        const total = Object.values(updated).reduce((sum: number, c) => sum + (c as number), 0);
+        setTotalUnread(total);
+        return updated;
+      });
+
       setUrMessages(unreadMessages);
+
       if (!chatId || !unreadMessages || unreadMessages.length === 0) return;
       setChats((prev) => updateChatList(prev, chatId, unreadMessages));
     };
@@ -138,6 +152,9 @@ export function MessageSidebarContainer() {
   // Initial load of chat list (first page)
   useEffect(() => {
     fetchChat(1);
+    if (typeof document !== "undefined") {
+      originalTitleRef.current = document.title;
+    }
   }, []);
 
   // Load more chats when page state increases
@@ -157,11 +174,17 @@ export function MessageSidebarContainer() {
     }
   }, [currentChat]);
 
+  // update chats list when there is a change in currentChat
   useEffect(() => {
     if (!currentChat?.lastMessage) return;
 
-    setChats((prev) =>
-      prev.map((chat) =>
+    setChats((prev) => {
+      const existing = prev.find((c) => c.id === currentChat.id);
+      if (!existing) return prev;
+
+      const isSameMessage = existing.lastMessage?.id === currentChat.lastMessage?.id;
+
+      const updated = prev.map((chat) =>
         chat.id === currentChat.id
           ? {
               ...chat,
@@ -171,9 +194,55 @@ export function MessageSidebarContainer() {
               },
             }
           : chat
-      )
-    );
+      );
+
+      // if it is a new message → push to the top
+      if (!isSameMessage) {
+        const target = updated.find((c) => c.id === currentChat.id)!;
+        const others = updated.filter((c) => c.id !== currentChat.id);
+        return [target, ...others];
+      }
+
+      // if it's just an update (edit/delete) → keep the same position
+      return updated;
+    });
   }, [currentChat]);
+
+  // update tab title and manage status when user leaves/re-tabs chat
+  useEffect(() => {
+    document.title = `${currentChat?.receiver?.fullname} | ${originalTitleRef.current}`;
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        if (currentChat) {
+          const messageIds = urMessages?.map((msg) => msg.id) ?? [];
+
+          socket.emit(SOCKET_EVENTS.JOIN_CHAT, {
+            userId,
+            chatId: currentChat.id,
+            messageIds: messageIds,
+          });
+        }
+      } else {
+        socket.emit(SOCKET_EVENTS.LEAVE_CHAT, { userId, chatId: currentChat?.id });
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [currentChat, urMessages, socket]);
+
+  // show number of unread messages on title when user leaves tab
+  useEffect(() => {
+    const originalTitle = document.title;
+    if (document.hidden && totalUnread > 0) {
+      document.title = `(${totalUnread}) | ${originalTitleRef.current}`;
+    } else {
+      document.title = originalTitle;
+    }
+  }, [totalUnread]);
 
   return (
     <div className="flex flex-col h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
@@ -216,13 +285,14 @@ export function MessageSidebarContainer() {
           <>
             {chats.map((chat) => {
               const isActive = chat.id === currentChat?.id;
+
               return (
                 <Link
                   key={chat.id}
                   href={URLS.MAIN.MESSAGE_DETAIL(chat.id)}
                   onClick={() => handleChatRegister(chat)}
                   className={cn(
-                    "flex justify-between gap-3 p-3 transition rounded-lg",
+                    "flex justify-between gap-3 p-3 transition rounded-lg group",
                     isActive
                       ? "bg-gray-100 dark:bg-gray-800"
                       : "hover:bg-gray-100 dark:hover:bg-gray-800"
@@ -240,10 +310,25 @@ export function MessageSidebarContainer() {
 
                   <div className="flex-1 overflow-hidden">
                     <div className="flex justify-between items-center">
-                      <span className="font-semibold text-gray-900 dark:text-gray-100">
+                      <span className="font-semibold  text-gray-900 dark:text-gray-100">
                         {chat.receiver?.fullname}
                       </span>
-                      <ChatTime date={chat.lastMessage?.createdAt!} />
+                      <div className="flex h-4">
+                        <div
+                          className={`${openMenuId === chat.id ? "block" : "hidden group-hover:block"} `}
+                        >
+                          <ChatMenu
+                            chatId={chat.id}
+                            openMenuId={openMenuId}
+                            setOpenMenuId={setOpenMenuId}
+                          />
+                        </div>
+                        <div
+                          className={`${openMenuId === chat.id ? "hidden" : "block group-hover:hidden"} `}
+                        >
+                          <ChatTime date={chat.lastMessage?.createdAt!} />
+                        </div>
+                      </div>
                     </div>
                     <div className="flex justify-between items-center">
                       <LastMessagePreview
@@ -251,7 +336,8 @@ export function MessageSidebarContainer() {
                         currentUserId={userId!}
                         isActive={isActive}
                       />
-                      {!chat.lastMessage?.isRead &&
+                      {chat.lastMessage &&
+                        !chat.lastMessage?.isRead &&
                         chat.lastMessage?.createdByUserId !== userId && (
                           <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                         )}

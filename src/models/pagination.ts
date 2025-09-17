@@ -9,9 +9,13 @@ export interface Pagination<T = any> {
   totalPage: number;
 }
 
+export interface CursorInfo {
+  first: string;
+  last: string;
+}
 export interface CursorPagination<T = any> {
   messages: T[];
-  cursor: string;
+  cursors: CursorInfo;
 }
 
 export type PaginatedResponse<T> = ApiResponse<Pagination<T>>;

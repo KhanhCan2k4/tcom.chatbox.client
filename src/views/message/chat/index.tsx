@@ -70,11 +70,12 @@ export default function ChatContainer() {
     const res = await MessageAPI.getMessages({
       chatId: chatId,
       cursor: cursorValue,
+      direction: "prev",
       size: SIZE.MESSAGE,
     });
 
     const messagesList = res.data.messages;
-    const nextCursor = res.data.cursor;
+    const nextCursor = res.data.cursors.last;
 
     if (!cursorValue) {
       setMessages(messagesList);
@@ -103,7 +104,7 @@ export default function ChatContainer() {
     setIsAtBottom(scrollTop < -50);
   };
 
-  const updateChatLastMessage = (messageData: Message, isDeleted = false) => {
+  const updateChatLastMessage = (messageData: Message) => {
     setCurrentChat((prev) =>
       prev
         ? {
@@ -140,8 +141,7 @@ export default function ChatContainer() {
 
     const handleMessageDeleted = (data: any) => {
       const messageData = data.data;
-
-      updateChatLastMessage(messageData, true);
+      updateChatLastMessage(messageData);
 
       setMessages((prev) => prev.map((msg) => (msg.id === messageData.id ? messageData : msg)));
     };
@@ -156,18 +156,18 @@ export default function ChatContainer() {
 
   useEffect(() => {
     if (unreadMessages && unreadMessages.length > 0) {
-      setMessages((prev) =>
-        prev.map((msg) => {
+      setMessages((prev) => {
+        const updated = prev.map((msg) => {
           const unreadMsg = unreadMessages.find((u) => u.id === msg.id);
-          if (unreadMsg) {
-            return {
-              ...msg,
-              ...unreadMsg,
-            };
-          }
-          return msg;
-        })
-      );
+          return unreadMsg ? { ...msg, ...unreadMsg } : msg;
+        });
+
+        const newOnes = unreadMessages.filter((u) => !prev.some((msg) => msg.id === u.id));
+
+        const result = [...newOnes, ...updated];
+
+        return result;
+      });
     }
   }, [unreadMessages]);
 

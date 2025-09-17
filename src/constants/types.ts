@@ -72,6 +72,7 @@ export type TChatFilter = {
 export type TMessageFilter = {
   chatId: string;
   cursor?: string;
+  direction?: string;
   size: number;
   search?: string;
 };
