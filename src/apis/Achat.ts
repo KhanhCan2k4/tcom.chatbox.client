@@ -6,7 +6,6 @@ import { Chat, CreateChatDTO } from "@/models/chat";
 import { PaginatedResponse } from "@/models/pagination";
 import { buildQuery } from "@/utils/build-query";
 
-
 export const ChatAPI = {
   async getChats(filters: TChatFilter) {
     const query = buildQuery(filters);
@@ -101,4 +100,3 @@ export const ChatAPI = {
 function buildChatQuery(filters: TChatFilter) {
   throw new Error("Function not implemented.");
 }
-
