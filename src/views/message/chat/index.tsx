@@ -20,7 +20,7 @@ export default function ChatContainer() {
   const socket = useSocket();
   const router = useRouter();
   const [messages, setMessages] = useState<Message[]>([]);
-  const [page, setPage] = useState(1);
+  const [cursor, setCursor] = useState<string | null>(null);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
   const [isAtBottom, setIsAtBottom] = useState(false);
@@ -61,19 +61,22 @@ export default function ChatContainer() {
   };
 
   // Fetch message width page
-  const fetchMessages = async (pageNumber: number) => {
+  const fetchMessages = async (cursorValue?: string) => {
     const chatId = currentChat?.id || routeChatId;
     if (!chatId) return;
     setLoading(true);
+    await new Promise((resolve) => setTimeout(resolve, 400));
+
     const res = await MessageAPI.getMessages({
       chatId: chatId,
-      // page: pageNumber,
+      cursor: cursorValue,
       size: SIZE.MESSAGE,
     });
 
-    const messagesList = res.data?.data;
+    const messagesList = res.data.messages;
+    const nextCursor = res.data.cursor;
 
-    if (pageNumber === 1) {
+    if (!cursorValue) {
       setMessages(messagesList);
     } else {
       if (messagesList.length > 0) {
@@ -81,9 +84,8 @@ export default function ChatContainer() {
       }
     }
 
-    if (!messagesList || messagesList.length < SIZE.MESSAGE) {
-      setHasMore(false);
-    }
+    setCursor(nextCursor);
+    setHasMore(!!nextCursor);
     setLoading(false);
   };
 
@@ -94,11 +96,8 @@ export default function ChatContainer() {
     const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
     const scrollBottom = scrollHeight - clientHeight;
 
-    if (Math.ceil(scrollTop * -1) >= scrollBottom && hasMore && !loading) {
-      const nextPage = page + 1;
-
-      await fetchMessages(nextPage);
-      setPage(nextPage);
+    if (Math.ceil(scrollTop * -1) >= scrollBottom && hasMore && !loading && cursor) {
+      await fetchMessages(cursor);
     }
 
     setIsAtBottom(scrollTop < -50);
@@ -119,7 +118,7 @@ export default function ChatContainer() {
 
   // When changing the current chat, fetch the first page of messages again
   useEffect(() => {
-    fetchMessages(1);
+    fetchMessages();
   }, [routeChatId]);
 
   // Listen for new messages from the server
@@ -207,9 +206,10 @@ export default function ChatContainer() {
                 transition={{ duration: 0.2 }}
               >
                 <PostContainer
-                  postId={msg.id}
                   socket={socket}
+                  postId={msg.id}
                   author={msg.createdByUserId}
+                  createdAt={msg.createdAt}
                   content={msg.content}
                   isLast={index === messages.length - 1}
                   deletedAt={msg.deletedAt}

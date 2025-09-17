@@ -5,6 +5,7 @@ import { useState } from "react";
 import EditMessage from "./edit-message";
 import { useChat } from "@/providers/chat-provider";
 import { SOCKET_EVENTS } from "@/constants/socket-events";
+import dayjs from "@/utils/dayjs";
 
 export default function PostContainer({
   postId,
@@ -12,6 +13,7 @@ export default function PostContainer({
   author,
   content,
   isLast,
+  createdAt,
   deletedAt,
   isLastRead,
 }: TPostProps) {
@@ -20,6 +22,7 @@ export default function PostContainer({
 
   const isMe = author === userId;
   const [isEditing, setIsEditing] = useState(false);
+  const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
 
   const handleDeleteMessage = (messageId: string) => {
     console.log("RETRIEVE_MESSAGE", messageId);
@@ -48,42 +51,53 @@ export default function PostContainer({
     setIsEditing(false);
   };
 
+  const handleSelectMessage = () => {
+    setSelectedMessageId((prev) => (prev === postId ? null : postId));
+  };
+
   return (
-    <div
-      className={`flex min-w-fit pb-1 items-end group ${
-        isMe ? "justify-end" : "justify-start"
-      } ${postId}`}
-    >
+    <div className="flex flex-col">
+      {selectedMessageId === postId && (
+        <div className="text-xs text-gray-400 text-center mb-1">
+          {dayjs(createdAt).format("HH:mm DD MMM, YYYY")}
+        </div>
+      )}
       <div
-        className={`flex items-center ${isEditing ? "w-[80%]" : ""} ${!isMe ? "max-w-[90%]" : ""}`}
+        className={`flex min-w-fit pb-1 items-end group ${
+          isMe ? "justify-end" : "justify-start"
+        } ${postId}`}
       >
-        {isMe && !isEditing && !deletedAt && (
-          <div className="flex justify-center items-center mr-2 gap-2 transform translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-200 ease-in-out">
-            <button
-              onClick={() => setIsEditing(true)}
-              className="cursor-pointer p-1.5 rounded-full shadow-md border border-gray-100 hover:bg-gray-200 dark:border-gray-600 hover:border-gray-200 dark:hover:bg-gray-700 dark:hover:border-gray-700"
-            >
-              <Icons.LuPencil className="w-4 h-4 text-gray-500 dark:text-gray-300" />
-            </button>
+        <div
+          className={`flex items-center ${isEditing ? "w-[80%]" : ""} ${!isMe ? "max-w-[90%]" : ""}`}
+        >
+          {isMe && !isEditing && !deletedAt && (
+            <div className="flex justify-center items-center mr-2 gap-2 transform translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-200 ease-in-out">
+              <button
+                onClick={() => setIsEditing(true)}
+                className="cursor-pointer p-1.5 rounded-full shadow-md border border-gray-100 hover:bg-gray-200 dark:border-gray-600 hover:border-gray-200 dark:hover:bg-gray-700 dark:hover:border-gray-700"
+              >
+                <Icons.LuPencil className="w-4 h-4 text-gray-500 dark:text-gray-300" />
+              </button>
 
-            <button
-              onClick={() => handleDeleteMessage(postId)}
-              className="cursor-pointer p-1.5 rounded-full shadow-md border border-gray-100 dark:border-gray-600 hover:bg-gray-200 hover:border-gray-200 dark:hover:bg-gray-700 dark:hover:border-gray-700"
-            >
-              <Icons.FiTrash2 className="w-4 h-4 text-red-500" />
-            </button>
-          </div>
-        )}
+              <button
+                onClick={() => handleDeleteMessage(postId)}
+                className="cursor-pointer p-1.5 rounded-full shadow-md border border-gray-100 dark:border-gray-600 hover:bg-gray-200 hover:border-gray-200 dark:hover:bg-gray-700 dark:hover:border-gray-700"
+              >
+                <Icons.FiTrash2 className="w-4 h-4 text-red-500" />
+              </button>
+            </div>
+          )}
 
-        {isEditing ? (
-          <EditMessage
-            initialValue={content}
-            onSave={handleSave}
-            onCancel={() => setIsEditing(false)}
-          />
-        ) : (
-          <div
-            className={`relative rounded-[18px] border px-4 py-1.5
+          {isEditing ? (
+            <EditMessage
+              initialValue={content}
+              onSave={handleSave}
+              onCancel={() => setIsEditing(false)}
+            />
+          ) : (
+            <div
+              onClick={handleSelectMessage}
+              className={`relative rounded-lg border px-4 py-1
             ${
               isMe
                 ? "bg-blue-500 text-white border-blue-400 dark:bg-blue-600 dark:border-blue-500"
@@ -91,21 +105,22 @@ export default function PostContainer({
             }
             break-words break-all whitespace-pre-wrap
         `}
-          >
-            {deletedAt ? (
-              <span
-                className={`italic  ${isMe ? "text-gray-100/80 dark:text-gray-100/50" : "text-gray-400"}`}
-              >
-                This message has been deleted
-              </span>
-            ) : (
-              <span>{content}</span>
-            )}
-          </div>
-        )}
-      </div>
-      <div className="ml-1 w-2 h-2">
-        {isMe && isLastRead && <Icons.VscEye className="text-sm" />}
+            >
+              {deletedAt ? (
+                <span
+                  className={`italic  ${isMe ? "text-gray-100/80 dark:text-gray-100/50" : "text-gray-400"}`}
+                >
+                  This message has been deleted
+                </span>
+              ) : (
+                <span>{content}</span>
+              )}
+            </div>
+          )}
+        </div>
+        <div className="ml-1 w-2 h-2">
+          {isMe && isLastRead && <Icons.VscEye className="text-sm" />}
+        </div>
       </div>
     </div>
   );

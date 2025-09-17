@@ -1,21 +1,39 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
+import { FiEye, FiEyeOff } from "react-icons/fi";
+
 export interface IInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
   className?: string;
 }
-const Input: React.FC<IInputProps> = ({ label, error, className, ...props }) => {
+
+const Input: React.FC<IInputProps> = ({
+  label,
+  error,
+  className,
+  type,
+  ...props
+}) => {
+  const [showPassword, setShowPassword] = useState(false);
+
+  const isPassword = type === "password";
+  const inputType = isPassword ? (showPassword ? "text" : "password") : type;
+
   return (
-    <div className="relative w-full">
+    <div className="relative w-full my-4">
       <input
         {...props}
+        type={inputType}
         className={`peer w-full px-4 pt-6 pb-2 border rounded-full border-gray-300 
           dark:bg-neutral-800 dark:text-white 
-          focus:outline-none focus:ring-2 focus:border-transparent focus:ring-blue-500 ${className}`}
+          focus:outline-none focus:ring-2 focus:border-transparent focus:ring-blue-500 ${className}
+          ${isPassword ? "pr-10" : ""}
+        `}
         placeholder=""
       />
+
       {label && (
         <label
           className={`
@@ -27,7 +45,6 @@ const Input: React.FC<IInputProps> = ({ label, error, className, ...props }) => 
             peer-placeholder-shown:-translate-y-1/2 
             peer-placeholder-shown:text-base
             peer-placeholder-shown:text-gray-400
-
             peer-focus:top-2 
             peer-focus:text-xs 
             peer-focus:text-blue-500 
@@ -37,6 +54,22 @@ const Input: React.FC<IInputProps> = ({ label, error, className, ...props }) => 
           {label}
         </label>
       )}
+
+      {/* Nếu type là password thì hiện nút toggle */}
+      {isPassword && (
+        <button
+          type="button"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+          onClick={() => setShowPassword(!showPassword)}
+        >
+          {showPassword ? (
+            <FiEye className="w-5 h-5" />
+          ) : (
+            <FiEyeOff className="w-5 h-5" />
+          )}
+        </button>
+      )}
+
       {error && <p className="mt-1 text-sm text-red-500">{error}</p>}
     </div>
   );

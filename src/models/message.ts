@@ -1,5 +1,4 @@
 export interface Message {
-  role: Role;
   id: string;
   content: string;
   createdByUserId: string;
