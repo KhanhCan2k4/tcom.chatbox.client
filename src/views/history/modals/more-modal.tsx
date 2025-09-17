@@ -86,7 +86,7 @@ export default function MoreModal({
         top: y ?? 0,
         minWidth: 160,
       }}
-      className="z-[100] bg-[#0F172A] text-white shadow-lg rounded-xl py-2"
+      className="z-[100] bg-gray-200  shadow-lg rounded-xl py-2"
       role="menu"
       aria-orientation="vertical"
     >
@@ -95,7 +95,7 @@ export default function MoreModal({
           <button
             key={item.key}
             role="menuitem"
-            className="flex items-center gap-3 w-full px-4 py-2 text-left hover:bg-gray-700 transition"
+            className="flex rounded-xl  items-center gap-3 w-full px-4 py-2 text-left hover:bg-gray-300 transition"
             onClick={() => {
               if (item.key === "rename") {
                 onRename(historyId);
@@ -115,14 +115,14 @@ export default function MoreModal({
           <p className="text-sm mb-3">Bạn có chắc chắn muốn xoá?</p>
           <div className="flex justify-end gap-2">
             <button
-              className="px-3 py-1 rounded bg-gray-600 hover:bg-gray-500"
+              className="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300"
               onClick={() => setShowConfirm(false)}
               disabled={isDeleting}
             >
               Huỷ
             </button>
             <button
-              className="px-3 py-1 rounded bg-red-600 hover:bg-red-500"
+              className="px-3 py-1 rounded bg-gray-200 hover:bg-red-400"
               onClick={async () => {
                 if (isDeleting) return;
                 setIsDeleting(true);

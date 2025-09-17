@@ -22,7 +22,7 @@ export default function HomeView() {
   const chatId = params?.slug as string;
   const containerRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-
+  const [alertMessage, setAlertMessage] = useState("");
   const TYPING_SPEED = 5;
 
   const msgDAO = useIndexedDB<{
@@ -159,7 +159,7 @@ export default function HomeView() {
     if (!chatId) return;
     const fetchMessages = async () => {
       try {
-        const res = await MessageAPI.getMessages({ chatId, page: 1, size: 20 });
+        const res = await MessageAPI.getMessages({ chatId, size: 20 });
         const items = res?.data?.data || [];
         console.log("📩 Messages from API:", items);
         if (items.length > 0) {
@@ -176,6 +176,15 @@ export default function HomeView() {
           );
         }
       } catch (error) {
+        
+          setAlertMessage("Đã xảy ra lỗi khi tải tin nhắn.");
+
+        // 3 giây sau tự động ẩn alert và chuyển trang
+        setTimeout(() => {
+          setAlertMessage("");
+          router.push("/");
+        }, 2000);
+         
         console.error("❌ Error fetching messages:", error);
       }
     };
@@ -217,6 +226,17 @@ export default function HomeView() {
           </div>
         </div>
       </div>
+      <div>
+     
+
+      {/* Custom Alert màu xanh ở góc dưới phải */}
+      {alertMessage && (
+        <div className="fixed bottom-5 right-5 bg-red-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
+          {alertMessage}
+        </div>
+      )}
     </div>
+    </div>
+    
   );
 }
