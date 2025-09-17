@@ -9,13 +9,7 @@ export interface IInputProps extends React.InputHTMLAttributes<HTMLInputElement>
   className?: string;
 }
 
-const Input: React.FC<IInputProps> = ({
-  label,
-  error,
-  className,
-  type,
-  ...props
-}) => {
+const Input: React.FC<IInputProps> = ({ label, error, className, type, ...props }) => {
   const [showPassword, setShowPassword] = useState(false);
 
   const isPassword = type === "password";
@@ -62,11 +56,7 @@ const Input: React.FC<IInputProps> = ({
           className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
           onClick={() => setShowPassword(!showPassword)}
         >
-          {showPassword ? (
-            <FiEye className="w-5 h-5" />
-          ) : (
-            <FiEyeOff className="w-5 h-5" />
-          )}
+          {showPassword ? <FiEye className="w-5 h-5" /> : <FiEyeOff className="w-5 h-5" />}
         </button>
       )}
 

@@ -14,7 +14,6 @@ import { ToggleSidebar } from "@/components/toggle-sidebar";
 import { ChatAPI } from "@/apis/Achat";
 import { useParams } from "next/navigation";
 
-
 import { useUser } from "@/providers/user-provider";
 import { TChatFilter } from "@/constants/types";
 
@@ -42,8 +41,8 @@ export default function HistoryView() {
   const [selectedHistoryId, setSelectedHistoryId] = useState<string | null>(null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [referenceEl, setReferenceEl] = useState<HTMLElement | null>(null);
-const params = useParams();
-const chatId = params?.slug as string;
+  const params = useParams();
+  const chatId = params?.slug as string;
   const router = useRouter();
   const userId = useUser().user?.sub;
   const user = useUser().user;
@@ -58,7 +57,6 @@ const chatId = params?.slug as string;
       const newChat = (e as CustomEvent).detail.chat as TChatHistoryItem;
       setHistoryList((prev) => [newChat, ...prev]);
       setActiveIndex(0);
-      setSelectedHistoryId(newChat.id);
     };
     window.addEventListener("chat-created", handleChatCreated);
     return () => window.removeEventListener("chat-created", handleChatCreated);
@@ -79,7 +77,7 @@ const chatId = params?.slug as string;
     if (!userId) return;
     fetchHistory(1, true);
   }, [userId]);
-console.log("day laf user",user)
+  console.log("day laf user", user);
   const fetchHistory = async (page: number, reset = false) => {
     try {
       setIsLoading(true);
@@ -111,11 +109,11 @@ console.log("day laf user",user)
     }
   };
   const isActiveItem = (itemId: string) => {
-  return chatId === itemId;
-};
-const isSelectedItem = (itemId: string) => {
-  return selectedHistoryId === itemId;
-};
+    return chatId === itemId;
+  };
+  const isSelectedItem = (itemId: string) => {
+    return selectedHistoryId === itemId;
+  };
   const handleActive = (index: number) => {
     const chatId = historyList[index].id;
     setActiveIndex(index);
@@ -124,7 +122,7 @@ const isSelectedItem = (itemId: string) => {
   };
   const handleMoreClick = (event: React.MouseEvent<HTMLButtonElement>, index: number) => {
     event.stopPropagation();
-     setSelectedHistoryId(historyList[index].id);
+    setSelectedHistoryId(historyList[index].id);
     setReferenceEl(event.currentTarget as HTMLElement);
     setIsMoreOpen(true);
   };
@@ -234,8 +232,8 @@ const isSelectedItem = (itemId: string) => {
                 <HistoryItem
                   key={item.id}
                   title={item.title || ""}
-                isSelected={isSelectedItem(item.id)}
-                     isActive={isActiveItem(item.id)} 
+                  isSelected={isSelectedItem(item.id)}
+                  isActive={isActiveItem(item.id)}
                   onClick={() => handleActive(index)}
                   onMore={(event) => handleMoreClick(event, index)}
                   isRenaming={renamingId === item.id}
