@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Icons from "@/constants/icons";
 import { createPortal } from "react-dom";
 
@@ -14,6 +14,27 @@ type TChatMenuProps = {
 export default function ChatMenu({ chatId, openMenuId, setOpenMenuId, onDelete }: TChatMenuProps) {
   const isOpen = openMenuId === chatId;
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(event.target as Node) &&
+        !buttonRef.current?.contains(event.target as Node)
+      ) {
+        setOpenMenuId(null);
+      }
+    };
+
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen, setOpenMenuId]);
+
   return (
     <div className="relative inline-block">
       {/* Button */}
@@ -24,13 +45,14 @@ export default function ChatMenu({ chatId, openMenuId, setOpenMenuId, onDelete }
           e.stopPropagation();
           setOpenMenuId(isOpen ? null : chatId);
         }}
-        className="hover:bg-gray-200 p-1 rounded-md cursor-pointer"
+        className={`${isOpen ? "bg-gray-200" : ""} hover:bg-gray-200 p-1 rounded-md cursor-pointer`}
       >
         <Icons.PiDotsThreeBold />
       </button>
       {isOpen &&
         createPortal(
           <div
+            ref={menuRef}
             style={{
               position: "fixed",
               top: buttonRef.current?.getBoundingClientRect().bottom ?? 0,

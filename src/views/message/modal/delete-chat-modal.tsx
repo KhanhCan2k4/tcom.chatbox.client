@@ -22,7 +22,12 @@ export default function DeleteChatModal({ modal, setModal }: TDeleteChatModalPro
           onClose={() => setModal(null)}
         >
           <div className="flex justify-end gap-2 mt-6">
-            <ButtonCustom color="gray" label="Cancel" onClick={() => setModal(null)} />
+            <ButtonCustom
+              color="gray"
+              label="Cancel"
+              variant="outline"
+              onClick={() => setModal(null)}
+            />
             <ButtonCustom
               color="red"
               label="Delete"
