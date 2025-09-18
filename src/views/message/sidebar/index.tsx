@@ -23,7 +23,8 @@ import { Message } from "@/models/message";
 import { SOCKET_EVENTS } from "@/constants/socket-events";
 import ChatTime from "./chat-time";
 import ChatMenu from "./chat-menu";
-import { log } from "node:console";
+import DeleteChatModal from "../modal/delete-chat-modal";
+import { usePathname, useRouter } from "next/navigation";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
@@ -35,8 +36,13 @@ export function MessageSidebarContainer() {
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [unreadMap, setUnreadMap] = useState<Record<string, number>>({});
   const [totalUnread, setTotalUnread] = useState(0);
+  const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+
   const { currentChat } = useChat();
   const { setUnreadMessages } = useMessage();
+  const router = useRouter();
+  const pathname = usePathname();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const originalTitleRef = useRef<string>("");
@@ -46,12 +52,13 @@ export function MessageSidebarContainer() {
   const userId = useUser().user?.sub;
 
   // Fetch chat list with pagination
-  const fetchChat = async (pageNumber: number) => {
+  const fetchChat = async (pageNumber: number, keyword?: string) => {
     setLoading(true);
     const res = await ChatAPI.getChats({
       page: pageNumber,
       size: SIZE.CHAT,
       type: 1,
+      searchKeyword: keyword,
     });
 
     const chatData = res.data.data;
@@ -81,6 +88,21 @@ export function MessageSidebarContainer() {
     }
   };
 
+  // Handle delete chat
+  const handleDeleteChat = async (chatId: string) => {
+    try {
+      await ChatAPI.deleteChat(chatId);
+      setChats((prev) => prev.filter((c) => c.id !== chatId));
+      setModal(null);
+
+      if (pathname === `/messages/${chatId}`) {
+        router.push("/messages"); // điều hướng về danh sách
+      }
+    } catch (error) {
+      console.error("Delete failed:", error);
+    }
+  };
+
   // Register (join) a specific chat room
   const handleChatRegister = (chat: Chat) => {
     setCurrentChat(chat);
@@ -94,17 +116,28 @@ export function MessageSidebarContainer() {
   };
 
   // Open a modal with given type and extra data
-  const openModal = (type: string, extra?: Partial<IModal>) => {
+  const openModal = (type: string, data?: any, extra?: Partial<IModal>) => {
     setModal(null);
     setTimeout(() => {
       setModal({
         type,
+        data,
         ...extra,
       });
     }, 0);
   };
 
   const openUserModal = () => openModal(MODAL_TYPES.VIEW);
+  const openConfirmDeleteChat = (chatId: string) => {
+    openModal(MODAL_TYPES.DELETE, chatId, {
+      content: {
+        title: "Delete Chat",
+        description:
+          "You cannot complete the operation after deleting a copy of this conversation.",
+      },
+      onConfirm: () => handleDeleteChat(chatId),
+    });
+  };
 
   const updateChatList = (chats: Chat[], chatId: string, messages: Message[]): Chat[] => {
     if (!messages || messages.length === 0) return chats;
@@ -115,6 +148,18 @@ export function MessageSidebarContainer() {
       chat.id === chatId ? { ...chat, lastMessage: latestMessage } : chat
     );
   };
+
+  useEffect(() => {
+    const delay = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, 500);
+
+    return () => clearTimeout(delay);
+  }, [search]);
+
+  useEffect(() => {
+    fetchChat(1, debouncedSearch);
+  }, [debouncedSearch]);
 
   // Handle socket events for chat notifications
   useEffect(() => {
@@ -210,7 +255,11 @@ export function MessageSidebarContainer() {
 
   // update tab title and manage status when user leaves/re-tabs chat
   useEffect(() => {
-    document.title = `${currentChat?.receiver?.fullname} | ${originalTitleRef.current}`;
+    if (currentChat) {
+      document.title = `${currentChat.receiver?.fullname ?? "Chat"} | ${originalTitleRef.current}`;
+    } else {
+      document.title = originalTitleRef.current;
+    }
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
         if (currentChat) {
@@ -261,17 +310,14 @@ export function MessageSidebarContainer() {
       <div className="relative w-full p-3 border-b border-gray-200 dark:border-gray-700">
         <input
           type="text"
-          placeholder="Search documents..."
+          placeholder="Search chat..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
           className="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 dark:border-gray-600
         bg-white dark:bg-gray-900 text-sm focus:ring-2 focus:ring-blue-500
         focus:border-blue-500 outline-none transition-all"
         />
-        <Icons.SearchIcon
-          className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 hover:text-blue-500 cursor-pointer"
-          onClick={() => {
-            console.log(1);
-          }}
-        />
+        <Icons.SearchIcon className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 " />
       </div>
 
       <div
@@ -321,6 +367,7 @@ export function MessageSidebarContainer() {
                             chatId={chat.id}
                             openMenuId={openMenuId}
                             setOpenMenuId={setOpenMenuId}
+                            onDelete={(chatId) => openConfirmDeleteChat(chatId)}
                           />
                         </div>
                         <div
@@ -351,6 +398,7 @@ export function MessageSidebarContainer() {
       </div>
 
       <UserModal modal={modal} setModal={setModal} />
+      <DeleteChatModal modal={modal} setModal={setModal} />
     </div>
   );
 }

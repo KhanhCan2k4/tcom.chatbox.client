@@ -25,7 +25,6 @@ export default function UserModal({ modal, setModal }: TUserModalProps) {
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const router = useRouter();
   const { setCurrentChat } = useChat();
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useRef } from "react";
 import Icons from "@/constants/icons";
 import { createPortal } from "react-dom";
 
@@ -8,9 +8,10 @@ type TChatMenuProps = {
   chatId: string;
   openMenuId: string | null;
   setOpenMenuId: (id: string | null) => void;
+  onDelete: (id: string) => void;
 };
 
-export default function ChatMenu({ chatId, openMenuId, setOpenMenuId }: TChatMenuProps) {
+export default function ChatMenu({ chatId, openMenuId, setOpenMenuId, onDelete }: TChatMenuProps) {
   const isOpen = openMenuId === chatId;
   const buttonRef = useRef<HTMLButtonElement>(null);
   return (
@@ -41,7 +42,7 @@ export default function ChatMenu({ chatId, openMenuId, setOpenMenuId }: TChatMen
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                console.log("Delete chat:", chatId);
+                onDelete(chatId);
                 setOpenMenuId(null);
               }}
               className="flex items-center gap-3 cursor-pointer w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"

@@ -74,19 +74,21 @@ export default function ChatContainer() {
       size: SIZE.MESSAGE,
     });
 
-    const messagesList = res.data.messages;
-    const nextCursor = res.data.cursors.last;
+    if (res.data.cursors) {
+      const messagesList = res.data.messages;
+      const nextCursor = res.data.cursors.last;
 
-    if (!cursorValue) {
-      setMessages(messagesList);
-    } else {
-      if (messagesList.length > 0) {
-        setMessages((prev) => [...prev, ...messagesList]);
+      if (!cursorValue) {
+        setMessages(messagesList);
+      } else {
+        if (messagesList.length > 0) {
+          setMessages((prev) => [...prev, ...messagesList]);
+        }
       }
-    }
 
-    setCursor(nextCursor);
-    setHasMore(!!nextCursor);
+      setCursor(nextCursor);
+      setHasMore(!!nextCursor);
+    }
     setLoading(false);
   };
 
