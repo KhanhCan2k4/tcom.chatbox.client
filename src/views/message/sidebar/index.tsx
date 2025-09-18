@@ -25,12 +25,14 @@ import ChatTime from "./chat-time";
 import ChatMenu from "./chat-menu";
 import DeleteChatModal from "../modal/delete-chat-modal";
 import { usePathname, useRouter } from "next/navigation";
+import { LoadingTime } from "@/constants/enum";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
   const [urMessages, setUrMessages] = useState<Message[] | null>(null);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [modal, setModal] = useState<IModal | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
@@ -53,7 +55,12 @@ export function MessageSidebarContainer() {
 
   // Fetch chat list with pagination
   const fetchChat = async (pageNumber: number, keyword?: string) => {
-    setLoading(true);
+    if (pageNumber === 1) {
+      setLoading(true);
+    } else {
+      setLoadingMore(true);
+    }
+    const start = Date.now();
     const res = await ChatAPI.getChats({
       page: pageNumber,
       size: SIZE.CHAT,
@@ -61,7 +68,13 @@ export function MessageSidebarContainer() {
       searchKeyword: keyword,
     });
 
+    const elapsed = Date.now() - start;
+    if (elapsed < LoadingTime.MinTime && keyword) {
+      await new Promise((resolve) => setTimeout(resolve, LoadingTime.MinTime - elapsed));
+    }
+
     const chatData = res.data.data;
+    const { total, totalPage, totalInPage } = res.data;
 
     if (pageNumber === 1) {
       setChats(chatData);
@@ -71,11 +84,17 @@ export function MessageSidebarContainer() {
       }
     }
 
-    if (!chatData || chatData.length < SIZE.CHAT) {
+    if (pageNumber >= totalPage) {
       setHasMore(false);
+    } else {
+      setHasMore(true);
     }
 
-    setLoading(false);
+    if (pageNumber === 1) {
+      setLoading(false);
+    } else {
+      setLoadingMore(false);
+    }
   };
 
   // Handle infinite scroll to load more chats
@@ -96,7 +115,7 @@ export function MessageSidebarContainer() {
       setModal(null);
 
       if (pathname === `/messages/${chatId}`) {
-        router.push("/messages"); // điều hướng về danh sách
+        router.push("/messages");
       }
     } catch (error) {
       console.error("Delete failed:", error);
@@ -149,6 +168,7 @@ export function MessageSidebarContainer() {
     );
   };
 
+  // Handle search after 500 ms
   useEffect(() => {
     const delay = setTimeout(() => {
       setDebouncedSearch(search.trim());
@@ -157,9 +177,23 @@ export function MessageSidebarContainer() {
     return () => clearTimeout(delay);
   }, [search]);
 
+  // Initial load of chat list (first page)
   useEffect(() => {
+    setPage(1);
     fetchChat(1, debouncedSearch);
+    if (typeof document !== "undefined") {
+      originalTitleRef.current = document.title;
+    }
   }, [debouncedSearch]);
+
+  // Load more chats when page state increases
+  useEffect(() => {
+    console.log("Page: ", page);
+
+    if (page > 1) {
+      fetchChat(page, debouncedSearch);
+    }
+  }, [page, debouncedSearch]);
 
   // Handle socket events for chat notifications
   useEffect(() => {
@@ -193,21 +227,6 @@ export function MessageSidebarContainer() {
       socket.off(SOCKET_EVENTS.RESPONSE_READ_MESSAGE, handleReadMessage);
     };
   }, [socket]);
-
-  // Initial load of chat list (first page)
-  useEffect(() => {
-    fetchChat(1);
-    if (typeof document !== "undefined") {
-      originalTitleRef.current = document.title;
-    }
-  }, []);
-
-  // Load more chats when page state increases
-  useEffect(() => {
-    if (page > 1) {
-      fetchChat(page);
-    }
-  }, [page]);
 
   useEffect(() => {
     if (currentChat) {
@@ -295,16 +314,18 @@ export function MessageSidebarContainer() {
 
   return (
     <div className="flex flex-col h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
-      <div className="p-3 flex flex-col justify-between items-start gap-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="p-3 flex  justify-between items-start gap-3 border-b border-gray-200 dark:border-gray-700">
         <ToggleSidebar />
-        <ButtonCustom
-          variant="pill"
-          icon={<Icons.AddIcon className="size-5" />}
-          label="New Chat"
-          size="sm"
-          color="blue"
-          onClick={() => openUserModal()}
-        />
+        <div>
+          <ButtonCustom
+            variant="pill"
+            icon={<Icons.AddIcon className="size-4" />}
+            label="New Chat"
+            size="sm"
+            color="blue"
+            onClick={() => openUserModal()}
+          />
+        </div>
       </div>
 
       <div className="relative w-full p-3 border-b border-gray-200 dark:border-gray-700">
@@ -323,12 +344,15 @@ export function MessageSidebarContainer() {
       <div
         ref={containerRef}
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto p-3 space-y-3"
+        className="flex-1 overflow-y-auto p-3 space-y-2"
       >
         {loading ? (
           <MessageSidebarSkeleton count={5} />
         ) : (
           <>
+            {chats.length === 0 && !loading && (
+              <p className="text-center text-gray-500 py-4">No results found</p>
+            )}
             {chats.map((chat) => {
               const isActive = chat.id === currentChat?.id;
 
@@ -344,7 +368,7 @@ export function MessageSidebarContainer() {
                       : "hover:bg-gray-100 dark:hover:bg-gray-800"
                   )}
                 >
-                  <div className="relative w-10 h-10">
+                  <div className="relative w-9 h-9">
                     <Image
                       src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(chat.receiver?.fullname) || "U"}`}
                       alt={chat.title}
@@ -356,7 +380,7 @@ export function MessageSidebarContainer() {
 
                   <div className="flex-1 overflow-hidden">
                     <div className="flex justify-between items-center">
-                      <span className="font-semibold  text-gray-900 dark:text-gray-100">
+                      <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100">
                         {chat.receiver?.fullname}
                       </span>
                       <div className="flex h-4">
@@ -393,6 +417,11 @@ export function MessageSidebarContainer() {
                 </Link>
               );
             })}
+            {loadingMore && (
+              <div className="flex justify-center">
+                <div className="w-5 h-5 border-3 border-t-blue-500 border-gray-300 rounded-full animate-spin"></div>
+              </div>
+            )}
           </>
         )}
       </div>

@@ -1,5 +1,5 @@
 const SIZE = {
-  CHAT: 8,
+  CHAT: 10,
   MESSAGE: 20,
   USER: 10,
 };
