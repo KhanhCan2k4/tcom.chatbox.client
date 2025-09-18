@@ -63,7 +63,7 @@ function LoginContainers() {
           <img src="/assets/message.png" alt="Message" className="w-20 h-20" />
         </div>
         <h1 className="text-xl m-0 font-semibold text-center dark:text-white">Welcome TCOM</h1>
-        <h2 className="text-center mb-12">bạn sẽ trãi nghiệm nhiều hơn với Tcom khi đăng nhập!</h2>
+        <h2 className="text-center mb-12">bạn sẽ trải nghiệm nhiều hơn với Tcom khi đăng nhập!</h2>
         <form className="space-y-4" onSubmit={handleSubmit}>
           <Input
             type="email"
@@ -82,7 +82,7 @@ function LoginContainers() {
             onChange={handleChange}
           />
           <Button
-            label={loading ? "Loading..." : "Continue"}
+            label={loading ? "Loading..." : "Login"}
             variant="pill"
             size="lg"
             color="blue"

@@ -27,29 +27,36 @@ export default function HistoryItem({
       inputRef.current.focus();
     }
   }, [isRenaming]);
-  const handleBlur = () => {
-    if (onRenameDone) {
-      onRenameDone(value);
+ const handleBlur = () => {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    setValue(title); 
+    return;
+  }
+  onRenameDone?.(trimmed);
+};
+
+const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  if (e.key === "Enter") {
+    const trimmed = value.trim();
+    if (!trimmed) {
+      setValue(title); 
+      return;
     }
-  };
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      if (onRenameDone) {
-        onRenameDone(value);
-      }
-    }
-  };
+    onRenameDone?.(trimmed);
+  }
+};
   return (
     <div
       className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 
         ${
           isActive
-            ? "bg-gray-300 dark:hover:bg-gray-800 dark:bg-gray-700 hover:bg-gray-400 "
+            ? "bg-gray-200   hover:bg-gray-300 "
             : isSelected
-              ? "dark:bg-gray-900 dark:hover:bg-gray-700 bg-gray-300 hover:bg-gray-300"
-              : "dark:hover:bg-gray-500 hover:bg-gray-200"
+              ? "  bg-gray-200 hover:bg-gray-200"
+              : " hover:bg-gray-200"
         }
-        ${isActive && isSelected ? " bg-gray-400" : ""} `}
+        ${isActive && isSelected ? " bg-gray-200" : ""} `}
     >
       {isRenaming ? (
         <input
