@@ -28,9 +28,14 @@ export default function ChatHeader() {
         height={35}
         className="rounded-full"
       />
-      <span className="font-medium text-gray-900 dark:text-gray-100">
-        {currentChat?.receiver?.fullname}
-      </span>
+      <div className="flex flex-col">
+        <span className="font-semibold text-gray-900 dark:text-gray-100">
+          {currentChat?.receiver?.fullname}
+        </span>
+        <span className="text-xs text-gray-500 dark:text-gray-100">
+          {currentChat?.receiver?.email}
+        </span>
+      </div>
     </div>
   );
 }
