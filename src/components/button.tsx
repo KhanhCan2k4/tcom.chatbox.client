@@ -43,7 +43,7 @@ export default function ButtonCustom({
     default: `${sizeMap[size]} ${colorMap[color]} bg-gray-100 border rounded-md`,
     pill: `w-full ${sizeMap[size]} ${colorMap[color]} rounded-full`,
     circle: `${circleSizeMap[size]} ${colorMap[color]} rounded-full`,
-    outline: `${sizeMap[size]} ${colorMap[color]} rounded-md min-w-20 border`,
+    outline: `${sizeMap[size]} ${colorMap[color]} rounded-md min-w-20 border gap-1`,
     icon: `${iconSizeMap[size]} ${colorMap[color]} rounded-full bg-transparent border-none`,
   };
 

@@ -27,25 +27,25 @@ export default function HistoryItem({
       inputRef.current.focus();
     }
   }, [isRenaming]);
- const handleBlur = () => {
-  const trimmed = value.trim();
-  if (!trimmed) {
-    setValue(title); 
-    return;
-  }
-  onRenameDone?.(trimmed);
-};
-
-const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-  if (e.key === "Enter") {
+  const handleBlur = () => {
     const trimmed = value.trim();
     if (!trimmed) {
-      setValue(title); 
+      setValue(title);
       return;
     }
     onRenameDone?.(trimmed);
-  }
-};
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      const trimmed = value.trim();
+      if (!trimmed) {
+        setValue(title);
+        return;
+      }
+      onRenameDone?.(trimmed);
+    }
+  };
   return (
     <div
       className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 

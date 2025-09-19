@@ -7,13 +7,15 @@ export interface IInputProps extends React.InputHTMLAttributes<HTMLInputElement>
   label?: string;
   error?: string;
   className?: string;
+  inputSize?: "sm" | "md" | "lg";
 }
 
-const Input: React.FC<IInputProps> = ({
+const InputCustom: React.FC<IInputProps> = ({
   label,
   error,
   className,
   type,
+  inputSize = "md",
   ...props
 }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -21,14 +23,20 @@ const Input: React.FC<IInputProps> = ({
   const isPassword = type === "password";
   const inputType = isPassword ? (showPassword ? "text" : "password") : type;
 
+  const sizeClasses: Record<string, string> = {
+    sm: "px-3 pt-5 pb-1 text-sm",
+    md: "px-4 pt-6 pb-2 text-base",
+    lg: "px-5 pt-7 pb-3 text-lg",
+  };
+
   return (
-    <div className="relative w-full my-4">
+    <div className="relative w-full">
       <input
         {...props}
         type={inputType}
-        className={`peer w-full px-4 pt-6 pb-2 border rounded-full border-gray-300 
-          dark:bg-neutral-800 dark:text-white 
-          focus:outline-none focus:ring-2 focus:border-transparent focus:ring-blue-500 ${className}
+        className={`peer w-full border border-gray-300 dark:bg-neutral-800 dark:text-white 
+          focus:outline-none focus:ring-2 focus:border-transparent focus:ring-blue-500 rounded-full
+          ${sizeClasses[inputSize]} ${className}
           ${isPassword ? "pr-10" : ""}
         `}
         placeholder=""
@@ -37,8 +45,7 @@ const Input: React.FC<IInputProps> = ({
       {label && (
         <label
           className={`
-            absolute left-4 text-gray-500 
-            pointer-events-none
+            absolute left-4 text-gray-500 pointer-events-none
             transition-all duration-200 ease-in-out
             transform
             peer-placeholder-shown:top-1/2 
@@ -55,18 +62,13 @@ const Input: React.FC<IInputProps> = ({
         </label>
       )}
 
-      {/* Nếu type là password thì hiện nút toggle */}
       {isPassword && (
         <button
           type="button"
           className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
           onClick={() => setShowPassword(!showPassword)}
         >
-          {showPassword ? (
-            <FiEye className="w-5 h-5" />
-          ) : (
-            <FiEyeOff className="w-5 h-5" />
-          )}
+          {showPassword ? <FiEye className="w-5 h-5" /> : <FiEyeOff className="w-5 h-5" />}
         </button>
       )}
 
@@ -75,4 +77,4 @@ const Input: React.FC<IInputProps> = ({
   );
 };
 
-export default Input;
+export default InputCustom;

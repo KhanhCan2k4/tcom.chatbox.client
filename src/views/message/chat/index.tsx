@@ -1,49 +1,44 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import React, { use, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import PostContainer from "../post";
 import { useSocket } from "@/providers/socket-provider";
-import { v4 as uuidv4 } from "uuid";
 import Icons from "@/constants/icons";
 import { useParams, useRouter } from "next/navigation";
 import { useChat } from "@/providers/chat-provider";
 import { useUser } from "@/providers/user-provider";
-import { MessageAPI } from "@/apis/AMessage";
-import SIZE from "@/constants/size";
 import { Message } from "@/models/message";
 import MessageInput from "@/components/message-input";
 import ChatHeader from "./chat-header";
 import { SOCKET_EVENTS } from "@/constants/socket-events";
 import { useMessage } from "@/providers/unread-messages";
+import { useMessageProvider } from "@/providers/messages-provider";
+import { Direction } from "@/constants/enum";
+import URLS from "@/constants/urls";
 
 export default function ChatContainer() {
   const socket = useSocket();
   const router = useRouter();
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [cursor, setCursor] = useState<string | null>(null);
-  const [hasMore, setHasMore] = useState(true);
-  const [loading, setLoading] = useState(false);
-  const [isAtBottom, setIsAtBottom] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const { messages, setMessages, cursors, hasMore, loading, fetchMessages, isSearch, setIsSearch } =
+    useMessageProvider();
+
+  const [isAtBottom, setIsAtBottom] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
   const params = useParams();
   const routeChatId = params?.slug as string;
-
   const { currentChat, setCurrentChat } = useChat();
   const userId = useUser().user?.sub;
   const { unreadMessages } = useMessage();
 
-  // Scroll to the bottom of the messages list
-  const scrollToBottom = () => {
+  const scrollToBottom = (smooth = true) => {
     if (scrollRef.current) {
       scrollRef.current.scrollTo({
-        top: 0,
-        behavior: "smooth",
+        top: 1,
+        behavior: smooth ? "smooth" : "instant",
       });
     }
   };
 
-  // Send message width socket
   const sendMessage = (value: string) => {
     if (socket && value.trim() && socket.id) {
       socket.emit(SOCKET_EVENTS.SEND_MESSAGE, {
@@ -55,55 +50,53 @@ export default function ChatContainer() {
       });
 
       requestAnimationFrame(() => {
-        scrollToBottom();
+        scrollToBottom(true);
+        fetchMessages(currentChat?.id);
       });
     }
   };
 
-  // Fetch message width page
-  const fetchMessages = async (cursorValue?: string) => {
-    const chatId = currentChat?.id || routeChatId;
-    if (!chatId) return;
-    setLoading(true);
-    await new Promise((resolve) => setTimeout(resolve, 400));
-
-    const res = await MessageAPI.getMessages({
-      chatId: chatId,
-      cursor: cursorValue,
-      direction: "prev",
-      size: SIZE.MESSAGE,
-    });
-
-    if (res.data.cursors) {
-      const messagesList = res.data.messages;
-      const nextCursor = res.data.cursors.last;
-
-      if (!cursorValue) {
-        setMessages(messagesList);
-      } else {
-        if (messagesList.length > 0) {
-          setMessages((prev) => [...prev, ...messagesList]);
-        }
-      }
-
-      setCursor(nextCursor);
-      setHasMore(!!nextCursor);
-    }
-    setLoading(false);
-  };
-
-  // Handle scroll event: when scrolling to the top, load more messages (pagination)
   const handleScroll = async () => {
-    if (!scrollRef.current) return;
+    if (!scrollRef.current || loading || !cursors || !hasMore) return;
 
     const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
-    const scrollBottom = scrollHeight - clientHeight;
 
-    if (Math.ceil(scrollTop * -1) >= scrollBottom && hasMore && !loading && cursor) {
-      await fetchMessages(cursor);
+    const prevScrollHeight = scrollRef.current.scrollHeight;
+    const prevScrollTop = scrollTop;
+
+    const nearBottom = scrollTop === 0;
+    setIsAtBottom(nearBottom);
+
+    if (nearBottom && hasMore?.next && !loading) {
+      if (isSearch) {
+        setIsSearch(false);
+        return;
+      }
+      await fetchMessages(routeChatId, cursors.first, Direction.Next);
+      requestAnimationFrame(() => {
+        if (scrollRef.current) {
+          const newScrollHeight = scrollRef.current.scrollHeight;
+          scrollRef.current.scrollTop = prevScrollTop - (newScrollHeight - prevScrollHeight);
+        }
+      });
     }
 
-    setIsAtBottom(scrollTop < -50);
+    const isAtTop = -scrollTop + clientHeight >= scrollHeight;
+    if (isAtTop && hasMore?.prev && !loading) {
+      if (isSearch) {
+        setIsSearch(false);
+        return;
+      }
+      await fetchMessages(routeChatId, cursors.last, Direction.Prev);
+      requestAnimationFrame(() => {
+        if (scrollRef.current) {
+          scrollRef.current.scrollTo({
+            top: scrollRef.current.scrollHeight - prevScrollHeight + prevScrollTop,
+            behavior: "instant",
+          });
+        }
+      });
+    }
   };
 
   const updateChatLastMessage = (messageData: Message) => {
@@ -119,31 +112,34 @@ export default function ChatContainer() {
     );
   };
 
-  // When changing the current chat, fetch the first page of messages again
   useEffect(() => {
-    fetchMessages();
+    if (routeChatId) {
+      fetchMessages(routeChatId);
+    }
   }, [routeChatId]);
 
-  // Listen for new messages from the server
   useEffect(() => {
     if (!socket) return;
+
     const handleMessage = (data: any) => {
       const messageData = data.data;
       updateChatLastMessage(messageData);
 
       setMessages((prev) => {
-        // if exits update content (edit)
         if (prev.some((msg) => msg.id === messageData.id)) {
           return prev.map((msg) => (msg.id === messageData.id ? messageData : msg));
         }
-        // if not exits add new message
         return [messageData, ...prev];
       });
+
+      if (isAtBottom) {
+        requestAnimationFrame(() => scrollToBottom(true));
+      }
     };
 
     const handleMessageDeleted = (data: any) => {
       const messageData = data.data;
-      updateChatLastMessage(messageData);
+      updateChatLastMessage(messageData, true);
 
       setMessages((prev) => prev.map((msg) => (msg.id === messageData.id ? messageData : msg)));
     };
@@ -154,7 +150,7 @@ export default function ChatContainer() {
       socket.off(SOCKET_EVENTS.RESPONSE_MESSAGE, handleMessage);
       socket.off(SOCKET_EVENTS.RESPONSE_RETRIEVE_MESSAGE, handleMessageDeleted);
     };
-  }, [socket]);
+  }, [socket, isAtBottom]);
 
   useEffect(() => {
     if (unreadMessages && unreadMessages.length > 0) {
@@ -163,12 +159,6 @@ export default function ChatContainer() {
           const unreadMsg = unreadMessages.find((u) => u.id === msg.id);
           return unreadMsg ? { ...msg, ...unreadMsg } : msg;
         });
-
-        const newOnes = unreadMessages.filter((u) => !prev.some((msg) => msg.id === u.id));
-
-        const result = [...newOnes, ...updated];
-
-        return result;
       });
     }
   }, [unreadMessages]);
@@ -178,14 +168,15 @@ export default function ChatContainer() {
       <div className="p-3 sticky top-0 z-10 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-70 flex items-center gap-3 shadow-sm">
         <button
           className="md:hidden rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
-          onClick={() => router.push("/messages")}
+          onClick={() => router.push(URLS.MAIN.MESSAGES)}
         >
           <Icons.IoArrowBack size={22} className="text-gray-700 dark:text-gray-200" />
         </button>
         <ChatHeader />
       </div>
+
       {loading && (
-        <div className="flex items-start justify-center my-2">
+        <div className="flex items-center justify-center my-2 absolute top-16 z-10 w-full">
           <div className="w-6 h-6 border-3 border-t-blue-500 border-gray-300 rounded-full animate-spin"></div>
         </div>
       )}
@@ -197,7 +188,7 @@ export default function ChatContainer() {
         <AnimatePresence>
           {messages.map((msg, index) => {
             const lastReadMessageId = messages.find(
-              (msg) => msg.createdByUserId === userId && msg.isRead
+              (m) => m.createdByUserId === userId && m.isRead
             );
             return (
               <motion.div
@@ -220,11 +211,10 @@ export default function ChatContainer() {
               </motion.div>
             );
           })}
-          <div ref={messagesEndRef} />
         </AnimatePresence>
       </div>
       <AnimatePresence>
-        {isAtBottom && (
+        {!isAtBottom && (
           <motion.button
             key="scroll-to-bottom-button"
             initial={{ opacity: 0, y: 20 }}
@@ -232,7 +222,7 @@ export default function ChatContainer() {
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.2 }}
             className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-800 p-2 rounded-full shadow-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
-            onClick={scrollToBottom}
+            onClick={() => scrollToBottom(true)}
           >
             <Icons.IoArrowDownOutline size={22} className="text-gray-800 dark:text-gray-100" />
           </motion.button>
