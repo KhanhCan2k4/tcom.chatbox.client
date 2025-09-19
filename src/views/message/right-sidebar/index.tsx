@@ -14,6 +14,7 @@ import Notfound from "./not-found";
 import { useMessageProvider } from "@/providers/messages-provider";
 import DateDropdown from "./date-dropdown";
 import { Direction } from "@/constants/enum";
+import { Message } from "@/models/message";
 
 export default function SearchSidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { user } = useUser();
@@ -22,8 +23,7 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
   const [keyword, setKeyword] = useState("");
   const [senderId, setSenderId] = useState<string | undefined>(undefined);
   const [timeRange, setTimeRange] = useState<{ startedDate?: string; endedDate?: string }>({});
-  const [openSender, setOpenSender] = useState(false);
-  const [openTime, setOpenTime] = useState(false);
+  const [openFilter, setOpenFilter] = useState<"time" | "sender" | null>(null);
   const debouncedKeyword = useDebounce(keyword, 500);
   const { data, isLoading } = useSearchConversation(
     currentChat?.id || "",
@@ -38,6 +38,22 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
       enabled: !!debouncedKeyword || !!senderId || !!timeRange.startedDate || !!timeRange.endedDate,
     }
   );
+
+  const handleJumpMessage = async (m: Message) => {
+    const el = document.getElementById(m.id);
+    if (el) {
+      el.classList.add("highlight");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => {
+        el.classList.remove("highlight");
+      }, 5000);
+    } else {
+      setTargetMessageId(m.id);
+      await fetchMessages(currentChat?.id, m.createdAt.toString(), Direction.Both);
+    }
+
+    onClose();
+  };
 
   return (
     <>
@@ -67,6 +83,7 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
                 onChange={(e) => setKeyword(e.target.value)}
                 type="text"
                 className="pr-8"
+                inputSize="sm"
               />
               {keyword && (
                 <button
@@ -92,12 +109,12 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
                   size="sm"
                   label="Time"
                   icon={<Icons.ChevronDownIcon />}
-                  onClick={() => setOpenTime(!openTime)}
+                  onClick={() => setOpenFilter(openFilter === "time" ? null : "time")}
                 />
-                {openTime && (
+                {openFilter === "time" && (
                   <DateDropdown
-                    open={openTime}
-                    onClose={() => setOpenTime(false)}
+                    open
+                    onClose={() => setOpenFilter(null)}
                     value={timeRange}
                     onChange={(range) => setTimeRange(range)}
                   />
@@ -115,15 +132,15 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
                       : "Sender"
                   }
                   icon={<Icons.ChevronDownIcon />}
-                  onClick={() => setOpenSender(!openSender)}
+                  onClick={() => setOpenFilter(openFilter === "sender" ? null : "sender")}
                 />
-                {openSender && (
+                {openFilter === "sender" && (
                   <div className="absolute mt-2 w-40 bg-white dark:bg-gray-700 rounded-lg shadow-lg z-50">
                     <div
                       className="px-3 py-2 text-sm cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600"
                       onClick={() => {
                         setSenderId(user?.sub);
-                        setOpenSender(false);
+                        setOpenFilter(null);
                       }}
                     >
                       You
@@ -132,7 +149,7 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
                       className="px-3 py-2 text-sm cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600"
                       onClick={() => {
                         setSenderId(currentChat?.receiver?.id);
-                        setOpenSender(false);
+                        setOpenFilter(null);
                       }}
                     >
                       {currentChat?.receiver?.fullname}
@@ -141,7 +158,7 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
                       className="px-3 py-2 text-sm cursor-pointer text-red-500 hover:bg-gray-100 dark:hover:bg-gray-600"
                       onClick={() => {
                         setSenderId(undefined);
-                        setOpenSender(false);
+                        setOpenFilter(null);
                       }}
                     >
                       Clear
@@ -164,26 +181,10 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
                         fullname: currentChat?.receiver?.fullname,
                         avatar: currentChat?.receiver?.fullname,
                       };
-                  const handleClickMessage = async () => {
-                    const el = document.getElementById(m.id);
-                    if (el) {
-                      el.classList.add("highlight");
-                      el.scrollIntoView({ behavior: "smooth", block: "center" });
-                      setTimeout(() => {
-                        el.classList.remove("highlight");
-                      }, 5000);
-                    } else {
-                      setTargetMessageId(m.id);
-                      await fetchMessages(currentChat?.id, m.createdAt.toString(), Direction.Both);
-                    }
-
-                    onClose();
-                  };
-
                   return (
                     <li
                       key={m.id}
-                      onClick={handleClickMessage}
+                      onClick={() => handleJumpMessage(m)}
                       className="flex items-start gap-3 cursor-pointer p-3 
                                                 border-b border-gray-200 dark:border-gray-700
                                                 hover:bg-blue-50 dark:hover:bg-blue-900/30
