@@ -24,6 +24,7 @@ import { LuLogOut } from "react-icons/lu";
 import { LuPencil } from "react-icons/lu";
 import { MdSupportAgent } from "react-icons/md";
 import { FaShare } from "react-icons/fa";
+import { FiX, FiClock, FiUser } from "react-icons/fi";
 import { MdDelete, MdDriveFileRenameOutline } from "react-icons/md";
 import { IoIosArrowUp } from "react-icons/io";
 import { FaQuestionCircle } from "react-icons/fa";
@@ -34,7 +35,7 @@ import { LuPanelLeftClose, LuPanelRightClose } from "react-icons/lu";
 import { IoMdMore } from "react-icons/io";
 import { BsArrowRight } from "react-icons/bs";
 import { Bot, User } from "lucide-react";
-import { AddIcon, SearchIcon } from "./svgs";
+import { AddIcon, SearchIcon, FilterIcon, ChevronDownIcon } from "./svgs";
 import { MdLockReset } from "react-icons/md";
 import { FiTrash2 } from "react-icons/fi";
 import { VscEye } from "react-icons/vsc";
@@ -83,6 +84,11 @@ const Icons: any = {
   SearchIcon,
   AddIcon,
   IoArrowBack,
+  FiX,
+  FiClock,
+  FilterIcon,
+  FiUser,
+  ChevronDownIcon,
   MdLockReset,
   FiTrash2,
   VscEye,

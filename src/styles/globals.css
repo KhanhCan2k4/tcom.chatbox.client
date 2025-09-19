@@ -52,3 +52,14 @@ body {
 .animate-modal-in {
   animation: modal-in 0.2s ease-out forwards;
 }
+
+.highlight {
+  animation: shake 0.5s ease-in-out 1;
+  background-color: rgba(144, 182, 56, 0.15); /* mặc định nhạt */
+  box-shadow: 0 4px 10px rgba(138, 167, 43, 0.3);
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+  border-color: rgba(120, 159, 29, 0.15);
+  color: #171717;
+}

@@ -72,6 +72,7 @@ export type TChatFilter = {
 export type TMessageFilter = {
   chatId: string;
   cursor?: string;
+  direction?: string;
   size: number;
   search?: string;
 };
@@ -81,4 +82,11 @@ export type TUserFilter = {
   size: number;
   status: number;
   search?: string;
+};
+
+export type TRangeOption = "today" | "7d" | "30d" | "custom" | "clear";
+
+export type TDateRange = {
+  startDate: string;
+  endDate: string;
 };
