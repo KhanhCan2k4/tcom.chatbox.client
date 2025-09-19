@@ -12,11 +12,7 @@ const UserItem: React.FC<Item> = ({ avatar, name, status }) => {
       <span className="aspect-square rounded-full overflow-hidden flex shrink-0">{avatar}</span>
       <div className="flex flex-col justify-center ml-2 ">
         <span className="font-bold text-black  truncate max-w-[190px] ">{name}</span>
-        {status && (
-          <span className="text-sm text-gray-400  truncate max-w-[120px]">
-            {status}
-          </span>
-        )}
+        {status && <span className="text-sm text-gray-400  truncate max-w-[120px]">{status}</span>}
       </div>
     </div>
   );

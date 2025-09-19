@@ -6,7 +6,6 @@ import { Chat, CreateChatDTO } from "@/models/chat";
 import { PaginatedResponse } from "@/models/pagination";
 import { buildQuery } from "@/utils/build-query";
 
-
 export const ChatAPI = {
   async getChats(filters: TChatFilter) {
     const query = buildQuery(filters);
@@ -22,13 +21,10 @@ export const ChatAPI = {
   },
   async renameChat(id: string, newTitle: string) {
     try {
-      const res = await api.put(
-        `/chat`,
-        {
-          id,
-          title: newTitle,
-        }
-      );
+      const res = await api.put(`/chat`, {
+        id,
+        title: newTitle,
+      });
       return res.data;
     } catch (error: any) {
       console.error("❌ Rename failed:", error.response?.data || error);
@@ -84,4 +80,3 @@ export const ChatAPI = {
 function buildChatQuery(filters: TChatFilter) {
   throw new Error("Function not implemented.");
 }
-
