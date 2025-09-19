@@ -30,7 +30,7 @@ export default function ProfileModal({ onClose, position }: TProfileModalProps) 
       ref={modalRef}
       style={{ top: position.y, left: position.x }}
       className="fixed h-[240px] w-1/5  mb-5  
-                 bg-gray-100 dark:bg-gray-900 rounded-2xl  shadow-2xl
+                 bg-gray-100 rounded-2xl  shadow-2xl
                  border border-gray-900/20 z-[100]"
     >
       <MenuItem

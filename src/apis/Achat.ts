@@ -6,6 +6,7 @@ import { Chat, CreateChatDTO } from "@/models/chat";
 import { PaginatedResponse } from "@/models/pagination";
 import { buildQuery } from "@/utils/build-query";
 
+
 export const ChatAPI = {
   async getChats(filters: TChatFilter) {
     const query = buildQuery(filters);
@@ -26,13 +27,6 @@ export const ChatAPI = {
         {
           id,
           title: newTitle,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-            "x-client-id": "app",
-            Accept: "application/json",
-          },
         }
       );
       return res.data;
@@ -44,11 +38,6 @@ export const ChatAPI = {
   async deleteChat(id: string) {
     try {
       const res = await api.delete(`/chat/${id}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "x-client-id": "app",
-          Accept: "application/json",
-        },
         data: { id },
       });
       return res.data;
@@ -61,11 +50,6 @@ export const ChatAPI = {
     try {
       const res = await api.get("/chat/batched", {
         params: { page, size, type, searchKeyword },
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "x-client-id": "app",
-          Accept: "application/json",
-        },
       });
       return res.data?.data?.data || [];
     } catch (error: any) {
@@ -100,3 +84,4 @@ export const ChatAPI = {
 function buildChatQuery(filters: TChatFilter) {
   throw new Error("Function not implemented.");
 }
+

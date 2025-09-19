@@ -170,10 +170,10 @@ export default function HistoryView() {
   return (
     <div
       className={`h-screen flex flex-col transition-all duration-300 ease-in-out 
-        ${isHistoryOpen ? "w-1/5" : "w-12"} 
+        ${isHistoryOpen ? "w-1/5 lg:w-72" : "w-12"} 
         bg-gray-100 `}
     >
-      <div className="menu px-3 py-1 pt-3 flex items-center justify-between">
+      <div className="menu px-3 py-1 pt-3 flex items-center justify-between text-black">
         {isHistoryOpen && (
           <>
             <ToggleSidebar />
@@ -188,7 +188,7 @@ export default function HistoryView() {
         )}
       </div>
       {isHistoryOpen ? (
-        <div className="ListItem px-3 py-2 space-y-1">
+        <div className="ListItem px-3 py-2 space-y-1 ">
           {sidebarActionsItem.slice(1).map((item, index) => (
             <MenuItem key={index} icon={item.icon} name={item.name} onClick={item.action} />
           ))}
@@ -218,7 +218,7 @@ export default function HistoryView() {
       {isHistoryOpen && (
         <div className="history flex-1 overflow-y-auto py-1 mx-3" onScroll={handleScroll}>
           <div className="name w-full rounded-lg flex items-center py-0.5 mb-2">
-            <span className=" cursor-pointer mx-3">Chat History</span>
+            <span className="text-black cursor-pointer mx-3">Chat History</span>
           </div>
           {isLoading && historyList.length === 0 ? (
             <div className="flex gap-2 px-3">

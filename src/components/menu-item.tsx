@@ -13,8 +13,8 @@ export default function MenuItem({ icon, name, onClick }: MenuItemProps) {
       className={`flex items-center w-full  text-left rounded-lg 
         whitespace-nowrap overflow-hidden overflow-ellipsis
         transition-colors duration-150 ease-in-out cursor-pointer
-        dark:text-white text-black text-sm px-3 py-3
-        dark:hover:bg-gray-500 hover:bg-gray-200`}
+         text-black text-sm px-3 py-3
+     hover:bg-gray-200`}
       onClick={onClick}
     >
       <div className=" flex items-center ">{icon}</div>

@@ -13,12 +13,12 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #181818;
-    --foreground: #ededed;
-  }
+
+@theme {
+  --dark-mode: false;
 }
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 body {
   background: var(--background);
