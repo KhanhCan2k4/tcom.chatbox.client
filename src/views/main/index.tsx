@@ -4,7 +4,6 @@ import { useUser } from "@/providers/user-provider";
 
 export default function MainContainer({ children }: { children: ReactNode }) {
   const userId = useUser().user?.sub;
-  console.log("userId", userId);
   return (
     <div className="flex w-full h-screen">
       <div className="w-1/2 h-full border-2">

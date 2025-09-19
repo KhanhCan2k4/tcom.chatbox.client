@@ -15,6 +15,8 @@ export type TButton = {
 export type TChatMessageProps = {
   role: Role;
   label: string;
+  isComplated: boolean;
+  error?: string;
 };
 
 export type TPost = {
@@ -47,7 +49,7 @@ export type TChat = {
 export type TMessage = {
   id: string;
   content: string;
-  creator_id: string;
+  creator_id?: string;
   status?: number;
   created_at?: string;
 };

@@ -52,3 +52,21 @@ body {
 .animate-modal-in {
   animation: modal-in 0.2s ease-out forwards;
 }
+
+@keyframes zoom-rotate {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    transform: scale(1.1) rotate(180deg);
+  }
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

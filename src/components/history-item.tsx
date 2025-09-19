@@ -5,7 +5,7 @@ import Icons from "@/constants/icons";
 type THistoryItemProps = {
   title: string;
   onClick?: () => void;
-  onMore?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+  onMore?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   isSelected: boolean;
   isActive?: boolean;
   isRenaming?: boolean;
@@ -41,15 +41,9 @@ export default function HistoryItem({
   };
   return (
     <div
-      className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 
-        ${
-          isActive
-            ? "bg-gray-300 dark:hover:bg-gray-800 dark:bg-gray-700 hover:bg-gray-400 "
-            : isSelected
-              ? "dark:bg-gray-900 dark:hover:bg-gray-700 bg-gray-300 hover:bg-gray-300"
-              : "dark:hover:bg-gray-500 hover:bg-gray-200"
-        }
-        ${isActive && isSelected ? " bg-gray-400" : ""} `}
+      className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 hover:bg-gray-200 dark:hover:bg-[#424242]
+        ${isSelected || isActive ? "dark:bg-[#212121] bg-gray-300" : " "}
+      `}
     >
       {isRenaming ? (
         <input

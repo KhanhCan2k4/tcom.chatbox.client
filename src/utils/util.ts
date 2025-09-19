@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function parseSSEChunk(chunk: string) {
-  const events: { id?: string; data?: any }[] = [];
+  const events: { id?: string; data?: any; event?: string }[] = [];
   const blocks = chunk.split("\n\n");
 
   for (const block of blocks) {
@@ -22,9 +22,14 @@ export function parseSSEChunk(chunk: string) {
         const jsonStr = line.replace("data:", "").trim();
         try {
           evt.data = JSON.parse(jsonStr);
-        } catch {
+          if (evt.data?.data) {
+            evt.data = JSON.parse(evt.data.data);
+          }
+        } catch (err) {
           evt.data = jsonStr;
         }
+      } else if (line.startsWith("event:")) {
+        evt.event = line.replace("event:", "").trim();
       }
     }
 

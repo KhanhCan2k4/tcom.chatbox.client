@@ -1,5 +1,6 @@
 import React, { ReactNode } from "react";
 import HistoryView from "@/views/history";
+import HomeView from "@/views/home";
 
 function MainLayout({ children }: { children: ReactNode }) {
   return (
@@ -11,7 +12,8 @@ function MainLayout({ children }: { children: ReactNode }) {
        text-gray-900 dark:text-gray-100 
        transition-colors duration-300"
         >
-          {children}
+          <HomeView />
+          {/* {children} */}
         </div>
       </main>
     </div>

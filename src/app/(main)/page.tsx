@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import HomeView from "@/views/home";
 import "@styles/home.css";
 
 export const metadata: Metadata = {
@@ -8,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  return <HomeView />;
+  return <></>;
 }
