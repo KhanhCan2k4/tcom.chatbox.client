@@ -31,7 +31,7 @@ export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
   const [urMessages, setUrMessages] = useState<Message[] | null>(null);
   const [page, setPage] = useState(1);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [modal, setModal] = useState<IModal | null>(null);
@@ -42,7 +42,7 @@ export function MessageSidebarContainer() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
 
   const { currentChat } = useChat();
-  const { setUnreadMessages } = useMessage();
+  const { setUnreadMessages, setChatId } = useMessage();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -163,9 +163,16 @@ export function MessageSidebarContainer() {
 
     const latestMessage = messages[0];
 
-    return chats.map((chat) =>
+    const updatedChats = chats.map((chat) =>
       chat.id === chatId ? { ...chat, lastMessage: latestMessage } : chat
     );
+
+    const target = updatedChats.find((chat) => chat.id === chatId);
+    if (!target) return updatedChats;
+
+    // Set this chat in first
+    const others = updatedChats.filter((chat) => chat.id !== chatId);
+    return [target, ...others];
   };
 
   // Handle search after 500 ms
@@ -188,8 +195,6 @@ export function MessageSidebarContainer() {
 
   // Load more chats when page state increases
   useEffect(() => {
-    console.log("Page: ", page);
-
     if (page > 1) {
       fetchChat(page, debouncedSearch);
     }
@@ -210,6 +215,7 @@ export function MessageSidebarContainer() {
       });
 
       setUrMessages(unreadMessages);
+      setChatId(chatId);
 
       if (!chatId || !unreadMessages || unreadMessages.length === 0) return;
       setChats((prev) => updateChatList(prev, chatId, unreadMessages));
@@ -271,6 +277,9 @@ export function MessageSidebarContainer() {
       return updated;
     });
   }, [currentChat]);
+
+  // update chats list when there is a new message
+  useEffect(() => {}, [urMessages]);
 
   // update tab title and manage status when user leaves/re-tabs chat
   useEffect(() => {
@@ -383,7 +392,7 @@ export function MessageSidebarContainer() {
                       <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100">
                         {chat.receiver?.fullname}
                       </span>
-                      <div className="flex h-4">
+                      <div className="flex items-center h-4">
                         <div
                           className={`${openMenuId === chat.id ? "block" : "hidden group-hover:block"} `}
                         >
@@ -397,7 +406,9 @@ export function MessageSidebarContainer() {
                         <div
                           className={`${openMenuId === chat.id ? "hidden" : "block group-hover:hidden"} `}
                         >
-                          <ChatTime date={chat.lastMessage?.createdAt!} />
+                          {chat.lastMessage?.createdAt && (
+                            <ChatTime date={chat.lastMessage?.createdAt} />
+                          )}
                         </div>
                       </div>
                     </div>
@@ -407,7 +418,8 @@ export function MessageSidebarContainer() {
                         currentUserId={userId!}
                         isActive={isActive}
                       />
-                      {chat.lastMessage &&
+                      {chat.id !== currentChat?.id &&
+                        chat.lastMessage &&
                         !chat.lastMessage?.isRead &&
                         chat.lastMessage?.createdByUserId !== userId && (
                           <div className="w-2 h-2 bg-blue-500 rounded-full"></div>

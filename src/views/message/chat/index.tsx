@@ -31,7 +31,7 @@ export default function ChatContainer() {
 
   const { currentChat, setCurrentChat } = useChat();
   const userId = useUser().user?.sub;
-  const { unreadMessages } = useMessage();
+  const { unreadMessages, chatId } = useMessage();
 
   // Scroll to the bottom of the messages list
   const scrollToBottom = () => {
@@ -129,23 +129,39 @@ export default function ChatContainer() {
     if (!socket) return;
     const handleMessage = (data: any) => {
       const messageData = data.data;
-      updateChatLastMessage(messageData);
+      let shouldUpdateLastMessage = false;
 
       setMessages((prev) => {
         // if exits update content (edit)
         if (prev.some((msg) => msg.id === messageData.id)) {
+          if (prev.length > 0 && prev[0].id === messageData.id) {
+            shouldUpdateLastMessage = true;
+          }
           return prev.map((msg) => (msg.id === messageData.id ? messageData : msg));
         }
         // if not exits add new message
+        shouldUpdateLastMessage = true;
         return [messageData, ...prev];
       });
+
+      if (shouldUpdateLastMessage) {
+        updateChatLastMessage(messageData);
+      }
     };
 
     const handleMessageDeleted = (data: any) => {
       const messageData = data.data;
-      updateChatLastMessage(messageData);
 
-      setMessages((prev) => prev.map((msg) => (msg.id === messageData.id ? messageData : msg)));
+      setMessages((prev) => {
+        const isFirst = prev.length > 0 && prev[0].id === messageData.id;
+        const updated = prev.map((msg) => (msg.id === messageData.id ? messageData : msg));
+
+        if (isFirst) {
+          queueMicrotask(() => updateChatLastMessage(messageData));
+        }
+
+        return updated;
+      });
     };
 
     socket.on(SOCKET_EVENTS.RESPONSE_MESSAGE, handleMessage);
@@ -164,14 +180,16 @@ export default function ChatContainer() {
           return unreadMsg ? { ...msg, ...unreadMsg } : msg;
         });
 
-        const newOnes = unreadMessages.filter((u) => !prev.some((msg) => msg.id === u.id));
-
+        let newOnes: Message[] = [];
+        if (currentChat?.id === chatId) {
+          newOnes = unreadMessages.filter((u) => !prev.some((msg) => msg.id === u.id));
+        }
         const result = [...newOnes, ...updated];
 
         return result;
       });
     }
-  }, [unreadMessages]);
+  }, [unreadMessages, currentChat]);
 
   return (
     <div className="flex flex-col h-screen w-full relative bg-gray-50 dark:bg-gray-900 overflow-hidden transition-colors">
