@@ -22,7 +22,7 @@ export default function ChatContainer() {
   const { messages, setMessages, cursors, hasMore, loading, fetchMessages, isSearch, setIsSearch } =
     useMessageProvider();
 
-  const [isAtBottom, setIsAtBottom] = useState(true); // mặc định ở đáy
+  const [isAtBottom, setIsAtBottom] = useState(true);
   const scrollRef = useRef<HTMLDivElement>(null);
   const params = useParams();
   const routeChatId = params?.slug as string;
@@ -30,7 +30,6 @@ export default function ChatContainer() {
   const userId = useUser().user?.sub;
   const { unreadMessages } = useMessage();
 
-  // Scroll xuống đáy (flex-col-reverse => top = 0)
   const scrollToBottom = (smooth = true) => {
     if (scrollRef.current) {
       scrollRef.current.scrollTo({
@@ -40,7 +39,6 @@ export default function ChatContainer() {
     }
   };
 
-  // Gửi tin nhắn qua socket
   const sendMessage = (value: string) => {
     if (socket && value.trim() && socket.id) {
       socket.emit(SOCKET_EVENTS.SEND_MESSAGE, {

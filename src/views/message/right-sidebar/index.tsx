@@ -7,7 +7,7 @@ import { useSearchConversation } from "@/hooks/message/use-message";
 import { useChat } from "@/providers/chat-provider";
 import { useUser } from "@/providers/user-provider";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Highlighter from "react-highlight-words";
 import useDebounce from "@/hooks/use-debounce";
 import Notfound from "./not-found";
@@ -62,7 +62,6 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
           <div className="p-3 border-b border-gray-100 dark:border-gray-700">
             <div className="relative">
               <InputCustom
-                sizes="sm"
                 value={keyword}
                 label="Type to search"
                 onChange={(e) => setKeyword(e.target.value)}

@@ -1,6 +1,6 @@
 "use client";
 import { Message } from "@/models/message";
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { useChat } from "./chat-provider";
 import { MessageAPI } from "@/apis/AMessage";
 import SIZE from "@/constants/size";
@@ -88,11 +88,7 @@ const MessagesProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     if (!targetMessageId) return;
     const el = document.getElementById(targetMessageId);
-    console.log("Chưa KT", el);
-
     if (el) {
-      console.log("KT", el);
-
       el.classList.add("highlight");
       el.scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(() => el.classList.remove("highlight"), 5000);
