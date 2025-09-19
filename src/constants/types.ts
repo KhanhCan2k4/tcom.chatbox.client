@@ -66,12 +66,13 @@ export type TChatFilter = {
   page: number;
   size: number;
   type: number;
-  search?: string;
+  searchKeyword?: string;
 };
 
 export type TMessageFilter = {
   chatId: string;
   cursor?: string;
+  direction?: string;
   size: number;
   search?: string;
 };
