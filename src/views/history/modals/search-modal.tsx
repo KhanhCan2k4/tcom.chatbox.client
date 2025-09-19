@@ -73,12 +73,12 @@ export default function SearchModal({ onClose }: TSearchModalProps) {
     <div
       ref={modalRef}
       className="fixed left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2
-                 bg-gray-100 dark:bg-gray-900 border border-gray-600 shadow-lg
-                 rounded-lg w-220 p-4 z-50"
+                 bg-gray-100 border border-gray-200 shadow-lg
+                 rounded-lg w-1/2 p-4 z-50"
     >
       <div className="flex items-center justify-between mb-3">
-        <h2 className="font-bold dark:text-white">Search Conversation</h2>
-        <button onClick={onClose} className="dark:text-white text-2xl">
+        <h2 className="font-bold ">Search Conversation</h2>
+        <button onClick={onClose} className=" text-2xl">
           <Icons.IoIosCloseCircle />
         </button>
       </div>
@@ -88,20 +88,17 @@ export default function SearchModal({ onClose }: TSearchModalProps) {
           placeholder="Search..."
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
-          className="w-full p-2 pr-12 border rounded-md border-gray-600
-                     dark:text-white dark:placeholder-white bg-white dark:bg-gray-700"
+          className="w-full p-2 pr-12 border rounded-md border-gray-200
+                       bg-white "
         />
-        <button className="absolute right-1 top-1/2 -translate-y-1/2 dark:text-white text-xl p-1">
+        <button className="absolute right-1 top-1/2 -translate-y-1/2  text-xl p-1">
           <Icons.IoSearchSharp />
         </button>
       </div>
-      <div
-        className="result space-y-1 dark:text-white overflow-y-auto max-h-60"
-        onScroll={handleScroll}
-      >
+      <div className="result space-y-1  overflow-y-auto max-h-60" onScroll={handleScroll}>
         {historyList.length === 0 && !isLoading ? (
           <div className="noResult flex flex-col items-center justify-center">
-            <label className="mb-2 mt-12 dark:text-white font-medium">No result</label>
+            <label className="mb-2 mt-12  font-medium">No result</label>
             <div className="flex items-center justify-center h-20 w-20">
               <Image src={logo} alt="logo" className="rounded-full object-contain" />
             </div>

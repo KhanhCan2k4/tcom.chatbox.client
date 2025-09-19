@@ -23,4 +23,16 @@ export const AuthAPI = {
       throw error;
     }
   },
+  async changePassword(oldPassword: string, newPassword: string) {
+    try {
+      const res = await api.post("/auth/change-password", {
+        oldPassword,
+        newPassword,
+      });
+      return res.data;
+    } catch (error: any) {
+      console.error("❌ Change password failed:", error.response?.data || error);
+      throw error;
+    }
+  },
 };

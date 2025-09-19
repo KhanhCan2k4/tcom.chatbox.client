@@ -66,7 +66,7 @@ export type TChatFilter = {
   page: number;
   size: number;
   type: number;
-  search?: string;
+  searchKeyword?: string;
 };
 
 export type TMessageFilter = {

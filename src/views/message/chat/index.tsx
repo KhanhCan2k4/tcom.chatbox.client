@@ -101,7 +101,7 @@ export default function ChatContainer() {
     }
   };
 
-  const updateChatLastMessage = (messageData: Message, isDeleted = false) => {
+  const updateChatLastMessage = (messageData: Message) => {
     setCurrentChat((prev) =>
       prev
         ? {
@@ -156,12 +156,12 @@ export default function ChatContainer() {
 
   useEffect(() => {
     if (unreadMessages && unreadMessages.length > 0) {
-      setMessages((prev) =>
-        prev.map((msg) => {
+      setMessages((prev) => {
+        const updated = prev.map((msg) => {
           const unreadMsg = unreadMessages.find((u) => u.id === msg.id);
           return unreadMsg ? { ...msg, ...unreadMsg } : msg;
-        })
-      );
+        });
+      });
     }
   }, [unreadMessages]);
 

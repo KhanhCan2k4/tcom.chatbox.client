@@ -10,6 +10,7 @@ export interface User {
 export type UserDTO = {
   sub: string;
   email: string;
+  fullname: string;
   role: string;
   iat: number;
   exp: number;

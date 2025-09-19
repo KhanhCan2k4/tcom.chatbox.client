@@ -8,7 +8,7 @@ import Icons from "@/constants/icons";
 import ButtonCustom from "@/components/button";
 import { ChatAPI } from "@/apis/Achat";
 import SIZE from "@/constants/size";
-import { useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import { Chat } from "@/models/chat";
 import { useChat } from "@/providers/chat-provider";
 import { useSocket } from "@/providers/socket-provider";
@@ -21,35 +21,60 @@ import LastMessagePreview from "../post/last-message-preview";
 import { useMessage } from "@/providers/unread-messages";
 import { Message } from "@/models/message";
 import { SOCKET_EVENTS } from "@/constants/socket-events";
-import dayjs from "@/utils/dayjs";
 import ChatTime from "./chat-time";
+import ChatMenu from "./chat-menu";
+import DeleteChatModal from "../modal/delete-chat-modal";
+import { usePathname, useRouter } from "next/navigation";
+import { LoadingTime } from "@/constants/enum";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
   const [urMessages, setUrMessages] = useState<Message[] | null>(null);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [modal, setModal] = useState<IModal | null>(null);
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+  const [unreadMap, setUnreadMap] = useState<Record<string, number>>({});
+  const [totalUnread, setTotalUnread] = useState(0);
+  const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+
   const { currentChat } = useChat();
   const { setUnreadMessages } = useMessage();
+  const router = useRouter();
+  const pathname = usePathname();
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const originalTitleRef = useRef<string>("");
 
   const socket = useSocket();
   const { setCurrentChat } = useChat();
   const userId = useUser().user?.sub;
 
   // Fetch chat list with pagination
-  const fetchChat = async (pageNumber: number) => {
-    setLoading(true);
+  const fetchChat = async (pageNumber: number, keyword?: string) => {
+    if (pageNumber === 1) {
+      setLoading(true);
+    } else {
+      setLoadingMore(true);
+    }
+    const start = Date.now();
     const res = await ChatAPI.getChats({
       page: pageNumber,
       size: SIZE.CHAT,
       type: 1,
+      searchKeyword: keyword,
     });
 
+    const elapsed = Date.now() - start;
+    if (elapsed < LoadingTime.MinTime && keyword) {
+      await new Promise((resolve) => setTimeout(resolve, LoadingTime.MinTime - elapsed));
+    }
+
     const chatData = res.data.data;
+    const { total, totalPage, totalInPage } = res.data;
 
     if (pageNumber === 1) {
       setChats(chatData);
@@ -59,11 +84,17 @@ export function MessageSidebarContainer() {
       }
     }
 
-    if (!chatData || chatData.length < SIZE.CHAT) {
+    if (pageNumber >= totalPage) {
       setHasMore(false);
+    } else {
+      setHasMore(true);
     }
 
-    setLoading(false);
+    if (pageNumber === 1) {
+      setLoading(false);
+    } else {
+      setLoadingMore(false);
+    }
   };
 
   // Handle infinite scroll to load more chats
@@ -73,6 +104,21 @@ export function MessageSidebarContainer() {
 
     if (el.scrollTop + el.clientHeight >= el.scrollHeight - 50) {
       setPage((prev) => prev + 1);
+    }
+  };
+
+  // Handle delete chat
+  const handleDeleteChat = async (chatId: string) => {
+    try {
+      await ChatAPI.deleteChat(chatId);
+      setChats((prev) => prev.filter((c) => c.id !== chatId));
+      setModal(null);
+
+      if (pathname === `/messages/${chatId}`) {
+        router.push("/messages");
+      }
+    } catch (error) {
+      console.error("Delete failed:", error);
     }
   };
 
@@ -89,17 +135,28 @@ export function MessageSidebarContainer() {
   };
 
   // Open a modal with given type and extra data
-  const openModal = (type: string, extra?: Partial<IModal>) => {
+  const openModal = (type: string, data?: any, extra?: Partial<IModal>) => {
     setModal(null);
     setTimeout(() => {
       setModal({
         type,
+        data,
         ...extra,
       });
     }, 0);
   };
 
   const openUserModal = () => openModal(MODAL_TYPES.VIEW);
+  const openConfirmDeleteChat = (chatId: string) => {
+    openModal(MODAL_TYPES.DELETE, chatId, {
+      content: {
+        title: "Delete Chat",
+        description:
+          "You cannot complete the operation after deleting a copy of this conversation.",
+      },
+      onConfirm: () => handleDeleteChat(chatId),
+    });
+  };
 
   const updateChatList = (chats: Chat[], chatId: string, messages: Message[]): Chat[] => {
     if (!messages || messages.length === 0) return chats;
@@ -111,13 +168,49 @@ export function MessageSidebarContainer() {
     );
   };
 
+  // Handle search after 500 ms
+  useEffect(() => {
+    const delay = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, 500);
+
+    return () => clearTimeout(delay);
+  }, [search]);
+
+  // Initial load of chat list (first page)
+  useEffect(() => {
+    setPage(1);
+    fetchChat(1, debouncedSearch);
+    if (typeof document !== "undefined") {
+      originalTitleRef.current = document.title;
+    }
+  }, [debouncedSearch]);
+
+  // Load more chats when page state increases
+  useEffect(() => {
+    console.log("Page: ", page);
+
+    if (page > 1) {
+      fetchChat(page, debouncedSearch);
+    }
+  }, [page, debouncedSearch]);
+
   // Handle socket events for chat notifications
   useEffect(() => {
     if (!socket) return;
     const handleChatNotification = (data: any) => {
       // console.log("data handleChatNotification:", data.data);
-      const { chatId, unreadMessages } = data.data;
+      const { chatId, unreadMessages, unreadCount } = data.data;
+
+      setUnreadMap((prev) => {
+        const updated = { ...prev, [chatId]: unreadCount };
+        const total = Object.values(updated).reduce((sum: number, c) => sum + (c as number), 0);
+        setTotalUnread(total);
+        return updated;
+      });
+
       setUrMessages(unreadMessages);
+
       if (!chatId || !unreadMessages || unreadMessages.length === 0) return;
       setChats((prev) => updateChatList(prev, chatId, unreadMessages));
     };
@@ -135,18 +228,6 @@ export function MessageSidebarContainer() {
     };
   }, [socket]);
 
-  // Initial load of chat list (first page)
-  useEffect(() => {
-    fetchChat(1);
-  }, []);
-
-  // Load more chats when page state increases
-  useEffect(() => {
-    if (page > 1) {
-      fetchChat(page);
-    }
-  }, [page]);
-
   useEffect(() => {
     if (currentChat) {
       setChats((prev) => {
@@ -157,11 +238,17 @@ export function MessageSidebarContainer() {
     }
   }, [currentChat]);
 
+  // update chats list when there is a change in currentChat
   useEffect(() => {
     if (!currentChat?.lastMessage) return;
 
-    setChats((prev) =>
-      prev.map((chat) =>
+    setChats((prev) => {
+      const existing = prev.find((c) => c.id === currentChat.id);
+      if (!existing) return prev;
+
+      const isSameMessage = existing.lastMessage?.id === currentChat.lastMessage?.id;
+
+      const updated = prev.map((chat) =>
         chat.id === currentChat.id
           ? {
               ...chat,
@@ -171,64 +258,117 @@ export function MessageSidebarContainer() {
               },
             }
           : chat
-      )
-    );
+      );
+
+      // if it is a new message → push to the top
+      if (!isSameMessage) {
+        const target = updated.find((c) => c.id === currentChat.id)!;
+        const others = updated.filter((c) => c.id !== currentChat.id);
+        return [target, ...others];
+      }
+
+      // if it's just an update (edit/delete) → keep the same position
+      return updated;
+    });
   }, [currentChat]);
+
+  // update tab title and manage status when user leaves/re-tabs chat
+  useEffect(() => {
+    if (currentChat) {
+      document.title = `${currentChat.receiver?.fullname ?? "Chat"} | ${originalTitleRef.current}`;
+    } else {
+      document.title = originalTitleRef.current;
+    }
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        if (currentChat) {
+          const messageIds = urMessages?.map((msg) => msg.id) ?? [];
+
+          socket.emit(SOCKET_EVENTS.JOIN_CHAT, {
+            userId,
+            chatId: currentChat.id,
+            messageIds: messageIds,
+          });
+        }
+      } else {
+        socket.emit(SOCKET_EVENTS.LEAVE_CHAT, { userId, chatId: currentChat?.id });
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [currentChat, urMessages, socket]);
+
+  // show number of unread messages on title when user leaves tab
+  useEffect(() => {
+    const originalTitle = document.title;
+    if (document.hidden && totalUnread > 0) {
+      document.title = `(${totalUnread}) | ${originalTitleRef.current}`;
+    } else {
+      document.title = originalTitle;
+    }
+  }, [totalUnread]);
 
   return (
     <div className="flex flex-col h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
-      <div className="p-3 flex flex-col justify-between items-start gap-3 border-b border-gray-200 dark:border-gray-700">
+      <div className="p-3 flex  justify-between items-start gap-3 border-b border-gray-200 dark:border-gray-700">
         <ToggleSidebar />
-        <ButtonCustom
-          variant="pill"
-          icon={<Icons.AddIcon className="size-5" />}
-          label="New Chat"
-          size="sm"
-          color="blue"
-          onClick={() => openUserModal()}
-        />
+        <div>
+          <ButtonCustom
+            variant="pill"
+            icon={<Icons.AddIcon className="size-4" />}
+            label="New Chat"
+            size="sm"
+            color="blue"
+            onClick={() => openUserModal()}
+          />
+        </div>
       </div>
 
       <div className="relative w-full p-3 border-b border-gray-200 dark:border-gray-700">
         <input
           type="text"
-          placeholder="Search documents..."
+          placeholder="Search chat..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
           className="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 dark:border-gray-600
         bg-white dark:bg-gray-900 text-sm focus:ring-2 focus:ring-blue-500
         focus:border-blue-500 outline-none transition-all"
         />
-        <Icons.SearchIcon
-          className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 hover:text-blue-500 cursor-pointer"
-          onClick={() => {
-            console.log(1);
-          }}
-        />
+        <Icons.SearchIcon className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 " />
       </div>
 
       <div
         ref={containerRef}
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto p-3 space-y-3"
+        className="flex-1 overflow-y-auto p-3 space-y-2"
       >
         {loading ? (
           <MessageSidebarSkeleton count={5} />
         ) : (
           <>
+            {chats.length === 0 && !loading && (
+              <p className="text-center text-gray-500 py-4">No results found</p>
+            )}
             {chats.map((chat) => {
               const isActive = chat.id === currentChat?.id;
+
               return (
                 <Link
                   key={chat.id}
                   href={URLS.MAIN.MESSAGE_DETAIL(chat.id)}
                   onClick={() => handleChatRegister(chat)}
                   className={cn(
-                    "flex justify-between gap-3 p-3 transition rounded-lg",
+                    "flex justify-between gap-3 p-3 transition rounded-lg group",
                     isActive
                       ? "bg-gray-100 dark:bg-gray-800"
                       : "hover:bg-gray-100 dark:hover:bg-gray-800"
                   )}
                 >
-                  <div className="relative w-10 h-10">
+                  <div className="relative w-9 h-9">
                     <Image
                       src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(chat.receiver?.fullname) || "U"}`}
                       alt={chat.title}
@@ -240,10 +380,26 @@ export function MessageSidebarContainer() {
 
                   <div className="flex-1 overflow-hidden">
                     <div className="flex justify-between items-center">
-                      <span className="font-semibold text-gray-900 dark:text-gray-100">
+                      <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100">
                         {chat.receiver?.fullname}
                       </span>
-                      <ChatTime date={chat.lastMessage?.createdAt!} />
+                      <div className="flex h-4">
+                        <div
+                          className={`${openMenuId === chat.id ? "block" : "hidden group-hover:block"} `}
+                        >
+                          <ChatMenu
+                            chatId={chat.id}
+                            openMenuId={openMenuId}
+                            setOpenMenuId={setOpenMenuId}
+                            onDelete={(chatId) => openConfirmDeleteChat(chatId)}
+                          />
+                        </div>
+                        <div
+                          className={`${openMenuId === chat.id ? "hidden" : "block group-hover:hidden"} `}
+                        >
+                          <ChatTime date={chat.lastMessage?.createdAt!} />
+                        </div>
+                      </div>
                     </div>
                     <div className="flex justify-between items-center">
                       <LastMessagePreview
@@ -251,7 +407,8 @@ export function MessageSidebarContainer() {
                         currentUserId={userId!}
                         isActive={isActive}
                       />
-                      {!chat.lastMessage?.isRead &&
+                      {chat.lastMessage &&
+                        !chat.lastMessage?.isRead &&
                         chat.lastMessage?.createdByUserId !== userId && (
                           <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
                         )}
@@ -260,11 +417,17 @@ export function MessageSidebarContainer() {
                 </Link>
               );
             })}
+            {loadingMore && (
+              <div className="flex justify-center">
+                <div className="w-5 h-5 border-3 border-t-blue-500 border-gray-300 rounded-full animate-spin"></div>
+              </div>
+            )}
           </>
         )}
       </div>
 
       <UserModal modal={modal} setModal={setModal} />
+      <DeleteChatModal modal={modal} setModal={setModal} />
     </div>
   );
 }

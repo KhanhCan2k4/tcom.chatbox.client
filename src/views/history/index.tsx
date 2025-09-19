@@ -12,6 +12,7 @@ import MoreModal from "./modals/more-modal";
 import Icons from "@/constants/icons";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 import { ChatAPI } from "@/apis/Achat";
+import { useParams } from "next/navigation";
 
 import { useUser } from "@/providers/user-provider";
 import { TChatFilter } from "@/constants/types";
@@ -40,7 +41,8 @@ export default function HistoryView() {
   const [selectedHistoryId, setSelectedHistoryId] = useState<string | null>(null);
   const [renamingId, setRenamingId] = useState<string | null>(null);
   const [referenceEl, setReferenceEl] = useState<HTMLElement | null>(null);
-
+  const params = useParams();
+  const chatId = params?.slug as string;
   const router = useRouter();
   const userId = useUser().user?.sub;
   const user = useUser().user;
@@ -76,7 +78,7 @@ export default function HistoryView() {
     if (!userId) return;
     fetchHistory(1, true);
   }, [userId]);
-
+  console.log("day laf user", user);
   const fetchHistory = async (page: number, reset = false) => {
     try {
       setIsLoading(true);
@@ -107,10 +109,16 @@ export default function HistoryView() {
       fetchHistory(page + 1);
     }
   };
+  const isActiveItem = (itemId: string) => {
+    return chatId === itemId;
+  };
+  const isSelectedItem = (itemId: string) => {
+    return selectedHistoryId === itemId;
+  };
   const handleActive = (index: number) => {
     const chatId = historyList[index].id;
     setActiveIndex(index);
-    setSelectedHistoryId(chatId);
+    // setSelectedHistoryId(chatId);
     router.push(`/c/${chatId}`);
   };
   const handleMoreClick = (event: React.MouseEvent<HTMLButtonElement>, index: number) => {
@@ -163,15 +171,15 @@ export default function HistoryView() {
   return (
     <div
       className={`h-screen flex flex-col transition-all duration-300 ease-in-out 
-        ${isHistoryOpen ? "w-3/4 md:w-1/2 lg:w-1/4" : "w-12"} 
-        bg-gray-100 dark:bg-black`}
+        ${isHistoryOpen ? "w-1/5" : "w-12"} 
+        bg-gray-100 `}
     >
-      <div className="menu px-3 py-1 flex items-center justify-between">
+      <div className="menu px-3 py-1 pt-3 flex items-center justify-between">
         {isHistoryOpen && (
           <>
             <ToggleSidebar />
             <button
-              className="h-9 w-9 p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 
+              className="h-9 w-9 p-1 rounded hover:bg-gray-200 
               flex items-center justify-center transition-colors"
               onClick={() => setIsHistoryOpen(false)}
             >
@@ -191,15 +199,15 @@ export default function HistoryView() {
           {sidebarActionsItem.map((item, index) => (
             <div key={index} className="relative group flex justify-center">
               <button
-                className="p-2 rounded hover:bg-gray-200 dark:hover:bg-gray-600 
-                dark:text-white transition-colors flex items-center justify-center"
+                className="p-2 rounded hover:bg-gray-200 
+                 transition-colors flex items-center justify-center"
                 onClick={item.action}
               >
                 {item.icon}
               </button>
               <span
                 className="absolute left-full ml-2 top-1/2 -translate-y-1/2 whitespace-nowrap 
-                bg-gray-200 dark:bg-gray-800 dark:text-white text-sm px-1 py-1.5 rounded shadow 
+                bg-gray-200   text-sm px-1 py-1.5 rounded shadow 
                 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50"
               >
                 {item.name}
@@ -211,7 +219,7 @@ export default function HistoryView() {
       {isHistoryOpen && (
         <div className="history flex-1 overflow-y-auto py-1 mx-3" onScroll={handleScroll}>
           <div className="name w-full rounded-lg flex items-center py-0.5 mb-2">
-            <span className="font-bold cursor-pointer mx-3">Chat History</span>
+            <span className=" cursor-pointer mx-3">Chat History</span>
           </div>
           {isLoading && historyList.length === 0 ? (
             <div className="flex gap-2 px-3">
@@ -225,8 +233,8 @@ export default function HistoryView() {
                 <HistoryItem
                   key={item.id}
                   title={item.title || ""}
-                  isSelected={selectedHistoryId === item.id}
-                  isActive={activeIndex === index}
+                  isSelected={isSelectedItem(item.id)}
+                  isActive={isActiveItem(item.id)}
                   onClick={() => handleActive(index)}
                   onMore={(event) => handleMoreClick(event, index)}
                   isRenaming={renamingId === item.id}
@@ -247,20 +255,20 @@ export default function HistoryView() {
           )}
         </div>
       )}
-      <div className="px-3 py-2 border-t dark:border-gray-300/20 border-gray-300 mt-auto">
+      <div className="px-3 py-2 border-t  border-gray-300 mt-auto">
         <button
           className={`profile w-full flex items-center justify-center rounded-xl py-2 
-          transition-all duration-300 hover:bg-gray-200 dark:hover:bg-gray-700 
-          cursor-pointer ${isProfileModalOpen ? "bg-gray-300 dark:bg-gray-900" : ""}`}
+          transition-all duration-300 hover:bg-gray-200  
+          cursor-pointer ${isProfileModalOpen ? "bg-gray-300 " : ""}`}
           onClick={handleProfileClick}
         >
           {isHistoryOpen ? (
             <>
               <UserItem
                 avatar={<Image src={logo} alt="logo" className="rounded-full w-7 h-7" />}
-                name={user?.email + ""}
+                name={user?.fullname + ""}
               />
-              <Icons.IoIosArrowUp className="mr-2 text-xl text-black dark:text-white" />
+              <Icons.IoIosArrowUp className="mr-2 text-xl text-black " />
             </>
           ) : (
             <Image src={logo} alt="logo" className="rounded-full w-7 h-7" />
@@ -268,7 +276,6 @@ export default function HistoryView() {
         </button>
       </div>
 
-      {/* Modals */}
       {isModalOpen && <SearchModal onClose={() => setIsModalOpen(false)} />}
       {isMoreOpen && selectedHistoryId && (
         <MoreModal

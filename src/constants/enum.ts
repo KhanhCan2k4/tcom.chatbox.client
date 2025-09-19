@@ -8,6 +8,10 @@ export enum Mode {
   Bot = "BOT",
 }
 
+export enum LoadingTime {
+  MinTime = 800,
+}
+
 export enum Direction {
   Next = "next",
   Prev = "prev",
