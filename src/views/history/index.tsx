@@ -12,7 +12,6 @@ import MoreModal from "./modals/more-modal";
 import Icons from "@/constants/icons";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 import { ChatAPI } from "@/apis/Achat";
-
 import { useUser } from "@/providers/user-provider";
 import { TChatFilter } from "@/constants/types";
 import { useChatBoxHistory } from "@/providers/chatbox-history-provider";
@@ -67,7 +66,6 @@ export default function HistoryView() {
     if (!userId) return;
     fetchHistory(1, true);
   }, [userId]);
-
   const fetchHistory = async (page: number, reset = false) => {
     try {
       setIsLoading(true);

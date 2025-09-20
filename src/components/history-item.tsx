@@ -39,10 +39,7 @@ export default function HistoryItem({
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       const trimmed = value.trim();
-      if (trimmed.length > TITLE_MAX_LENGHT) {
-        return;
-      }
-      if (!trimmed) {
+      if (!trimmed || trimmed.length > TITLE_MAX_LENGHT) {
         setValue(title);
         return;
       }

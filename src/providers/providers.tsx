@@ -9,6 +9,7 @@ import { MessageProvider } from "./unread-messages";
 import { ChatBoxHistoryProvider } from "./chatbox-history-provider";
 import { ToastProvider } from "./toast-provider";
 import { ThemeProvider } from "next-themes";
+import MessagesProvider from "./messages-provider";
 
 const combineProviders = (...providers: React.ComponentType<{ children: ReactNode }>[]) =>
   providers.reduce(
@@ -28,8 +29,10 @@ const CustomProviders = combineProviders(
   ChatProvider,
   AppProvider,
   ChatBoxHistoryProvider,
-  ToastProvider
+  ToastProvider,
   // ThemeProvider
+  MessagesProvider,
+  AppProvider
 );
 
 export default function Providers({ children }: { children: ReactNode }) {

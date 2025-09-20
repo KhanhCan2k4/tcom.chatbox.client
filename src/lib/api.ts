@@ -1,8 +1,9 @@
+import { API_URL } from "@/constants/end-points";
 import axios from "axios";
 import Cookies from "js-cookie";
 const api = axios.create({
   withCredentials: true,
-  baseURL: `${process.env.NEXT_PUBLIC_API_URL}/api` || "http://localhost:5000",
+  baseURL: API_URL,
   timeout: 60000,
   headers: {
     "Content-Type": "application/json",

@@ -85,3 +85,10 @@ export type TUserFilter = {
   status: number;
   search?: string;
 };
+
+export type TRangeOption = "today" | "7d" | "30d" | "custom" | "clear";
+
+export type TDateRange = {
+  startDate: string;
+  endDate: string;
+};

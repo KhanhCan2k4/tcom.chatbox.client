@@ -3,11 +3,15 @@
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import Image from "next/image";
-import { getFirstAndLast } from "@/utils/util";
 import { useChat } from "@/providers/chat-provider";
+import { useState } from "react";
+import SearchSidebar from "../right-sidebar";
+import ButtonCustom from "@/components/button";
+import Icons from "@/constants/icons";
 
 export default function ChatHeader() {
-  const currentChat = useChat().currentChat;
+  const [open, setOpen] = useState(false);
+  const { currentChat } = useChat();
   if (!currentChat) {
     return (
       <div className="flex items-center gap-3">
@@ -18,24 +22,27 @@ export default function ChatHeader() {
   }
 
   return (
-    <div className="flex items-center gap-3">
-      <Image
-        src={`https://avatar.iran.liara.run/username?username=${
-          getFirstAndLast(currentChat?.receiver?.fullname) || "U"
-        }`}
-        alt=""
-        width={35}
-        height={35}
-        className="rounded-full"
-      />
-      <div className="flex flex-col">
-        <span className="font-semibold text-gray-900 dark:text-gray-100">
+    <div className="flex items-center gap-3 justify-between w-full">
+      <div className="flex items-center gap-3 flex-1">
+        <Image
+          src={`https://avatar.iran.liara.run/username?username=${currentChat?.receiver?.fullname}`}
+          alt={currentChat?.receiver?.fullname || ""}
+          width={35}
+          height={35}
+          className="rounded-full"
+          loading="eager"
+        />
+        <span className="font-medium text-gray-900 dark:text-gray-100">
           {currentChat?.receiver?.fullname}
         </span>
-        <span className="text-xs text-gray-500 dark:text-gray-100">
-          {currentChat?.receiver?.email}
-        </span>
       </div>
+      <ButtonCustom
+        icon={<Icons.SearchIcon className="size-5" />}
+        onClick={() => setOpen(true)}
+        variant="icon"
+        color="gray"
+      />
+      <SearchSidebar open={open} onClose={() => setOpen(false)} />
     </div>
   );
 }
