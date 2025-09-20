@@ -11,7 +11,7 @@ function ResetPasswordContainer() {
   const [error, setError] = useState("");
   const [showVerificationModal, setShowVerificationModal] = useState(false);
   const [loading, setLoading] = useState(false);
-
+  const [alertMessage, setAlertMessage] = useState("");
   const handleContinue = async () => {
     if (!email) {
       setError("⚠️ Vui lòng nhập email!");
@@ -21,7 +21,12 @@ function ResetPasswordContainer() {
     try {
       setLoading(true);
       await AuthAPI.sendOTP(email);
-      setShowVerificationModal(true);
+
+      setAlertMessage("Đã gửi OTP đến email, vui lòng kiểm tra để đổi mật khẩu mới!");
+      setTimeout(() => {
+        setAlertMessage("");
+        setShowVerificationModal(true);
+      }, 1500);
     } catch (error) {
       console.error("❌ Gửi OTP thất bại:", error);
       setError("Không thể gửi OTP. Vui lòng thử lại.");
@@ -32,14 +37,12 @@ function ResetPasswordContainer() {
 
   return (
     <div className="flex h-screen items-center justify-center ">
-      <div className="w-360 max-w-sm bg-white dark:bg-gray-900 rounded-xl p-8 space-y-6 border-gray-100 border shadow-lg min-h-120">
+      <div className="w-9/10 max-w-sm bg-white dark:bg-gray-900 rounded-xl p-8 space-y-6 border-gray-100 border shadow-lg min-h-120 ">
         <div className="flex justify-center">
-          <img src="/assets/message.png" alt="Message" className="w-24 h-24" />
+          <img src="/assets/message.png" alt="Message" className="w-20 h-20" />
         </div>
         <div className="max-w-sm mx-auto space-y-6 ">
-          <h1 className="text-3xl font-bold text-center text-gray-900 dark:text-white">
-            Reset Password
-          </h1>
+          <h1 className="text-xl m-0 font-semibold text-center dark:text-white">Reset password</h1>
           <p className="text-gray-600 dark:text-gray-300 text-center">
             Nhập email của bạn để nhận mã OTP đặt lại mật khẩu
           </p>
@@ -58,13 +61,16 @@ function ResetPasswordContainer() {
           </div>
           <div className="space-y-3">
             <Button
-              label={loading ? "Đang gửi..." : "Continue"}
+              label={loading ? "Loading..." : "Continue"}
               variant="pill"
+              size="lg"
+              color="blue"
               onClick={handleContinue}
               disabled={loading}
             />
             <LinkCustom href="/login" label="Back to login" color="green" />
           </div>
+
           <VerificationModal
             show={showVerificationModal}
             email={email}
@@ -72,6 +78,11 @@ function ResetPasswordContainer() {
           />
         </div>
       </div>
+      {alertMessage && (
+        <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
+          {alertMessage}
+        </div>
+      )}
     </div>
   );
 }

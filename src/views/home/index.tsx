@@ -213,9 +213,11 @@ export default function HomeView() {
               })}
               <div ref={bottomRef} />
             </div>
-            <div
-              className={`absolute bottom-[-1px] left-0 w-full h-32 bg-gradient-to-t from-[#212121]/80 to-transparent pointer-events-none`}
-            ></div>
+            {hasMessages && (
+              <div
+                className={`absolute bottom-[-1px] left-0 w-full h-32 bg-gradient-to-t from-white/80 dark:from-[#212121]/80 to-transparent pointer-events-none`}
+              ></div>
+            )}
           </div>
           <div
             className={`flex flex-col absolute items-center justify-center w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl 

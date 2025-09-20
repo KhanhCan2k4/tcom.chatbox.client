@@ -9,7 +9,7 @@ type TProps = {
 export default function DeleteChatModal({ isOpen, onClose, onDelete, historyId }: TProps) {
   return (
     <ModalCustom
-      backdrop="blur-3xl"
+      backdrop="blur-xs"
       modalBackground="bg-transparent"
       backgroundOverlay="bg-black/50"
       title=""
@@ -23,7 +23,7 @@ export default function DeleteChatModal({ isOpen, onClose, onDelete, historyId }
         <div className="flex gap-2 justify-end items-center">
           <button
             onClick={onClose}
-            className="bg-[#f9f9f9] rounded-2xl text-[#0d0d0d] text-[14px] font-semibold px-3 py-2 cursor-pointer"
+            className="bg-[#f9f9f9] rounded-2xl border-1 border-gray-300 text-[#0d0d0d] text-[14px] font-semibold px-3 py-2 cursor-pointer"
           >
             Cancel
           </button>

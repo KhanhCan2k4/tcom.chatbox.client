@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import "@styles/home.css";
 
 export const metadata: Metadata = {
   title: "Home | Chabox",

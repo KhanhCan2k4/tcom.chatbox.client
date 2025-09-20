@@ -6,7 +6,7 @@ import { X } from "lucide-react";
 const typeStyles = {
   success: "bg-green-500 text-white",
   error: "bg-[#e12e27] text-white",
-  info: "bg-[#e3e3e3] text-gray-600",
+  info: "dark:bg-[#e3e3e3] dark:text-gray-600 bg-black text-white",
   warning: "bg-[#33291f] text-[#ffa726]",
 };
 

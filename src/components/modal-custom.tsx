@@ -18,6 +18,7 @@ export default function ModalCustom({
   width,
   padding,
   backgroundOverlay,
+  rounded,
 }: IModalProps) {
   const sizeMap = {
     sm: "max-w-sm",
@@ -32,7 +33,7 @@ export default function ModalCustom({
     <AnimatePresence>
       {open && (
         <motion.div
-          className={`fixed inset-0 z-50 ${backgroundOverlay != undefined ? backgroundOverlay : "bg-black/40"} ${backdrop != undefined ? "backdrop-" + backdrop : ""}`}
+          className={`fixed inset-0 z-50 ${backgroundOverlay != undefined ? backgroundOverlay : "bg-black/40"} ${backdrop != undefined ? `backdrop-${backdrop}` : ""}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -50,7 +51,7 @@ export default function ModalCustom({
               left: left,
               width: width,
             }}
-            className={`absolute overflow-hidden rounded-2xl ${top === undefined && right === undefined && bottom === undefined && left === undefined ? "top-[50%] left-[50%] translate-[-50%]" : ""} ${modalBackground ? modalBackground : "bg-white dark:bg-gray-800"} w-full ${width != undefined ? `` : sizeMap[size]}`}
+            className={`absolute ${rounded !== undefined ? `rounded-${rounded}` : "rounded-2xl"} ${top === undefined && right === undefined && bottom === undefined && left === undefined ? "top-[50%] left-[50%] translate-[-50%]" : ""} ${modalBackground ? modalBackground : "bg-white dark:bg-gray-800"} w-full ${width != undefined ? `` : sizeMap[size]}`}
           >
             <div className={`${padding != undefined ? padding : "p-6"}`}>
               {isLoading && (

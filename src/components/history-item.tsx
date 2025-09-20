@@ -22,38 +22,55 @@ export default function HistoryItem({
 }: THistoryItemProps) {
   const [value, setValue] = useState(title);
   const inputRef = useRef<HTMLInputElement>(null);
+  const TITLE_MAX_LENGHT = 100;
   useEffect(() => {
     if (isRenaming && inputRef.current) {
       inputRef.current.focus();
     }
   }, [isRenaming]);
   const handleBlur = () => {
-    if (onRenameDone) {
-      onRenameDone(value);
+    const trimmed = value.trim();
+    if (!trimmed || trimmed.length > TITLE_MAX_LENGHT) {
+      return;
     }
+    onRenameDone?.(trimmed);
   };
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
-      if (onRenameDone) {
-        onRenameDone(value);
+      const trimmed = value.trim();
+      if (trimmed.length > TITLE_MAX_LENGHT) {
+        return;
       }
+      if (!trimmed) {
+        setValue(title);
+        return;
+      }
+      onRenameDone?.(trimmed);
     }
   };
   return (
     <div
       className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 hover:bg-gray-200 dark:hover:bg-[#424242]
-        ${isSelected || isActive ? "dark:bg-[#212121] bg-gray-300" : " "}
+        ${isSelected || isActive ? "dark:bg-[#212121] bg-gray-300" : " "} ${value.length > TITLE_MAX_LENGHT || !value ? "border-1 border-red-400" : ""}
       `}
     >
       {isRenaming ? (
-        <input
-          ref={inputRef}
-          className="flex-1 rounded-lg text-sm outline-none transition-all px-2"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          onBlur={handleBlur}
-          onKeyDown={handleKeyDown}
-        />
+        <div className="relative">
+          {(value.length > TITLE_MAX_LENGHT || !value) && (
+            <span className="absolute top-[-20px] left-1.5 px-1 bg-white text-red-500 text-xs rounded">
+              name is too long or empty
+            </span>
+          )}
+          <input
+            ref={inputRef}
+            className={`flex-1 rounded-lg text-sm outline-none transition-all px-2`}
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            onBlur={handleBlur}
+            onKeyDown={handleKeyDown}
+          />
+        </div>
       ) : (
         <button
           className="flex-1 h-full text-left font-medium truncate cursor-pointer px-3"

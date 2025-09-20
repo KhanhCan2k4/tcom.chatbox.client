@@ -23,10 +23,9 @@ export default function MoreModal({
   x,
   y,
 }: TProps) {
-  console.log("y----", y);
   return (
     <ModalCustom
-      width={160}
+      width={140}
       modalBackground="bg-transparent"
       backgroundOverlay=""
       left={x}
@@ -36,7 +35,7 @@ export default function MoreModal({
       onClose={onClose}
       open={isOpen}
     >
-      <div className="w-full px-3 bg-gray-100 dark:bg-[#353535] rounded-xl p-2 shadow-3xl">
+      <div className="w-full px-3 bg-white border-1 border-gray-200 dark:border-[#2b2b2b] dark:bg-[#353535] rounded-xl p-2 shadow-3xl">
         <MenuItem
           icon={<MdModeEditOutline />}
           name="Rename"

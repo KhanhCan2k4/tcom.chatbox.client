@@ -5,26 +5,42 @@ import React, { useState } from "react";
 
 import { AuthAPI } from "@/apis/AAuth";
 import Input from "@/components/input-custom";
+import { useRouter } from "next/navigation";
+import { CHANGE_PASSWORD } from "@/constants/text";
 
 function ChangePasswordContainer() {
-  const [email, setEmail] = useState("");
+  const [oldPassword, setOldPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
-  const [showVerificationModal, setShowVerificationModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
+  const [alertMessage, setAlertMessage] = useState("");
 
   const handleContinue = async () => {
-    if (!email) {
-      setError(" Vui lòng nhập email!");
+    if (!oldPassword || !newPassword || !confirmPassword) {
+      setError("Vui lòng nhập đầy đủ thông tin!");
       return;
     }
+    if (newPassword !== confirmPassword) {
+      setError(CHANGE_PASSWORD.Passwords_do_not_match);
+      return;
+    }
+
     setError("");
     try {
       setLoading(true);
-      await AuthAPI.sendOTP(email);
-      setShowVerificationModal(true);
+      await AuthAPI.changePassword(oldPassword, newPassword);
+
+      setAlertMessage("Đổi mật khẩu thành công!");
+
+      setTimeout(() => {
+        setAlertMessage("");
+        router.push("/");
+      }, 1500);
     } catch (error) {
-      console.error("Gửi OTP thất bại:", error);
-      setError("Không thể gửi OTP. Vui lòng thử lại.");
+      console.error("❌ Change password failed:", error);
+      setError("Không thể đổi mật khẩu. Vui lòng thử lại.");
     } finally {
       setLoading(false);
     }
@@ -34,55 +50,61 @@ function ChangePasswordContainer() {
     <div className="flex h-screen items-center justify-center ">
       <div className="w-360 max-w-sm bg-white dark:bg-gray-900 rounded-xl p-8 space-y-6 border-gray-100 border shadow-lg min-h-120">
         <div className="flex justify-center">
-          <img src="/assets/message.png" alt="Message" className="w-24 h-24" />
+          <img src="/assets/message.png" alt="Message" className="w-22 h-22" />
         </div>
         <div className="max-w-sm mx-auto space-y-6 ">
-          <h1 className="text-3xl font-bold text-center text-gray-900 dark:text-white">
-            Change Password
-          </h1>
+          <h1 className="text-xl m-0 font-semibold text-center dark:text-white">Change password</h1>
 
           <div className="space-y-6 ">
             <Input
-              type="text"
+              type="password"
               label="Input Your Old Password"
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={oldPassword}
+              onChange={(e) => setOldPassword(e.target.value)}
             />
             <Input
-              type="text"
+              type="password"
               label="Input Your New Password"
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
             />
             <Input
-              type="text"
+              type="password"
               label="Confirm Your New Password"
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
             />
 
             {error && <p className="text-yellow-500 text-sm">{error}</p>}
           </div>
           <div className="space-y-3">
             <Button
-              label={loading ? "Đang gửi..." : "Continue"}
+              label={loading ? "Đang xử lý..." : "Continue"}
               variant="pill"
+              color="blue"
+              size="lg"
               onClick={handleContinue}
               disabled={loading}
             />
+
             <LinkCustom href="/" label="Back " color="green" />
           </div>
         </div>
       </div>
+      {alertMessage && (
+        <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
+          {alertMessage}
+        </div>
+      )}
     </div>
   );
 }

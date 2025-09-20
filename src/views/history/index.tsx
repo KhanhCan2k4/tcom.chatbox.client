@@ -284,8 +284,8 @@ export default function HistoryView() {
       <div className="px-3 py-2 border-t dark:border-gray-300/20 border-gray-300 mt-auto">
         <button
           className={`profile w-full flex items-center justify-center rounded-xl py-2
-          transition-all duration-300 hover:bg-gray-200 dark:hover:bg-[#232323]
-          cursor-pointer ${isProfileModalOpen ? "bg-gray-300 dark:bg-[#232323]" : ""}`}
+          transition-all duration-300 hover:bg-white dark:hover:bg-[#232323]
+          cursor-pointer ${isProfileModalOpen ? "bg-white dark:bg-[#232323]" : ""}`}
           onClick={handleProfileClick}
         >
           {isHistoryOpen ? (
@@ -309,6 +309,7 @@ export default function HistoryView() {
           <MoreModal
             onClose={() => {
               setIsMoreOpen(false);
+              setSelectdChatAction(null);
               referenceEl.current = null;
             }}
             isOpen={isMoreOpen}

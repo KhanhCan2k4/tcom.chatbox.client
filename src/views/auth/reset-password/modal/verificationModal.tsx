@@ -19,6 +19,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
   const [apiError, setApiError] = useState("");
   const [resendSuccess, setResendSuccess] = useState("");
+  const [alertMessage, setAlertMessage] = useState("");
 
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -66,8 +67,14 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
       setLoading(true);
       setApiError("");
       const res = await AuthAPI.resetPassword(email, otp, newPassword);
-      onClose();
-      router.push("/login");
+
+      setAlertMessage("Đổi mật khẩu thành công!");
+
+      setTimeout(() => {
+        setAlertMessage("");
+        router.push("/login");
+        onClose();
+      }, 1500);
     } catch (error) {
       console.error("❌ Reset password failed:", error);
       setApiError("Reset password thất bại. Vui lòng kiểm tra lại OTP hoặc thử lại sau.");
@@ -95,9 +102,9 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-white dark:bg-neutral-900 z-50">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl  w-full  p-6  max-w-sm shadow-lg border-1">
-        <div className="flex justify-center mb-5">
-          <img src="/assets/message.png" alt="Message" className="w-24 h-24" />
+      <div className="bg-white dark:bg-gray-900 rounded-2xl  w-9/10  p-6  max-w-sm shadow-lg border-1">
+        <div className="flex justify-center mb-5 pt-10">
+          <img src="/assets/message.png" alt="Message" className="w-24 h-24 " />
         </div>
         <h2 className=" font-bold text-center text-xl  dark:text-white mb-5 ">Reset Password</h2>
 
@@ -136,7 +143,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
 
           {apiError && <p className="text-yellow-500 text-sm">{apiError}</p>}
 
-          <div className="flex flex-col gap-3 mt-5">
+          <div className="flex flex-col gap-3 mt-5 pb-10">
             <div className="flex gap-2 justify-end">
               <ButtonCustom
                 label={resending ? "Resending..." : "Resend "}
@@ -157,6 +164,11 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
           </div>
         </form>
       </div>
+      {alertMessage && (
+        <div className="fixed bottom-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
+          {alertMessage}
+        </div>
+      )}
     </div>
   );
 };

@@ -38,6 +38,8 @@ import { AddIcon, SearchIcon } from "./svgs";
 import { MdLockReset } from "react-icons/md";
 import { FiTrash2 } from "react-icons/fi";
 import { VscEye } from "react-icons/vsc";
+import { PiDotsThreeBold } from "react-icons/pi";
+import { GoTrash } from "react-icons/go";
 const Icons: any = {
   FcGoogle,
   FaGithub,
@@ -86,6 +88,8 @@ const Icons: any = {
   MdLockReset,
   FiTrash2,
   VscEye,
+  PiDotsThreeBold,
+  GoTrash,
 };
 
 export default Icons;

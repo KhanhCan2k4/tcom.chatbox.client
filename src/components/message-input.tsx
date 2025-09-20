@@ -47,6 +47,8 @@ export default function MessageInput({
 
       textbox.current.style.maxHeight = `${MAX_HEIGHT}px`;
       textbox.current.style.height = `${textbox.current.scrollHeight}px`;
+      textbox.current.style.overflowY =
+        textbox.current.scrollHeight > MAX_HEIGHT ? "auto" : "hidden";
 
       setIsMultiline(textbox.current.scrollHeight > lineHeight);
     }
@@ -88,16 +90,16 @@ export default function MessageInput({
 
       <button
         onClick={handleSend}
-        className={`rounded-full p-2 md:p-2.5 cursor-pointer ${
+        className={`rounded-full cursor-pointer ${isUserChat ? "py-2 md:py-2.5" : "p-2 md:p-2.5"} ${
           isUserChat
             ? ""
             : isLoadingTyping
-              ? "bg-[#ececec] dark:bg-[#424242]"
+              ? "bg-[#ececec] dark:bg-[#424242] "
               : "bg-black dark:bg-white"
         }`}
       >
         {isUserChat ? (
-          <Icons.IoSendSharp size={24} className="text-blue-500" />
+          <Icons.IoSendSharp size={20} className="text-blue-500" />
         ) : isLoadingTyping ? (
           <Icons.FaSquare className="dark:text-white text-black" />
         ) : (

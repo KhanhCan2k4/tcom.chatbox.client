@@ -19,6 +19,10 @@
     --foreground: #ededed;
   }
 }
+/* [data-theme='dark'] {
+  --background: #181818;
+  --foreground: #ededed;
+} */
 
 body {
   background: var(--background);
@@ -58,7 +62,7 @@ body {
     transform: scale(1) rotate(0deg);
   }
   100% {
-    transform: scale(1.1) rotate(180deg);
+    transform: scale(1.1) rotate(360deg);
   }
 }
 
