@@ -45,6 +45,7 @@ export default function MoreModal({
           }}
         />
         <MenuItem
+          type="danger"
           icon={<MdDelete />}
           name="Delete"
           onClick={() => {

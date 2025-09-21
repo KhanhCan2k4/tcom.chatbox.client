@@ -1,9 +1,11 @@
+import { ChatboxSseDataType, ChatboxSseEvent } from "@/constants/chatbox-sse";
 import { TOKEN } from "@/constants/token";
+import { TFetchChatBotCallbacks } from "@/constants/types";
 import URLS from "@/constants/urls";
 import { XClientId } from "@/constants/x-client-id";
 import { CustomError } from "@/utils/custom-error";
 import HttpStatusCode from "@/utils/http-status-code";
-import { parseSSEChunk } from "@/utils/util";
+import { createSSEReader } from "@/utils/sse-client";
 import axios from "axios";
 import Cookies from "js-cookie";
 
@@ -28,7 +30,6 @@ export async function ChatBotResponse(userMessage: string): Promise<string> {
     );
 
     const data = res.data;
-    console.log("response data:", data);
 
     const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "⚠️ Không có phản hồi";
 
@@ -41,10 +42,10 @@ export async function ChatBotResponse(userMessage: string): Promise<string> {
 
 export async function ChatBotAPIResponse(
   userMessage: string,
-  onData: ({ chatId, content }: { chatId: string | null; content: string }) => void,
-  chatId: string | null
+  chatId: string | null,
+  { onCreated, onDelta, onCompleted, onError }: TFetchChatBotCallbacks
 ) {
-  const url = `${URLS.CHATBOT.API_URL}?question=${encodeURIComponent(userMessage)}${chatId != null ? "&chatId=" + chatId : ""}`;
+  const url = `${URLS.CHATBOT.API_URL}`;
   try {
     if (userMessage.length > 300) {
       throw new CustomError("The message you submitted was too long,please edit it and resubmit.");
@@ -54,13 +55,19 @@ export async function ChatBotAPIResponse(
     if (token) {
       headers["Authorization"] = `Bearer ${token}`;
     }
+    const payload = {
+      question: userMessage,
+      chatId,
+    };
     const res = await fetch(`${url}`, {
-      method: "GET",
+      method: "POST",
       headers: {
+        Accept: "text/event-stream",
         "Content-Type": "application/json",
         "x-client-id": XClientId.APP,
         ...headers,
       },
+      body: JSON.stringify(payload),
     });
 
     if (!res.ok) {
@@ -72,21 +79,31 @@ export async function ChatBotAPIResponse(
     }
 
     const reader = res.body.getReader();
-    const decoder = new TextDecoder("utf-8");
 
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      const chunkStr = decoder.decode(value, { stream: true });
-      const events = parseSSEChunk(chunkStr);
-      for (const evt of events) {
-        if (evt.data && evt.event !== "error") {
-          onData(evt.data);
-        } else {
-          throw new CustomError(evt.data);
-        }
+    const sse = createSSEReader(reader, {
+      onopen: () => console.log("SSE opened"),
+      onerror: (err) => console.error("SSE error", err),
+      onclose: () => console.log("SSE closed"),
+    });
+
+    sse.addEventListener(ChatboxSseEvent.MESSAGE, (evt) => {
+      console.log(evt?.data);
+      const data = evt?.data;
+      if (!data) return;
+      if (data.type === ChatboxSseDataType.CREATED) {
+        onCreated?.(data?.chatId);
+      } else if (data.type === ChatboxSseDataType.COMPLETED) {
+        onCompleted?.(data);
+      } else if (data.type === ChatboxSseDataType.TITLE_GENERATE) {
+        //
       }
-    }
+    });
+
+    sse.addEventListener(ChatboxSseEvent.DELTA, (evt) => {
+      onDelta?.(evt?.data);
+    });
+
+    sse.start().catch(console.error);
   } catch (err) {
     let message = "Internal server error";
     let code = 500;

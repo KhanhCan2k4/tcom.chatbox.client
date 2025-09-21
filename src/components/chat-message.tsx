@@ -61,12 +61,12 @@ export default function ChatMessage({ role, label, isComplated, error }: TChatMe
 
           {/* content */}
 
-          <div className="w-full mt-2 group dark:text-white text-black">
+          <div className="w-full relative mt-2 group dark:text-white text-black">
             {/* success */}
             {!error ? (
               <>
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                  {!label ? "Just a sec ..." : label}
+                  {!label ? "Juc a sec..." : label}
                 </ReactMarkdown>
                 {/* toolbar */}
                 {isComplated && (

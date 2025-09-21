@@ -13,23 +13,20 @@ export function parseSSEChunk(chunk: string) {
     if (!block.trim()) continue;
 
     const lines = block.split("\n");
-    const evt: any = {};
+    const evt: { id?: string; data?: any; event?: string } = {};
 
     for (const line of lines) {
       if (line.startsWith("id:")) {
         evt.id = line.replace("id:", "").trim();
+      } else if (line.startsWith("event:")) {
+        evt.event = line.replace("event:", "").trim();
       } else if (line.startsWith("data:")) {
         const jsonStr = line.replace("data:", "").trim();
         try {
           evt.data = JSON.parse(jsonStr);
-          if (evt.data?.data) {
-            evt.data = JSON.parse(evt.data.data);
-          }
-        } catch (err) {
+        } catch {
           evt.data = jsonStr;
         }
-      } else if (line.startsWith("event:")) {
-        evt.event = line.replace("event:", "").trim();
       }
     }
 

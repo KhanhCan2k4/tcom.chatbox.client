@@ -9,7 +9,8 @@ import { IoIosLogOut } from "react-icons/io";
 import Cookies from "js-cookie";
 import { TOKEN } from "@/constants/token";
 import ModalCustom from "@/components/modal-custom";
-import SettingModal from "@/views/home/setting-modal";
+import { ModeTheme } from "@/constants/mode-themes";
+import { useTheme } from "next-themes";
 
 type TProfileModalProps = {
   onClose: () => void;
@@ -19,15 +20,13 @@ type TProfileModalProps = {
 
 export default function ProfileModal({ onClose, position, isOpen }: TProfileModalProps) {
   const router = useRouter();
-  const [isOpenSettingModal, setIsOpenSettingModal] = useState<boolean>(false);
-
+  const { theme, setTheme } = useTheme();
   const handleLogout = async () => {
     Cookies.remove(TOKEN.ACCESS);
     router.push(URLS.AUTH.LOGIN);
   };
-  const handleSetting = () => {
-    onClose();
-    setIsOpenSettingModal((prev) => !prev);
+  const handleTheme = (value: string) => {
+    setTheme(value);
   };
 
   return (
@@ -43,19 +42,36 @@ export default function ProfileModal({ onClose, position, isOpen }: TProfileModa
         top={position.y + 20}
       >
         <div className="px-2">
-          <div className="w-full px-0.5 bg-white border-gray-200 border-1 dark:border-none dark:bg-[#353535] rounded-2xl p-2 shadow-3xl">
+          <div className="w-full px-2 bg-white border-gray-200 border-1 dark:border-none dark:bg-[#353535] rounded-2xl p-2 shadow-3xl">
             <MenuItem
               icon={<Icons.MdLockReset />}
               name="Change Password"
               onClick={() => router.push(URLS.AUTH.CHANGE_PASSWORD)}
             />
-            <MenuItem icon={<Icons.IoSettingsSharp />} name="Setting" onClick={handleSetting} />
+            <MenuItem
+              icon={<Icons.IoSettingsSharp />}
+              name="Theme"
+              submenu={
+                <ul className=" p-2 dark:border-[#2b2b2b] border-1 border-gray-200 rounded-2xl shadow z-10 max-h-60 overflow-auto">
+                  {Object.values(ModeTheme).map((option, index) => (
+                    <li
+                      key={index}
+                      onClick={() => handleTheme(option)}
+                      className={`px-4 py-2 cursor-pointer hover:bg-gray-100 dark:hover:bg-[#2b2b2b] rounded-xl mb-1
+                         ${option === theme ? "bg-gray-200 dark:bg-[#2b2b2b] font-medium" : ""}
+                      `}
+                    >
+                      {option}
+                    </li>
+                  ))}
+                </ul>
+              }
+            />
             <MenuItem icon={<Icons.MdSupportAgent />} name="Support" />
-            <MenuItem icon={<IoIosLogOut />} onClick={handleLogout} name="Logout" />
+            <MenuItem type="danger" icon={<IoIosLogOut />} onClick={handleLogout} name="Logout" />
           </div>
         </div>
       </ModalCustom>
-      <SettingModal onClose={handleSetting} isOpen={isOpenSettingModal} />
     </>
   );
 }

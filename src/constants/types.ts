@@ -92,3 +92,10 @@ export type TDateRange = {
   startDate: string;
   endDate: string;
 };
+
+export type TFetchChatBotCallbacks = {
+  onCreated?: (chatId: string) => void;
+  onDelta?: (delta: { chatId: string | null; content: string }) => void;
+  onCompleted?: (final: { chatId: string | null; content: string }) => void;
+  onError?: (error: string) => void;
+};

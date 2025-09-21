@@ -19,9 +19,7 @@ export default function RequiredLoginModal({ isOpen }: IRequiredLoginModal) {
         <h2 className="text-3xl font-semibold text-white dark:text-gray-800 mb-4">
           Welcome to ask TCOM!
         </h2>
-        <p className="dark:text-gray-600 text-gray-200 mb-4">
-          Vui lòng đăng nhập để sử dụng dịch vụ.
-        </p>
+        <p className="dark:text-gray-600 text-gray-200 mb-4">Please login to use the service.</p>
         <Link
           href="/login"
           className="text-sm font-bold px-4 py-3 rounded-4xl dark:bg-black bg-white dark:text-white text-black block"

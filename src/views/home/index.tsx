@@ -9,13 +9,14 @@ import { useParams, useRouter } from "next/navigation";
 import MessageInput from "@/components/message-input";
 import { MessageAPI } from "@/apis/AMessage";
 import { ChatAPI } from "@/apis/Achat";
-import RequiredLoginModal from "./required-login-modal";
+import RequiredLoginModal from "./modals/required-login-modal";
 import { CustomError } from "@/utils/custom-error";
 import HttpStatusCode from "@/utils/http-status-code";
 import { useChatBoxHistory } from "@/providers/chatbox-history-provider";
 import { IChatHistoryItem } from "@/constants/interface";
 import ToastCustom from "@/components/toast-custom";
 import { useToast } from "@/providers/toast-provider";
+import { TFetchChatBotCallbacks } from "@/constants/types";
 
 interface IMessage {
   role: Role;
@@ -37,30 +38,34 @@ export default function HomeView() {
   const [isOpenLoginModal, setIsOpenLoginModal] = useState<boolean>(false);
   const { setHistoryList } = useChatBoxHistory();
   const { addToast } = useToast();
-
   const DURATION_CHAT_NOT_EXTITS = 3000;
   const TYPING_SPEED = 5;
   const fetchChatBotAPIResponse = async (
     userMessage: string,
-    onData?: ({ chatId, content }: { chatId: string | null; content: string }) => void,
-    onError?: (error: string) => void
+    callbacks: TFetchChatBotCallbacks
   ) => {
     setLoading(true);
     setIsLoadingTyping(true);
     try {
-      const response = await ChatBotAPIResponse(
-        userMessage,
-        (data) => {
-          if (onData) onData(data);
+      const response = await ChatBotAPIResponse(userMessage, chatId, {
+        onCreated: callbacks.onCreated,
+        onDelta: callbacks.onDelta,
+        onCompleted: (final) => {
+          callbacks.onCompleted?.(final);
         },
-        chatId
-      );
+        onError: (err) => {
+          setLoading(false);
+          setIsLoadingTyping(false);
+          callbacks.onError?.(err);
+        },
+      });
+
       return response;
     } catch (error) {
-      setIsLoadingTyping(false);
       setLoading(false);
+      setIsLoadingTyping(false);
       if (error instanceof CustomError) {
-        onError && onError(error.message);
+        callbacks.onError?.(error.message);
         if (error.code === HttpStatusCode.UNAUTHORIZED) {
           setIsOpenLoginModal(true);
         }
@@ -75,27 +80,23 @@ export default function HomeView() {
     setCurrentDisplayResponse("");
     setMessages((prev) => [...prev, { role: Role.Bot, content: "" }]);
     let chunksString = "";
-    await fetchChatBotAPIResponse(
-      value,
-      async ({ chatId, content }: { chatId: string | null; content: string }) => {
-        if (chatId) {
-          const newUrl = `/c/${chatId}`;
+    await fetchChatBotAPIResponse(value, {
+      onCreated: (newChatChatId) => {
+        if (!chatId && newChatChatId) {
+          const newUrl = `/c/${newChatChatId}`;
           router.push(newUrl);
           const newChatItem = {
-            id: chatId,
+            id: newChatChatId,
             title: value.slice(0, 50),
           } as IChatHistoryItem;
-
-          setHistoryList((prev) => {
-            const exists = prev.some((item) => item.id === chatId);
-            if (exists) return prev;
-            return [newChatItem, ...prev];
-          });
+          setHistoryList((prev) => [newChatItem, ...prev]);
         }
+      },
+      onDelta: ({ chatId, content }) => {
         chunksString += content;
-        if (content.length < 50) {
+        if (content.length < 100) {
           setQueueResponseMessage((prev) => [...prev, content]);
-        } else if (content.length < 200) {
+        } else if (content.length < 150) {
           const parts: string[] = [];
           for (let i = 0; i < content.length; i += 3) {
             parts.push(content.slice(i, i + 3));
@@ -104,19 +105,21 @@ export default function HomeView() {
         } else {
           setQueueResponseMessage((prev) => [...prev, ...content]);
         }
+      },
+      onCompleted: ({ chatId, content }) => {
         setMessages((prev) => {
           const newMessages = [...prev];
           const lastMsg = newMessages[newMessages.length - 1];
           if (lastMsg && lastMsg.role === Role.Bot) {
             newMessages[newMessages.length - 1] = {
               ...lastMsg,
-              content: lastMsg.content + content,
+              content: chunksString,
             };
           }
           return newMessages;
         });
       },
-      (error) => {
+      onError: (error) => {
         setMessages((prev) => {
           const newMessages = [...prev];
           const lastMsg = newMessages[newMessages.length - 1];
@@ -129,8 +132,8 @@ export default function HomeView() {
           }
           return newMessages;
         });
-      }
-    );
+      },
+    });
   };
 
   useEffect(() => {
