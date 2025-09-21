@@ -257,7 +257,7 @@ export default function HistoryView() {
                     key={item.id}
                     title={item.title || ""}
                     isSelected={cSelected === item.id}
-                    isActive={item.id === selectedChatAction}
+                    isActive={item.id === selectedChatAction || item.id == renamingId}
                     onClick={() => handleActive(index)}
                     onMore={(e: React.MouseEvent<HTMLButtonElement>) => handleMoreClick(e, index)}
                     isRenaming={renamingId === item.id}
@@ -306,6 +306,7 @@ export default function HistoryView() {
         <>
           <MoreModal
             onClose={() => {
+              setSelectdChatAction(null);
               setIsMoreOpen(false);
               referenceEl.current = null;
             }}
