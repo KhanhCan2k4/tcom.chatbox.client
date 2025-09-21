@@ -307,7 +307,6 @@ export default function HistoryView() {
           <MoreModal
             onClose={() => {
               setIsMoreOpen(false);
-              setSelectdChatAction(null);
               referenceEl.current = null;
             }}
             isOpen={isMoreOpen}
