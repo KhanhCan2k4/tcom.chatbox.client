@@ -82,7 +82,7 @@ export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
       open={isOpen}
       modalBackground="bg-transparent"
     >
-      <div className="w-full bg-gray-100 dark:bg-[#353535] rounded-2xl shadow-3xl border-gray-400 relative z-[1000] py-5">
+      <div className="w-ful bg-gray-500 dark:bg-[#353535] rounded-2xl shadow-3xl border-gray-400 relative z-[1000] py-5">
         {/* seach bar header*/}
         <div className="flex gap-2 items-center px-5 pb-5 border-b-1 border-gray-400 mb-3">
           <input
@@ -107,11 +107,16 @@ export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
                 <div
                   onClick={() => handleClickHistoryItem(item.id)}
                   key={index}
-                  className="px-3 py-2 dark:hover:bg-[#424242] flex items-center gap-3 rounded-xl cursor-pointer mb-2"
+                  className="px-3 py-2 dark:hover:bg-[#424242] flex items-center justify-start gap-3 rounded-xl cursor-pointer mb-2"
                 >
-                  <BiConversation size={20} />
-                  <div className="cursor-pointer ">
-                    <h5 className="text-[14px]">{HighlightText(item.title || "", searchText)}</h5>
+                  <div className="w-8 h-8">
+                    <BiConversation size={20} />
+                  </div>
+
+                  <div>
+                    <h5 className="text-[14px] break-all">
+                      {HighlightText(item.title || "", searchText)}
+                    </h5>
                     <span className="text-[10px] text-gray-300">
                       {date.isToday()
                         ? `Hôm nay lúc ${date.format("HH:mm")}`
