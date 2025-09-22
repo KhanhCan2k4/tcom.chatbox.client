@@ -8,7 +8,7 @@ import Icons from "@/constants/icons";
 import ButtonCustom from "@/components/button";
 import { ChatAPI } from "@/apis/AChat";
 import SIZE from "@/constants/size";
-import { use, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Chat } from "@/models/chat";
 import { useChat } from "@/providers/chat-provider";
 import { useSocket } from "@/providers/socket-provider";
@@ -247,8 +247,6 @@ export function MessageSidebarContainer() {
 
   // update chats list when there is a change in currentChat
   useEffect(() => {
-    console.log("Last: ", currentChat?.lastMessage);
-
     if (!currentChat?.lastMessage) return;
 
     setChats((prev) => {
@@ -280,9 +278,6 @@ export function MessageSidebarContainer() {
       return updated;
     });
   }, [currentChat]);
-
-  // update chats list when there is a new message
-  useEffect(() => {}, [urMessages]);
 
   // update tab title and manage status when user leaves/re-tabs chat
   useEffect(() => {
