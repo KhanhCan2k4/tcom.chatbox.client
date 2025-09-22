@@ -82,7 +82,7 @@ export type TMessageFilter = {
 export type TUserFilter = {
   page: number;
   size: number;
-  status: number;
+  isAdmin?: boolean;
   search?: string;
 };
 

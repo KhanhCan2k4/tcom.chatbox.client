@@ -7,7 +7,7 @@ const URLS = {
   CHATBOT: {
     API_KEY: process.env.NEXT_PUBLIC_GEMINI_API_KEY,
     BASE_URL: "https://generativelanguage.googleapis.com/v1beta/models",
-    API_URL: "http://localhost:4000/api/chat/conversation",
+    API_URL: "http://192.168.1.25:4000/api/chat/conversation",
   },
   MAIN: {
     HOME: "/",

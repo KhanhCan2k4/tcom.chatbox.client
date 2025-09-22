@@ -341,11 +341,21 @@ export function MessageSidebarContainer() {
           placeholder="Search chat..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 dark:border-gray-600
+          className="w-full pl-10 pr-9 py-2 rounded-full border border-gray-300 dark:border-gray-600
         bg-white dark:bg-gray-900 text-sm focus:ring-2 focus:ring-blue-500
         focus:border-blue-500 outline-none transition-all"
         />
         <Icons.SearchIcon className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 " />
+
+        {search && (
+          <button
+            type="button"
+            onClick={() => setSearch("")}
+            className="absolute right-6 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 cursor-pointer"
+          >
+            <Icons.IoIosClose className="w-5 h-5" />
+          </button>
+        )}
       </div>
 
       <div
@@ -385,8 +395,12 @@ export function MessageSidebarContainer() {
                     />
                   </div>
 
-                  <div className="flex-1 overflow-hidden">
-                    <div className="flex justify-between items-center">
+                  <div
+                    className={`flex-1 ${!chat.lastMessage ? "flex items-center" : ""} overflow-hidden`}
+                  >
+                    <div
+                      className={`flex justify-between items-center ${!chat.lastMessage ? "flex-1" : ""}`}
+                    >
                       <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100">
                         {chat.receiver?.fullname}
                       </span>
@@ -410,19 +424,21 @@ export function MessageSidebarContainer() {
                         </div>
                       </div>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <LastMessagePreview
-                        message={chat.lastMessage}
-                        currentUserId={userId!}
-                        isActive={isActive}
-                      />
-                      {chat.id !== currentChat?.id &&
-                        chat.lastMessage &&
-                        !chat.lastMessage?.isRead &&
-                        chat.lastMessage?.createdByUserId !== userId && (
-                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                        )}
-                    </div>
+                    {chat.lastMessage && (
+                      <div className="flex justify-between items-center">
+                        <LastMessagePreview
+                          message={chat.lastMessage}
+                          currentUserId={userId!}
+                          isActive={isActive}
+                        />
+                        {chat.id !== currentChat?.id &&
+                          chat.lastMessage &&
+                          !chat.lastMessage?.isRead &&
+                          chat.lastMessage?.createdByUserId !== userId && (
+                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                          )}
+                      </div>
+                    )}
                   </div>
                 </Link>
               );
