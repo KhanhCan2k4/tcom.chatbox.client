@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import HomeView from "@/views/home";
 
 export const metadata: Metadata = {
   title: "Home | Chabox",
@@ -7,5 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  return <HomeView />;
+  return <></>;
 }

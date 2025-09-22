@@ -1,134 +1,140 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
-import logo from "@assets/message.png";
-import HistoryItem from "@/components/history-item";
-import Icons from "@/constants/icons";
-import axios from "axios";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ChatAPI } from "@/apis/AChat";
 import { useRouter } from "next/navigation";
+import ModalCustom from "@/components/modal-custom";
+import { IChatHistoryItem } from "@/constants/interface";
+import { BiConversation } from "react-icons/bi";
+import { IoCloseOutline } from "react-icons/io5";
+import dayjs from "dayjs";
+import isToday from "dayjs/plugin/isToday";
+import { HighlightText } from "@/components/highlight-text";
+import HistorySearchListSkeleton from "../skeletons/history-search-skeleton-list";
 
+dayjs.extend(isToday);
 type TSearchModalProps = {
   onClose: () => void;
+  isOpen: boolean;
 };
 
-export default function SearchModal({ onClose }: TSearchModalProps) {
-  const modalRef = useRef<HTMLDivElement>(null);
+export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
   const [searchText, setSearchText] = useState("");
-  const [historyList, setHistoryList] = useState<any[]>([]);
+  const [historyList, setHistoryList] = useState<IChatHistoryItem[]>([]);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
-  const size = 6;
   const debounceTimer = useRef<NodeJS.Timeout | null>(null);
   const router = useRouter();
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
-        onClose();
+  const FETCH_HISTORY_SIZE = 5;
+
+  const fetchHistory = useCallback(
+    async (reset = false) => {
+      try {
+        const items = await ChatAPI.search(reset ? 1 : page, searchText, FETCH_HISTORY_SIZE, 0);
+        setHistoryList((prev) => (reset ? items : [...prev, ...items]));
+        setHasMore(items.length > 0);
+        setIsLoading(false);
+      } catch (error) {
+        console.log("Fetch history error", error);
+        setIsLoading(false);
       }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [onClose]);
-  const fetchHistory = async (pageNum: number, searchKeyword: string) => {
-    if (!hasMore && pageNum !== 1) return;
-    setIsLoading(true);
-    try {
-      const items = await ChatAPI.search(pageNum, searchKeyword, size, 0);
-      if (pageNum === 1) {
-        setHistoryList(items);
-      } else {
-        setHistoryList((prev) => [...prev, ...items]);
-      }
-      setHasMore(items.length >= size);
-    } catch (err) {
-      console.error("❌ Fetch history failed:", err);
-    } finally {
-      setIsLoading(false);
-    }
+    },
+    [page, searchText]
+  );
+
+  const handleClickHistoryItem = async (id: string) => {
+    onClose();
+    router.push(`/c/${id}`);
   };
-
-  useEffect(() => {
-    if (debounceTimer.current) clearTimeout(debounceTimer.current);
-
-    debounceTimer.current = setTimeout(() => {
-      setPage(1);
-      fetchHistory(1, searchText);
-    }, 500);
-    return () => {
-      if (debounceTimer.current) clearTimeout(debounceTimer.current);
-    };
-  }, [searchText]);
 
   const handleScroll = (e: React.UIEvent<HTMLDivElement>) => {
     const target = e.currentTarget;
     if (hasMore && target.scrollTop + target.clientHeight >= target.scrollHeight - 5) {
-      const nextPage = page + 1;
-      setPage(nextPage);
-      fetchHistory(nextPage, searchText);
+      setPage((prev) => prev + 1);
     }
   };
+
+  useEffect(() => {
+    if (page > 1) fetchHistory();
+  }, [page]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setIsLoading(true);
+    setHistoryList([]);
+    if (debounceTimer.current) clearTimeout(debounceTimer.current);
+    debounceTimer.current = setTimeout(() => {
+      setPage(1);
+      fetchHistory(true);
+    }, 500);
+
+    return () => {
+      if (debounceTimer.current) clearTimeout(debounceTimer.current);
+    };
+  }, [searchText, isOpen]);
+
   return (
-    <div
-      ref={modalRef}
-      className="fixed left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2
-                 bg-gray-100 border border-gray-200 shadow-lg
-                 rounded-lg w-1/2 p-4 z-50"
+    <ModalCustom
+      size="2xl"
+      title=""
+      backgroundOverlay=""
+      onClose={onClose}
+      open={isOpen}
+      modalBackground="bg-transparent"
     >
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="font-bold ">Search Conversation</h2>
-        <button onClick={onClose} className=" text-2xl">
-          <Icons.IoIosCloseCircle />
-        </button>
-      </div>
-      <div className="relative w-full mb-2">
-        <input
-          type="text"
-          placeholder="Search..."
-          value={searchText}
-          onChange={(e) => setSearchText(e.target.value)}
-          className="w-full p-2 pr-12 border rounded-md border-gray-200
-                       bg-white "
-        />
-        <button className="absolute right-1 top-1/2 -translate-y-1/2  text-xl p-1">
-          <Icons.IoSearchSharp />
-        </button>
-      </div>
-      <div className="result space-y-1  overflow-y-auto max-h-60" onScroll={handleScroll}>
-        {historyList.length === 0 && !isLoading ? (
-          <div className="noResult flex flex-col items-center justify-center">
-            <label className="mb-2 mt-12  font-medium">No result</label>
-            <div className="flex items-center justify-center h-20 w-20">
-              <Image src={logo} alt="logo" className="rounded-full object-contain" />
-            </div>
+      <div className="w-ful bg-gray-500 dark:bg-[#353535] rounded-2xl shadow-3xl border-gray-400 relative z-[1000] py-5">
+        {/* seach bar header*/}
+        <div className="flex gap-2 items-center px-5 pb-5 border-b-1 border-gray-400 mb-3">
+          <input
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            placeholder="Search chats..."
+            className="outline-0 w-full"
+          />
+          <button
+            onClick={onClose}
+            className="w-6 h-6 cursor-pointer rounded-full flex items-center justify-center dark:hover:bg-[#424242]"
+          >
+            <IoCloseOutline size={20} />
+          </button>
+        </div>
+
+        <div className="px-2 h-60 overflow-y-auto" onScroll={handleScroll}>
+          <div className="flex flex-col">
+            {historyList.map((item, index) => {
+              const date = dayjs(item.createdAt);
+              return (
+                <div
+                  onClick={() => handleClickHistoryItem(item.id)}
+                  key={index}
+                  className="px-3 py-2 dark:hover:bg-[#424242] flex items-center justify-start gap-3 rounded-xl cursor-pointer mb-2"
+                >
+                  <div className="w-8 h-8">
+                    <BiConversation size={20} />
+                  </div>
+
+                  <div>
+                    <h5 className="text-[14px] break-all">
+                      {HighlightText(item.title || "", searchText)}
+                    </h5>
+                    <span className="text-[10px] text-gray-300">
+                      {date.isToday()
+                        ? `Hôm nay lúc ${date.format("HH:mm")}`
+                        : date.format("DD/MM/YYYY HH:mm")}{" "}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        ) : (
-          <>
-            {historyList.map((item, index) => (
-              <HistoryItem
-                key={item.id || index}
-                title={item.title || `Chat ${index + 1}`}
-                isSelected={false}
-                onClick={() => {
-                  router.push(`/c/${item.id}`);
-                  window.dispatchEvent(
-                    new CustomEvent("chat-selected", { detail: { chatId: item.id } })
-                  );
-                  onClose();
-                }}
-              />
-            ))}
-            {isLoading && hasMore && (
-              <div className="flex justify-center items-center gap-2 py-2">
-                <div className="w-2 h-2 rounded-full bg-red-500 animate-bounce"></div>
-                <div className="w-2 h-2 rounded-full bg-yellow-500 animate-bounce [animation-delay:-.3s]"></div>
-                <div className="w-2 h-2 rounded-full bg-blue-500 animate-bounce [animation-delay:-.5s]"></div>
-              </div>
-            )}
-          </>
-        )}
+          {isLoading && <HistorySearchListSkeleton />}
+          {!hasMore && (
+            <p className="text-[14px] text-gray-400 text-center">
+              {page === 1 && historyList.length === 0 ? "not found" : "out of data"}
+            </p>
+          )}
+        </div>
       </div>
-    </div>
+    </ModalCustom>
   );
 }
