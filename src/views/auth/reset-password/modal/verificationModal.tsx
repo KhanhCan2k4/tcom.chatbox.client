@@ -19,7 +19,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
   const [apiError, setApiError] = useState("");
   const [resendSuccess, setResendSuccess] = useState("");
-    const [alertMessage, setAlertMessage] = useState("");
+  const [alertMessage, setAlertMessage] = useState("");
 
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -67,15 +67,14 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
       setLoading(true);
       setApiError("");
       const res = await AuthAPI.resetPassword(email, otp, newPassword);
-    
-     
-        setAlertMessage("Đổi mật khẩu thành công!");
 
-        setTimeout(() => {
-          setAlertMessage("");
-          router.push("/login");
-            onClose();
-        }, 1500);
+      setAlertMessage("Đổi mật khẩu thành công!");
+
+      setTimeout(() => {
+        setAlertMessage("");
+        router.push("/login");
+        onClose();
+      }, 1500);
     } catch (error) {
       console.error("❌ Reset password failed:", error);
       setApiError("Reset password thất bại. Vui lòng kiểm tra lại OTP hoặc thử lại sau.");

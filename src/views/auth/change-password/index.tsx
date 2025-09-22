@@ -53,7 +53,7 @@ function ChangePasswordContainer() {
           <img src="/assets/message.png" alt="Message" className="w-22 h-22" />
         </div>
         <div className="max-w-sm mx-auto space-y-6 ">
-            <h1 className="text-xl m-0 font-semibold text-center dark:text-white">Change password</h1>
+          <h1 className="text-xl m-0 font-semibold text-center dark:text-white">Change password</h1>
 
           <div className="space-y-6 ">
             <Input

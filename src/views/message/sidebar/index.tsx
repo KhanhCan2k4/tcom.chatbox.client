@@ -6,7 +6,7 @@ import Image from "next/image";
 import { cn, getFirstAndLast } from "@/utils/util";
 import Icons from "@/constants/icons";
 import ButtonCustom from "@/components/button";
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import SIZE from "@/constants/size";
 import { use, useEffect, useRef, useState } from "react";
 import { Chat } from "@/models/chat";
@@ -162,6 +162,7 @@ export function MessageSidebarContainer() {
     if (!messages || messages.length === 0) return chats;
 
     const latestMessage = messages[0];
+    console.log("latestMessage: ", latestMessage);
 
     const updatedChats = chats.map((chat) =>
       chat.id === chatId ? { ...chat, lastMessage: latestMessage } : chat
@@ -246,6 +247,8 @@ export function MessageSidebarContainer() {
 
   // update chats list when there is a change in currentChat
   useEffect(() => {
+    console.log("Last: ", currentChat?.lastMessage);
+
     if (!currentChat?.lastMessage) return;
 
     setChats((prev) => {

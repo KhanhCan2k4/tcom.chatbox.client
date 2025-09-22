@@ -63,11 +63,10 @@ export default function PostContainer({
         </div>
       )}
       <div
-        className={`flex min-w-fit pb-1 items-end group ${
-          isMe ? "justify-end" : "justify-start"
-        } ${postId}`}
+        className={`flex min-w-fit pb-1 items-end group ${isMe ? "justify-end" : "justify-start"}`}
       >
         <div
+          id={postId}
           className={`flex items-center ${isEditing ? "w-[80%]" : ""} ${!isMe ? "max-w-[90%]" : ""}`}
         >
           {isMe && !isEditing && !deletedAt && (
@@ -105,6 +104,10 @@ export default function PostContainer({
             }
             break-words break-all whitespace-pre-wrap
         `}
+              style={{
+                wordBreak: "normal",
+                overflowWrap: "anywhere",
+              }}
             >
               {deletedAt ? (
                 <span

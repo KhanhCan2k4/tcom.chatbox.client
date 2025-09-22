@@ -10,7 +10,7 @@ import { Role } from "@/constants/enum";
 import { useParams, useRouter } from "next/navigation";
 import MessageInput from "@/components/message-input";
 import { MessageAPI } from "@/apis/AMessage";
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 
 let isCreatingChat = false;
 export default function HomeView() {
@@ -176,15 +176,14 @@ export default function HomeView() {
           );
         }
       } catch (error) {
-        
-          setAlertMessage("Đã xảy ra lỗi khi tải tin nhắn.");
+        setAlertMessage("Đã xảy ra lỗi khi tải tin nhắn.");
 
         // 3 giây sau tự động ẩn alert và chuyển trang
         setTimeout(() => {
           setAlertMessage("");
           router.push("/");
         }, 2000);
-         
+
         console.error("❌ Error fetching messages:", error);
       }
     };
@@ -227,16 +226,13 @@ export default function HomeView() {
         </div>
       </div>
       <div>
-     
-
-      {/* Custom Alert màu xanh ở góc dưới phải */}
-      {alertMessage && (
-        <div className="fixed bottom-5 right-5 bg-red-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
-          {alertMessage}
-        </div>
-      )}
+        {/* Custom Alert màu xanh ở góc dưới phải */}
+        {alertMessage && (
+          <div className="fixed bottom-5 right-5 bg-red-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
+            {alertMessage}
+          </div>
+        )}
+      </div>
     </div>
-    </div>
-    
   );
 }

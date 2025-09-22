@@ -1,4 +1,4 @@
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import UserApi from "@/apis/AUser";
 import ModalCustom from "@/components/modal-custom";
 import { IModal } from "@/constants/interface";

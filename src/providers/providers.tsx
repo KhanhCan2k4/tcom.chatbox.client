@@ -6,6 +6,7 @@ import AppProvider from "./app-provider";
 import { ChatProvider } from "./chat-provider";
 import { UserProvider } from "./user-provider";
 import { MessageProvider } from "./unread-messages";
+import MessagesProvider from "./messages-provider";
 
 const combineProviders = (...providers: React.ComponentType<{ children: ReactNode }>[]) =>
   providers.reduce(
@@ -23,6 +24,7 @@ const CustomProviders = combineProviders(
   SocketProvider,
   MessageProvider,
   ChatProvider,
+  MessagesProvider,
   AppProvider
 );
 

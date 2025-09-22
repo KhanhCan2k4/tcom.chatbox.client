@@ -5,7 +5,7 @@ import logo from "@assets/message.png";
 import HistoryItem from "@/components/history-item";
 import Icons from "@/constants/icons";
 import axios from "axios";
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import { useRouter } from "next/navigation";
 
 type TSearchModalProps = {
@@ -95,10 +95,7 @@ export default function SearchModal({ onClose }: TSearchModalProps) {
           <Icons.IoSearchSharp />
         </button>
       </div>
-      <div
-        className="result space-y-1  overflow-y-auto max-h-60"
-        onScroll={handleScroll}
-      >
+      <div className="result space-y-1  overflow-y-auto max-h-60" onScroll={handleScroll}>
         {historyList.length === 0 && !isLoading ? (
           <div className="noResult flex flex-col items-center justify-center">
             <label className="mb-2 mt-12  font-medium">No result</label>
