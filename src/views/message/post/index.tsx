@@ -25,8 +25,6 @@ export default function PostContainer({
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
 
   const handleDeleteMessage = (messageId: string) => {
-    console.log("RETRIEVE_MESSAGE", messageId);
-
     socket.emit(SOCKET_EVENTS.RETRIEVE_MESSAGE, {
       messageId: messageId,
       chatId: chatId,
@@ -35,7 +33,6 @@ export default function PostContainer({
   };
 
   const handleEditMessage = (messageId: string, content: string) => {
-    console.log("EDIT_MESSAGE", messageId);
     socket.emit(SOCKET_EVENTS.EDIT_MESSAGE, {
       query: {
         id: messageId,
@@ -66,7 +63,6 @@ export default function PostContainer({
         className={`flex min-w-fit pb-1 items-end group ${isMe ? "justify-end" : "justify-start"}`}
       >
         <div
-          id={postId}
           className={`flex items-center ${isEditing ? "w-[80%]" : ""} ${!isMe ? "max-w-[90%]" : ""}`}
         >
           {isMe && !isEditing && !deletedAt && (
@@ -95,8 +91,9 @@ export default function PostContainer({
             />
           ) : (
             <div
+              id={postId}
               onClick={handleSelectMessage}
-              className={`relative rounded-lg border px-4 py-1
+              className={`relative rounded-[18px] border px-4 py-1 
             ${
               isMe
                 ? "bg-blue-500 text-white border-blue-400 dark:bg-blue-600 dark:border-blue-500"
