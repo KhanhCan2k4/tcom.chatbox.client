@@ -5,7 +5,6 @@ import { AuthAPI } from "@/apis/AAuth";
 import { useRouter } from "next/navigation";
 import appText from "@/constants/appText.json";
 
-
 interface IVerificationModalProps {
   show: boolean;
   email: string;
