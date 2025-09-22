@@ -6,7 +6,7 @@ import React, { useState } from "react";
 import { AuthAPI } from "@/apis/AAuth";
 import Input from "@/components/input-custom";
 import { useRouter } from "next/navigation";
-import { CHANGE_PASSWORD_SCREEN } from "@/constants/text";
+import appText from "@/constants/appText.json";
 
 function ChangePasswordContainer() {
   const [oldPassword, setOldPassword] = useState("");
@@ -19,11 +19,11 @@ function ChangePasswordContainer() {
 
   const handleContinue = async () => {
     if (!oldPassword || !newPassword || !confirmPassword) {
-      setError(CHANGE_PASSWORD_SCREEN.Please_enter_all_information);
+      setError(appText.CHANGE_PASSWORD_SCREEN.Please_enter_all_information);
       return;
     }
     if (newPassword !== confirmPassword) {
-      setError(CHANGE_PASSWORD_SCREEN.Passwords_do_not_match);
+      setError(appText.CHANGE_PASSWORD_SCREEN.Passwords_do_not_match);
       return;
     }
 
@@ -32,7 +32,7 @@ function ChangePasswordContainer() {
       setLoading(true);
       await AuthAPI.changePassword(oldPassword, newPassword);
 
-      setAlertMessage(CHANGE_PASSWORD_SCREEN.Change_password_success);
+      setAlertMessage(appText.CHANGE_PASSWORD_SCREEN.Change_password_success);
 
       setTimeout(() => {
         setAlertMessage("");
@@ -40,7 +40,7 @@ function ChangePasswordContainer() {
       }, 1500);
     } catch (error) {
       console.error("❌ Change password failed:", error);
-      setError(CHANGE_PASSWORD_SCREEN.Change_password_failed);
+      setError(appText.CHANGE_PASSWORD_SCREEN.Change_password_failed);
     } finally {
       setLoading(false);
     }
@@ -54,12 +54,12 @@ function ChangePasswordContainer() {
         </div>
         <div className=" mx-auto space-y-6 ">
           <h1 className="text-xl m-0 font-semibold text-center dark:text-white ">
-            {CHANGE_PASSWORD_SCREEN.tittel}
+            {appText.CHANGE_PASSWORD_SCREEN.tittel}
           </h1>
           <div className="space-y-6 ">
             <Input
               type="password"
-              label={CHANGE_PASSWORD_SCREEN.Old_password}
+              label={appText.CHANGE_PASSWORD_SCREEN.Old_password}
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
@@ -68,7 +68,7 @@ function ChangePasswordContainer() {
             />
             <Input
               type="password"
-              label={CHANGE_PASSWORD_SCREEN.New_password}
+              label={appText.CHANGE_PASSWORD_SCREEN.New_password}
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
@@ -77,7 +77,7 @@ function ChangePasswordContainer() {
             />
             <Input
               type="password"
-              label={CHANGE_PASSWORD_SCREEN.Confirm_new_password}
+              label={appText.CHANGE_PASSWORD_SCREEN.Confirm_new_password}
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}

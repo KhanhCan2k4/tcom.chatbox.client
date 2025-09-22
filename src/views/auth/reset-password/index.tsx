@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import VerificationModal from "./modal/verificationModal";
 import { AuthAPI } from "@/apis/AAuth";
 import Input from "@/components/input-custom";
-import { RESET_PASSWORD_SCREEN } from "@/constants/text";
+import appText from "@/constants/appText.json";
 
 function ResetPasswordContainer() {
   const [email, setEmail] = useState("");
@@ -15,7 +15,7 @@ function ResetPasswordContainer() {
   const [alertMessage, setAlertMessage] = useState("");
   const handleContinue = async () => {
     if (!email) {
-      setError("⚠️ Vui lòng nhập email!");
+      setError(appText.RESET_PASSWORD_SCREEN.Please_enter_email);
       return;
     }
     setError("");
@@ -23,14 +23,14 @@ function ResetPasswordContainer() {
       setLoading(true);
       await AuthAPI.sendOTP(email);
 
-      setAlertMessage(RESET_PASSWORD_SCREEN.Otp_sent_success);
+      setAlertMessage(appText.RESET_PASSWORD_SCREEN.Otp_sent_success);
       setTimeout(() => {
         setAlertMessage("");
         setShowVerificationModal(true);
       }, 1500);
     } catch (error) {
       console.error("❌ Gửi OTP thất bại:", error);
-      setError(RESET_PASSWORD_SCREEN.Otp_send_failed);
+      setError(appText.RESET_PASSWORD_SCREEN.Otp_send_failed);
     } finally {
       setLoading(false);
     }
@@ -43,14 +43,16 @@ function ResetPasswordContainer() {
           <img src="/assets/message.png" alt="Message" className="w-20 h-20" />
         </div>
         <div className="max-w-sm mx-auto space-y-6 ">
-          <h1 className="text-xl m-0 font-semibold text-center dark:text-white">{RESET_PASSWORD_SCREEN.tittel}</h1>
+          <h1 className="text-xl m-0 font-semibold text-center dark:text-white">
+            {appText.RESET_PASSWORD_SCREEN.tittel}
+          </h1>
           <p className="text-gray-600 dark:text-gray-300 text-center">
-           {RESET_PASSWORD_SCREEN.Enter_email_to_get_otp}
+            {appText.RESET_PASSWORD_SCREEN.Enter_email_to_get_otp}
           </p>
           <div className="space-y-2">
             <Input
               type="text"
-              label={RESET_PASSWORD_SCREEN.Input_your_email}
+              label={appText.RESET_PASSWORD_SCREEN.Input_your_email}
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
@@ -68,7 +70,7 @@ function ResetPasswordContainer() {
               onClick={handleContinue}
               disabled={loading}
             />
-            <LinkCustom href="/login" label="Back to login" color="green" />
+            <LinkCustom href="/login" label={appText.RESET_PASSWORD_SCREEN.Back_to_login} color="green" />
           </div>
           <VerificationModal
             show={showVerificationModal}
