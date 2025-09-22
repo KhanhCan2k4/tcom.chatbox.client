@@ -163,7 +163,7 @@ export default function HomeView() {
         const items = res?.data?.data || [];
         console.log("📩 Messages from API:", items);
         if (items.length > 0) {
-          setMessages(items.map((item) => ({ role: item.role, content: item.content })));
+          setMessages(items.map((item: { role: any; content: any; }) => ({ role: item.role, content: item.content })));
         } else {
           const data = await msgDAO.findAll();
           setMessages(

@@ -77,7 +77,6 @@ export default function HistoryView() {
     if (!userId) return;
     fetchHistory(1, true);
   }, [userId]);
-  console.log("day laf user", user);
   const fetchHistory = async (page: number, reset = false) => {
     try {
       setIsLoading(true);
@@ -117,7 +116,6 @@ export default function HistoryView() {
   const handleActive = (index: number) => {
     const chatId = historyList[index].id;
     setActiveIndex(index);
-    // setSelectedHistoryId(chatId);
     router.push(`/c/${chatId}`);
   };
   const handleMoreClick = (event: React.MouseEvent<HTMLButtonElement>, index: number) => {

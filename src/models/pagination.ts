@@ -14,6 +14,7 @@ export interface CursorInfo {
   last: string;
 }
 export interface CursorPagination<T = any> {
+  data: never[];
   messages: T[];
   cursors: CursorInfo;
 }
