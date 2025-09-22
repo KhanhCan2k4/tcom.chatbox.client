@@ -15,6 +15,8 @@ export type TButton = {
 export type TChatMessageProps = {
   role: Role;
   label: string;
+  isComplated: boolean;
+  error?: string;
 };
 
 export type TPost = {
@@ -47,7 +49,7 @@ export type TChat = {
 export type TMessage = {
   id: string;
   content: string;
-  creator_id: string;
+  creator_id?: string;
   status?: number;
   created_at?: string;
 };
@@ -89,4 +91,11 @@ export type TRangeOption = "today" | "7d" | "30d" | "custom" | "clear";
 export type TDateRange = {
   startDate: string;
   endDate: string;
+};
+
+export type TFetchChatBotCallbacks = {
+  onCreated?: (chatId: string) => void;
+  onDelta?: (delta: { chatId: string | null; content: string }) => void;
+  onCompleted?: (final: { chatId: string | null; content: string }) => void;
+  onError?: (error: string) => void;
 };

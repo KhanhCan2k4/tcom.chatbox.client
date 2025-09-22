@@ -5,6 +5,7 @@ import { Chat, CreateChatDTO } from "@/models/chat";
 
 import { PaginatedResponse } from "@/models/pagination";
 import { buildQuery } from "@/utils/build-query";
+import { CustomError } from "@/utils/custom-error";
 
 export const ChatAPI = {
   async getChats(filters: TChatFilter) {
@@ -78,11 +79,14 @@ export const ChatAPI = {
     try {
       const res = await api.get<ApiResponse<Chat>>(`/chat/${chatId}`);
       if (res.data.statusCode !== 200) {
-        console.error("Error fetching chats:", res.data.message);
+        throw new CustomError(res.data.message.toString(), res.data.statusCode);
       }
       return res.data;
     } catch (error) {
-      throw new Error("Failed to fetch data");
+      if (error instanceof CustomError) {
+        throw new CustomError(error.message, error.code);
+      }
+      throw new CustomError("Error call api");
     }
   },
   async creatNewChat(newChat: CreateChatDTO) {

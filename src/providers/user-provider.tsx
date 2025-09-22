@@ -9,31 +9,39 @@ import { createContext, ReactNode, useContext, useEffect, useState } from "react
 interface UserContextType {
   user: UserDTO | null;
   setUser: (user: UserDTO | null) => void;
+  setLoading: (loading: boolean) => void;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export function UserProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserDTO | null>(null);
+  const [loading, setLoading] = useState(true);
   const fetchUser = async () => {
     try {
       const res = await LoginAPI.getMe();
       setUser(res.data);
     } catch (err) {
-      console.error("getMe failed:", err);
       setUser(null);
+    } finally {
+      setLoading(false);
     }
   };
 
   useEffect(() => {
     const token = Cookies.get(TOKEN.ACCESS);
-    if (!token) return;
-    if (token) {
-      fetchUser();
+    if (!token) {
+      setLoading(false);
+      return;
     }
+    fetchUser();
   }, []);
 
-  return <UserContext.Provider value={{ user, setUser }}>{children}</UserContext.Provider>;
+  if (loading) return null;
+
+  return (
+    <UserContext.Provider value={{ user, setUser, setLoading }}>{children}</UserContext.Provider>
+  );
 }
 
 export function useUser() {

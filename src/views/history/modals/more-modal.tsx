@@ -1,147 +1,58 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import { useFloating, offset, flip, shift, autoUpdate } from "@floating-ui/react";
+import ModalCustom from "@/components/modal-custom";
+import MenuItem from "@/components/menu-item";
+import { MdDelete, MdModeEditOutline } from "react-icons/md";
 
 type TProps = {
-  referenceEl: HTMLElement | null;
-  rootElement?: HTMLElement | null;
   historyId: string;
   onClose: () => void;
   onRename: (id: string) => void;
   onDelete: (id: string) => Promise<void>;
+  x: number;
+  y: number;
+  isOpen: boolean;
 };
-const menuItems = [
-  { key: "rename", label: "Rename" },
-  { key: "delete", label: "Delete" },
-];
 export default function MoreModal({
-  referenceEl,
-  rootElement = null,
   historyId,
   onClose,
   onRename,
   onDelete,
+  isOpen,
+  x,
+  y,
 }: TProps) {
-  const floatingRef = useRef<HTMLDivElement | null>(null);
-  const { x, y, strategy, refs } = useFloating({
-    placement: "right-start",
-    middleware: [offset(8), flip(), shift()],
-    whileElementsMounted: autoUpdate,
-  });
-
-  const [showConfirm, setShowConfirm] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    if (referenceEl) refs.setReference(referenceEl);
-  }, [referenceEl, refs]);
-
-  useEffect(() => {
-    if (floatingRef.current) refs.setFloating(floatingRef.current);
-  }, [refs]);
-  useEffect(() => {
-    if (!referenceEl) return;
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const ent = entries[0];
-        if (!ent.isIntersecting) {
-          if (!showConfirm) onClose();
-        }
-      },
-      { root: rootElement ?? null, threshold: 0 }
-    );
-    obs.observe(referenceEl);
-    return () => obs.disconnect();
-  }, [referenceEl, rootElement, onClose, showConfirm]);
-  useEffect(() => {
-    const handler = (ev: PointerEvent) => {
-      const target = ev.target as Node | null;
-      if (!target) return;
-      if (floatingRef.current?.contains(target)) return;
-      if (referenceEl && referenceEl.contains(target)) return;
-      onClose();
-    };
-    document.addEventListener("pointerdown", handler);
-    return () => document.removeEventListener("pointerdown", handler);
-  }, [referenceEl, onClose]);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (showConfirm) setShowConfirm(false);
-        else onClose();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose, showConfirm]);
-
-  if (!referenceEl) return null;
-
   return (
-    <div
-      ref={floatingRef}
-      style={{
-        position: strategy,
-        left: x ?? 0,
-        top: y ?? 0,
-        minWidth: 160,
-      }}
-      className="z-[100] bg-gray-200  shadow-lg rounded-xl py-2"
-      role="menu"
-      aria-orientation="vertical"
+    <ModalCustom
+      width={140}
+      modalBackground="bg-transparent"
+      backgroundOverlay=""
+      left={x}
+      top={y > 500 ? y - 130 : y}
+      padding={0}
+      title=""
+      onClose={onClose}
+      open={isOpen}
     >
-      {!showConfirm ? (
-        menuItems.map((item) => (
-          <button
-            key={item.key}
-            role="menuitem"
-            className="flex rounded-xl  items-center gap-3 w-full px-4 py-2 text-left hover:bg-gray-300 transition"
-            onClick={() => {
-              if (item.key === "rename") {
-                onRename(historyId);
-                onClose();
-              } else if (item.key === "delete") {
-                setShowConfirm(true);
-              } else {
-                onClose();
-              }
-            }}
-          >
-            <span>{item.label}</span>
-          </button>
-        ))
-      ) : (
-        <div className="px-4 py-2">
-          <p className="text-sm mb-3">Bạn có chắc chắn muốn xoá?</p>
-          <div className="flex justify-end gap-2">
-            <button
-              className="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300"
-              onClick={() => setShowConfirm(false)}
-              disabled={isDeleting}
-            >
-              Huỷ
-            </button>
-            <button
-              className="px-3 py-1 rounded bg-gray-200 hover:bg-red-400"
-              onClick={async () => {
-                if (isDeleting) return;
-                setIsDeleting(true);
-                try {
-                  await onDelete(historyId);
-                  setIsDeleting(false);
-                  setShowConfirm(false);
-                  onClose();
-                } catch (err) {
-                  console.error("Delete failed inside MoreModal:", err);
-                  setIsDeleting(false);
-                }
-              }}
-            >
-              {isDeleting ? "Deleting..." : "Xoá"}
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+      <div className="w-full px-3 bg-white border-1 border-gray-200 dark:border-[#2b2b2b] dark:bg-[#353535] rounded-xl p-2 shadow-3xl">
+        <MenuItem
+          icon={<MdModeEditOutline />}
+          name="Rename"
+          onClick={() => {
+            onRename(historyId);
+            onClose();
+          }}
+        />
+        <MenuItem
+          type="danger"
+          icon={<MdDelete />}
+          name="Delete"
+          onClick={() => {
+            onDelete(historyId);
+          }}
+        />
+      </div>
+    </ModalCustom>
   );
 }

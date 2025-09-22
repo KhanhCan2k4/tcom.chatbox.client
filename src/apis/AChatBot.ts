@@ -1,8 +1,13 @@
+import { ChatboxSseDataType, ChatboxSseEvent } from "@/constants/chatbox-sse";
+import { TOKEN } from "@/constants/token";
+import { TFetchChatBotCallbacks } from "@/constants/types";
 import URLS from "@/constants/urls";
 import { XClientId } from "@/constants/x-client-id";
-import api from "@/lib/api";
-import { parseSSEChunk } from "@/utils/util";
+import { CustomError } from "@/utils/custom-error";
+import HttpStatusCode from "@/utils/http-status-code";
+import { createSSEReader } from "@/utils/sse-client";
 import axios from "axios";
+import Cookies from "js-cookie";
 
 export async function ChatBotResponse(userMessage: string): Promise<string> {
   try {
@@ -25,7 +30,6 @@ export async function ChatBotResponse(userMessage: string): Promise<string> {
     );
 
     const data = res.data;
-    console.log("response data:", data);
 
     const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "⚠️ Không có phản hồi";
 
@@ -36,37 +40,81 @@ export async function ChatBotResponse(userMessage: string): Promise<string> {
   }
 }
 
-
-export async function ChatBotAPIResponse(userMessage: string, onMessage: (msg: string) => void) {
-  const url = `${URLS.CHATBOT.API_URL}?question=${encodeURIComponent(userMessage)}`;
+export async function ChatBotAPIResponse(
+  userMessage: string,
+  chatId: string | null,
+  { onCreated, onDelta, onCompleted, onError }: TFetchChatBotCallbacks
+) {
+  const url = `${URLS.CHATBOT.API_URL}`;
   try {
+    if (userMessage.length > 300) {
+      throw new CustomError("The message you submitted was too long,please edit it and resubmit.");
+    }
+    const token = Cookies.get(TOKEN.ACCESS);
+    const headers: Record<string, string> = {};
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+    const payload = {
+      question: userMessage,
+      chatId,
+    };
     const res = await fetch(`${url}`, {
-      method: "GET",
+      method: "POST",
       headers: {
+        Accept: "text/event-stream",
         "Content-Type": "application/json",
         "x-client-id": XClientId.APP,
+        ...headers,
       },
+      body: JSON.stringify(payload),
     });
+
+    if (!res.ok) {
+      throw new CustomError(res.statusText, res.status);
+    }
+
     if (!res.body) {
       throw new Error("Response body is null");
     }
 
     const reader = res.body.getReader();
-    const decoder = new TextDecoder("utf-8");
 
-    while (true) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      const chunkStr = decoder.decode(value, { stream: true });
-      const events = parseSSEChunk(chunkStr);
-      for (const evt of events) {
-        if (evt.data?.data) {
-          onMessage(evt.data.data);
-        }
+    const sse = createSSEReader(reader, {
+      onopen: () => console.log("SSE opened"),
+      onerror: (err) => console.error("SSE error", err),
+      onclose: () => console.log("SSE closed"),
+    });
+
+    sse.addEventListener(ChatboxSseEvent.MESSAGE, (evt) => {
+      console.log(evt?.data);
+      const data = evt?.data;
+      if (!data) return;
+      if (data.type === ChatboxSseDataType.CREATED) {
+        onCreated?.(data?.chatId);
+      } else if (data.type === ChatboxSseDataType.COMPLETED) {
+        onCompleted?.(data);
+      } else if (data.type === ChatboxSseDataType.TITLE_GENERATE) {
+        //
+      }
+    });
+
+    sse.addEventListener(ChatboxSseEvent.DELTA, (evt) => {
+      onDelta?.(evt?.data);
+    });
+
+    sse.start().catch(console.error);
+  } catch (err) {
+    let message = "Internal server error";
+    let code = 500;
+    if (err instanceof CustomError) {
+      if (err.code === HttpStatusCode.UNAUTHORIZED) {
+        message = "Your session has expired or you are not logged in, please try again.";
+        code = HttpStatusCode.UNAUTHORIZED;
+      } else {
+        message = err.message;
       }
     }
-  } catch (err) {
-    console.error("ChatBot API error:", err);
-    onMessage("❌ Try later!!!");
+    throw new CustomError(message, code);
   }
 }
