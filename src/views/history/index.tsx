@@ -11,7 +11,7 @@ import ProfileModal from "./modals/profile-modal";
 import MoreModal from "./modals/more-modal";
 import Icons from "@/constants/icons";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import { useUser } from "@/providers/user-provider";
 import { TChatFilter } from "@/constants/types";
 import { useChatBoxHistory } from "@/providers/chatbox-history-provider";

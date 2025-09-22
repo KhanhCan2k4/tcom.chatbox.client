@@ -1,6 +1,6 @@
 "use client";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import { useRouter } from "next/navigation";
 import ModalCustom from "@/components/modal-custom";
 import { IChatHistoryItem } from "@/constants/interface";

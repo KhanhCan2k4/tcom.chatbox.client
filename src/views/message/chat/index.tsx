@@ -28,7 +28,7 @@ export default function ChatContainer() {
   const routeChatId = params?.slug as string;
   const { currentChat, setCurrentChat } = useChat();
   const userId = useUser().user?.sub;
-  const { unreadMessages } = useMessage();
+  const { unreadMessages, chatId } = useMessage();
 
   const scrollToBottom = (smooth = true) => {
     if (scrollRef.current) {
@@ -60,11 +60,10 @@ export default function ChatContainer() {
     if (!scrollRef.current || loading || !cursors || !hasMore) return;
 
     const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
-
     const prevScrollHeight = scrollRef.current.scrollHeight;
     const prevScrollTop = scrollTop;
 
-    const nearBottom = scrollTop === 0;
+    const nearBottom = scrollTop == 0;
     setIsAtBottom(nearBottom);
 
     if (nearBottom && hasMore?.next && !loading) {
@@ -81,21 +80,13 @@ export default function ChatContainer() {
       });
     }
 
-    const isAtTop = -scrollTop + clientHeight >= scrollHeight;
+    const isAtTop = Math.ceil(scrollTop * -1) >= prevScrollHeight - clientHeight;
     if (isAtTop && hasMore?.prev && !loading) {
       if (isSearch) {
         setIsSearch(false);
         return;
       }
       await fetchMessages(routeChatId, cursors.last, Direction.Prev);
-      requestAnimationFrame(() => {
-        if (scrollRef.current) {
-          scrollRef.current.scrollTo({
-            top: scrollRef.current.scrollHeight - prevScrollHeight + prevScrollTop,
-            behavior: "instant",
-          });
-        }
-      });
     }
   };
 
@@ -112,21 +103,30 @@ export default function ChatContainer() {
     );
   };
 
+  // Listen for new messages from the server
   useEffect(() => {
     if (routeChatId) {
       fetchMessages(routeChatId);
     }
   }, [routeChatId]);
 
+  // Listen for new messages from the server
   useEffect(() => {
     if (!socket) return;
 
     const handleMessage = (data: any) => {
       const messageData = data.data;
-      updateChatLastMessage(messageData);
 
       setMessages((prev) => {
-        if (prev.some((msg) => msg.id === messageData.id)) {
+        const exists = prev.some((msg) => msg.id === messageData.id);
+        const isFirst = prev.length > 0 && prev[0].id === messageData.id;
+        const needUpdate = !exists || isFirst; // <-- tự tính
+
+        if (needUpdate) {
+          queueMicrotask(() => updateChatLastMessage(messageData));
+        }
+
+        if (exists) {
           return prev.map((msg) => (msg.id === messageData.id ? messageData : msg));
         }
         return [messageData, ...prev];
@@ -134,14 +134,23 @@ export default function ChatContainer() {
 
       if (isAtBottom) {
         requestAnimationFrame(() => scrollToBottom(true));
+        fetchMessages(currentChat?.id);
       }
     };
 
     const handleMessageDeleted = (data: any) => {
       const messageData = data.data;
-      updateChatLastMessage(messageData, true);
 
-      setMessages((prev) => prev.map((msg) => (msg.id === messageData.id ? messageData : msg)));
+      setMessages((prev) => {
+        const isFirst = prev.length > 0 && prev[0].id === messageData.id;
+        const updated = prev.map((msg) => (msg.id === messageData.id ? messageData : msg));
+
+        if (isFirst) {
+          queueMicrotask(() => updateChatLastMessage(messageData));
+        }
+
+        return updated;
+      });
     };
 
     socket.on(SOCKET_EVENTS.RESPONSE_MESSAGE, handleMessage);
@@ -150,7 +159,7 @@ export default function ChatContainer() {
       socket.off(SOCKET_EVENTS.RESPONSE_MESSAGE, handleMessage);
       socket.off(SOCKET_EVENTS.RESPONSE_RETRIEVE_MESSAGE, handleMessageDeleted);
     };
-  }, [socket, isAtBottom]);
+  }, [socket]);
 
   useEffect(() => {
     if (unreadMessages && unreadMessages.length > 0) {
@@ -159,9 +168,17 @@ export default function ChatContainer() {
           const unreadMsg = unreadMessages.find((u) => u.id === msg.id);
           return unreadMsg ? { ...msg, ...unreadMsg } : msg;
         });
+
+        let newOnes: Message[] = [];
+        if (currentChat?.id === chatId) {
+          newOnes = unreadMessages.filter((u) => !prev.some((msg) => msg.id === u.id));
+        }
+        const result = [...newOnes, ...updated];
+
+        return result;
       });
     }
-  }, [unreadMessages]);
+  }, [unreadMessages, currentChat]);
 
   return (
     <div className="flex flex-col h-screen w-full relative bg-gray-50 dark:bg-gray-900 overflow-hidden transition-colors">
@@ -186,7 +203,7 @@ export default function ChatContainer() {
         onScroll={handleScroll}
       >
         <AnimatePresence>
-          {messages.map((msg, index) => {
+          {messages?.map((msg, index) => {
             const lastReadMessageId = messages.find(
               (m) => m.createdByUserId === userId && m.isRead
             );

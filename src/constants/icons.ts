@@ -26,7 +26,7 @@ import { MdSupportAgent } from "react-icons/md";
 import { FaShare } from "react-icons/fa";
 import { FiX, FiClock, FiUser } from "react-icons/fi";
 import { MdDelete, MdDriveFileRenameOutline } from "react-icons/md";
-import { IoIosArrowUp } from "react-icons/io";
+import { IoIosArrowUp, IoIosClose } from "react-icons/io";
 import { FaQuestionCircle } from "react-icons/fa";
 import { TbMessageChatbotFilled } from "react-icons/tb";
 import { FaHistory } from "react-icons/fa";
@@ -96,6 +96,7 @@ const Icons: any = {
   VscEye,
   PiDotsThreeBold,
   GoTrash,
+  IoIosClose,
 };
 
 export default Icons;

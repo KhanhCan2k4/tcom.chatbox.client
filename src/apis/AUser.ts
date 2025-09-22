@@ -8,7 +8,7 @@ const UserApi = {
   // GET: list users with filters + pagination
   async getUsers(filters: TUserFilter) {
     const query = buildQuery(filters);
-    const res = await api.get<PaginatedResponse<User>>(`/users/list?${query}`);
+    const res = await api.get<PaginatedResponse<User>>(`/users?${query}`);
     const data = res.data;
     if (data.statusCode !== 200) {
       console.error("Error fetching users:", data.message);

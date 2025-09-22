@@ -8,7 +8,7 @@ import { Role } from "@/constants/enum";
 import { useParams, useRouter } from "next/navigation";
 import MessageInput from "@/components/message-input";
 import { MessageAPI } from "@/apis/AMessage";
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import RequiredLoginModal from "./modals/required-login-modal";
 import { CustomError } from "@/utils/custom-error";
 import HttpStatusCode from "@/utils/http-status-code";

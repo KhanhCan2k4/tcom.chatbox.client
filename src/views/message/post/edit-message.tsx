@@ -10,6 +10,15 @@ export default function EditMessage({ initialValue, onSave, onCancel }: TEditMes
   const [value, setValue] = useState(initialValue);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
+  const handleSave = () => {
+    const trimmed = value.trim();
+    if (trimmed && trimmed !== initialValue) {
+      onSave(trimmed);
+    }
+  };
+
+  const isChanged = value.trim() !== "" && value.trim() !== initialValue.trim();
+
   useEffect(() => {
     if (textareaRef.current) {
       const length = textareaRef.current.value.length;
@@ -40,8 +49,11 @@ export default function EditMessage({ initialValue, onSave, onCancel }: TEditMes
           Hủy
         </button>
         <button
-          onClick={() => onSave(value)}
-          className="px-2 py-1 text-sm rounded-md bg-blue-500 text-white cursor-pointer"
+          onClick={handleSave}
+          disabled={!isChanged}
+          className={`px-2 py-1 text-sm rounded-md text-white cursor-pointer ${
+            isChanged ? "bg-blue-500" : "bg-gray-400 cursor-not-allowed"
+          }`}
         >
           Lưu
         </button>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import { SOCKET_EVENTS } from "@/constants/socket-events";
 import socket from "@/lib/socket";
 import { Chat } from "@/models/chat";

@@ -6,9 +6,9 @@ import Image from "next/image";
 import { cn, getFirstAndLast } from "@/utils/util";
 import Icons from "@/constants/icons";
 import ButtonCustom from "@/components/button";
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import SIZE from "@/constants/size";
-import { use, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Chat } from "@/models/chat";
 import { useChat } from "@/providers/chat-provider";
 import { useSocket } from "@/providers/socket-provider";
@@ -31,7 +31,7 @@ export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
   const [urMessages, setUrMessages] = useState<Message[] | null>(null);
   const [page, setPage] = useState(1);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [modal, setModal] = useState<IModal | null>(null);
@@ -42,7 +42,7 @@ export function MessageSidebarContainer() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
 
   const { currentChat } = useChat();
-  const { setUnreadMessages } = useMessage();
+  const { setUnreadMessages, setChatId } = useMessage();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -162,10 +162,18 @@ export function MessageSidebarContainer() {
     if (!messages || messages.length === 0) return chats;
 
     const latestMessage = messages[0];
+    console.log("latestMessage: ", latestMessage);
 
-    return chats.map((chat) =>
+    const updatedChats = chats.map((chat) =>
       chat.id === chatId ? { ...chat, lastMessage: latestMessage } : chat
     );
+
+    const target = updatedChats.find((chat) => chat.id === chatId);
+    if (!target) return updatedChats;
+
+    // Set this chat in first
+    const others = updatedChats.filter((chat) => chat.id !== chatId);
+    return [target, ...others];
   };
 
   // Handle search after 500 ms
@@ -188,8 +196,6 @@ export function MessageSidebarContainer() {
 
   // Load more chats when page state increases
   useEffect(() => {
-    console.log("Page: ", page);
-
     if (page > 1) {
       fetchChat(page, debouncedSearch);
     }
@@ -210,6 +216,7 @@ export function MessageSidebarContainer() {
       });
 
       setUrMessages(unreadMessages);
+      setChatId(chatId);
 
       if (!chatId || !unreadMessages || unreadMessages.length === 0) return;
       setChats((prev) => updateChatList(prev, chatId, unreadMessages));
@@ -334,11 +341,21 @@ export function MessageSidebarContainer() {
           placeholder="Search chat..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2 rounded-full border border-gray-300 dark:border-gray-600
+          className="w-full pl-10 pr-9 py-2 rounded-full border border-gray-300 dark:border-gray-600
         bg-white dark:bg-gray-900 text-sm focus:ring-2 focus:ring-blue-500
         focus:border-blue-500 outline-none transition-all"
         />
         <Icons.SearchIcon className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 " />
+
+        {search && (
+          <button
+            type="button"
+            onClick={() => setSearch("")}
+            className="absolute right-6 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 cursor-pointer"
+          >
+            <Icons.IoIosClose className="w-5 h-5" />
+          </button>
+        )}
       </div>
 
       <div
@@ -378,12 +395,16 @@ export function MessageSidebarContainer() {
                     />
                   </div>
 
-                  <div className="flex-1 overflow-hidden">
-                    <div className="flex justify-between items-center">
+                  <div
+                    className={`flex-1 ${!chat.lastMessage ? "flex items-center" : ""} overflow-hidden`}
+                  >
+                    <div
+                      className={`flex justify-between items-center ${!chat.lastMessage ? "flex-1" : ""}`}
+                    >
                       <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100">
                         {chat.receiver?.fullname}
                       </span>
-                      <div className="flex h-4">
+                      <div className="flex items-center h-4">
                         <div
                           className={`${openMenuId === chat.id ? "block" : "hidden group-hover:block"} `}
                         >
@@ -397,22 +418,27 @@ export function MessageSidebarContainer() {
                         <div
                           className={`${openMenuId === chat.id ? "hidden" : "block group-hover:hidden"} `}
                         >
-                          <ChatTime date={chat.lastMessage?.createdAt!} />
+                          {chat.lastMessage?.createdAt && (
+                            <ChatTime date={chat.lastMessage?.createdAt} />
+                          )}
                         </div>
                       </div>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <LastMessagePreview
-                        message={chat.lastMessage}
-                        currentUserId={userId!}
-                        isActive={isActive}
-                      />
-                      {chat.lastMessage &&
-                        !chat.lastMessage?.isRead &&
-                        chat.lastMessage?.createdByUserId !== userId && (
-                          <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                        )}
-                    </div>
+                    {chat.lastMessage && (
+                      <div className="flex justify-between items-center">
+                        <LastMessagePreview
+                          message={chat.lastMessage}
+                          currentUserId={userId!}
+                          isActive={isActive}
+                        />
+                        {chat.id !== currentChat?.id &&
+                          chat.lastMessage &&
+                          !chat.lastMessage?.isRead &&
+                          chat.lastMessage?.createdByUserId !== userId && (
+                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+                          )}
+                      </div>
+                    )}
                   </div>
                 </Link>
               );
