@@ -109,7 +109,7 @@ export async function ChatBotAPIResponse(
     let code = 500;
     if (err instanceof CustomError) {
       if (err.code === HttpStatusCode.UNAUTHORIZED) {
-        message = "Phiên đăng nhập hết hạn hoặc chưa đăng nhập, vui lòng thử lại";
+        message = "Your session has expired or you are not logged in, please try again.";
         code = HttpStatusCode.UNAUTHORIZED;
       } else {
         message = err.message;
