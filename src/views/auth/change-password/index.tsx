@@ -52,10 +52,9 @@ function ChangePasswordContainer() {
         <div className="flex justify-center">
           <img src="/assets/message.png" alt="Message" className="w-22 h-22" />
         </div>
-        <div className=" mx-auto space-y-6 ">
-          <h1 className="text-xl m-0 font-semibold text-center dark:text-white ">
-            {appText.CHANGE_PASSWORD_SCREEN.tittel}
-          </h1>
+        <div className="max-w-sm mx-auto space-y-6 ">
+          <h1 className="text-xl m-0 font-semibold text-center dark:text-white">Change password</h1>
+
           <div className="space-y-6 ">
             <Input
               type="password"

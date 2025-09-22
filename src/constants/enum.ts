@@ -11,3 +11,9 @@ export enum Mode {
 export enum LoadingTime {
   MinTime = 800,
 }
+
+export enum Direction {
+  Next = "next",
+  Prev = "prev",
+  Both = "both",
+}

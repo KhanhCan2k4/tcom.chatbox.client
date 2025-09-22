@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
 import Button from "@/components/button";
-import Input from "@/components/input-custom";
 import LinkCustom from "@/components/link-custom";
 import URLS from "@/constants/urls";
 import { LoginDTO } from "@/models/user";
@@ -10,6 +9,7 @@ import Cookies from "js-cookie";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/providers/user-provider";
 import { TOKEN } from "@/constants/token";
+import InputCustom from "@/components/input-custom";
 
 function LoginContainers() {
   const router = useRouter();
@@ -69,7 +69,7 @@ function LoginContainers() {
           bạn sẽ trải nghiệm nhiều hơn với Tcom khi đăng nhập!
         </h2>
         <form className="space-y-4" onSubmit={handleSubmit}>
-          <Input
+          <InputCustom
             type="email"
             placeholder="Email address"
             label="Email"
@@ -77,7 +77,7 @@ function LoginContainers() {
             value={form.email}
             onChange={handleChange}
           />
-          <Input
+          <InputCustom
             type="password"
             placeholder="Enter your password"
             label="Password"

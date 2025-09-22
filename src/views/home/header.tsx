@@ -1,42 +1,20 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
-import Cookies from "js-cookie";
-import { TOKEN } from "@/constants/token";
-import URLS from "@/constants/urls";
+import React from "react";
+import { useUser } from "@/providers/user-provider";
 
 export default function Header() {
-  const [token, setToken] = useState<string | null>(null);
-  const router = useRouter();
-
-  useEffect(() => {
-    const t = Cookies.get(TOKEN.ACCESS) ?? null;
-    setToken(t);
-  }, []);
-
-  const handleLogout = () => {
-    Cookies.remove(TOKEN.ACCESS);
-    setToken(null);
-    router.push(URLS.AUTH.LOGIN);
-  };
-
+  const { user } = useUser();
   return (
-    <header className="flex justify-between p-3 sticky top-0 z-30 bg-white shadow-xs dark:border-gray-700/40 dark:border-b dark:bg-[#181818]">
+    <header className="flex justify-between p-3 sticky top-0 z-30 bg-white shadow-xs dark:border-gray-700/40 dark:border-b dark:bg-[#212121]">
       <div>ask TCOM</div>
-      {token ? (
-        <button
-          onClick={handleLogout}
-          className="text-sm px-4 py-2 rounded-md bg-red-500 text-white hover:bg-red-600"
-        >
-          Đăng xuất
-        </button>
-      ) : (
+      {!user && (
         <Link
           href="/login"
-          className="text-sm px-4 py-2 rounded-md bg-blue-500 text-white hover:bg-blue-600"
+          className="bg-[#f9f9f9] rounded-2xl text-[#0d0d0d] text-[14px] font-semibold px-3 py-2"
         >
-          Đăng nhập
+          Log in
         </Link>
       )}
     </header>

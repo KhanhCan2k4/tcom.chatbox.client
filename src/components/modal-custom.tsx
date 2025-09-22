@@ -9,6 +9,16 @@ export default function ModalCustom({
   onClose,
   children,
   isLoading = false,
+  backdrop,
+  modalBackground,
+  bottom,
+  right,
+  left,
+  top,
+  width,
+  padding,
+  backgroundOverlay,
+  rounded,
 }: IModalProps) {
   const sizeMap = {
     sm: "max-w-sm",
@@ -16,13 +26,14 @@ export default function ModalCustom({
     lg: "max-w-lg",
     xl: "max-w-xl",
     "5xl": "max-w-5xl",
+    "2xl": "max-w-2xl",
   };
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+          className={`fixed inset-0 z-50 ${backgroundOverlay != undefined ? backgroundOverlay : "bg-black/40"} ${backdrop != undefined ? `backdrop-${backdrop}` : ""}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -33,9 +44,16 @@ export default function ModalCustom({
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 40, opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className={`relative overflow-hidden bg-white dark:bg-gray-800 rounded-2xl shadow-lg w-full ${sizeMap[size]}`}
+            style={{
+              top: top,
+              right: right,
+              bottom: bottom,
+              left: left,
+              width: width,
+            }}
+            className={`absolute ${rounded !== undefined ? `rounded-${rounded}` : "rounded-2xl"} ${top === undefined && right === undefined && bottom === undefined && left === undefined ? "top-[50%] left-[50%] translate-[-50%]" : ""} ${modalBackground ? modalBackground : "bg-white dark:bg-gray-800"} w-full ${width != undefined ? `` : sizeMap[size]}`}
           >
-            <div className="p-6">
+            <div className={`${padding != undefined ? padding : "p-6"}`}>
               {isLoading && (
                 <div className="bg-black/7 absolute inset-0 m-0 z-20 flex items-center justify-center">
                   <div className="bg-white p-6 rounded-lg shadow-md">
@@ -50,25 +68,6 @@ export default function ModalCustom({
                   {children}
                 </div>
               )}
-              {/* <div className="flex justify-end gap-2 mt-6">
-                {buttons.map((btn, i) => (
-                  <motion.div
-                    key={i}
-                    whileTap={{ scale: 0.95 }}
-                    whileHover={{ scale: 1.05 }}
-                  >
-                    <ButtonCustom
-                      label={btn.label}
-                      onClick={btn.onClick}
-                      size={btn.size}
-                      color={btn.color}
-                      variant={btn.variant}
-                      icon={btn.icon}
-                      disabled={btn.disabled}
-                    />
-                  </motion.div>
-                ))}
-              </div> */}
             </div>
           </motion.div>
         </motion.div>

@@ -1,6 +1,6 @@
 import type { ApiResponse } from "./api-response";
 
-export interface Pagination<T = any> {
+export interface IPagination<T = any> {
   data: T[];
   size: number;
   page: number;
@@ -9,15 +9,21 @@ export interface Pagination<T = any> {
   totalPage: number;
 }
 
-export interface CursorInfo {
+export interface ICursorInfo {
   first: string;
   last: string;
 }
-export interface CursorPagination<T = any> {
-  data: never[];
-  messages: T[];
-  cursors: CursorInfo;
+
+export interface ICursorHasMore {
+  prev: boolean;
+  next: boolean;
 }
 
-export type PaginatedResponse<T> = ApiResponse<Pagination<T>>;
-export type CursorPaginatedResponse<T> = ApiResponse<CursorPagination<T>>;
+export interface ICursorPagination<T = any> {
+  messages: T[];
+  cursors: ICursorInfo;
+  hasMore: ICursorHasMore;
+}
+
+export type PaginatedResponse<T> = ApiResponse<IPagination<T>>;
+export type CursorPaginatedResponse<T> = ApiResponse<ICursorPagination<T>>;
