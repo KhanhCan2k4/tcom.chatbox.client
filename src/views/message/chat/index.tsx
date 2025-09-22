@@ -60,11 +60,10 @@ export default function ChatContainer() {
     if (!scrollRef.current || loading || !cursors || !hasMore) return;
 
     const { scrollTop, scrollHeight, clientHeight } = scrollRef.current;
-
     const prevScrollHeight = scrollRef.current.scrollHeight;
     const prevScrollTop = scrollTop;
 
-    const nearBottom = scrollTop === 0;
+    const nearBottom = scrollTop == 0;
     setIsAtBottom(nearBottom);
 
     if (nearBottom && hasMore?.next && !loading) {
@@ -81,21 +80,13 @@ export default function ChatContainer() {
       });
     }
 
-    const isAtTop = -scrollTop + clientHeight >= scrollHeight;
+    const isAtTop = Math.ceil(scrollTop * -1) >= prevScrollHeight - clientHeight;
     if (isAtTop && hasMore?.prev && !loading) {
       if (isSearch) {
         setIsSearch(false);
         return;
       }
       await fetchMessages(routeChatId, cursors.last, Direction.Prev);
-      requestAnimationFrame(() => {
-        if (scrollRef.current) {
-          scrollRef.current.scrollTo({
-            top: scrollRef.current.scrollHeight - prevScrollHeight + prevScrollTop,
-            behavior: "instant",
-          });
-        }
-      });
     }
   };
 
@@ -145,6 +136,7 @@ export default function ChatContainer() {
 
       if (isAtBottom) {
         requestAnimationFrame(() => scrollToBottom(true));
+        fetchMessages(currentChat?.id);
       }
     };
 
@@ -213,7 +205,7 @@ export default function ChatContainer() {
         onScroll={handleScroll}
       >
         <AnimatePresence>
-          {messages.map((msg, index) => {
+          {messages?.map((msg, index) => {
             const lastReadMessageId = messages.find(
               (m) => m.createdByUserId === userId && m.isRead
             );

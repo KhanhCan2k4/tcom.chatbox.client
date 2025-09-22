@@ -84,6 +84,15 @@ export type TUserFilter = {
   search?: string;
 };
 
+export type TSearchConversationFilter = {
+  size: number;
+  page: number;
+  keyword?: string;
+  senderId?: string;
+  startedDate?: string;
+  endedDate?: string;
+};
+
 export type TRangeOption = "today" | "7d" | "30d" | "custom" | "clear";
 
 export type TDateRange = {

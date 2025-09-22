@@ -1,18 +1,10 @@
 import { API_END_POINTS } from "@/constants/end-points";
-import { TMessageFilter } from "@/constants/types";
+import { TMessageFilter, TSearchConversationFilter } from "@/constants/types";
 import api from "@/lib/api";
-import { ApiResponse } from "@/models/api-response";
-import { Message, SearchConversationResponse } from "@/models/message";
-import { CursorPaginatedResponse } from "@/models/pagination";
+import { Message } from "@/models/message";
+import { CursorPaginatedResponse, PaginatedResponse } from "@/models/pagination";
 import { buildQuery } from "@/utils/build-query";
 
-export type TSearchConversationFilter = {
-  size: number;
-  keyword?: string;
-  senderId?: string;
-  startedDate?: string;
-  endedDate?: string;
-};
 export const MessageAPI = {
   async getMessages(filters: TMessageFilter) {
     const query = buildQuery(filters);
@@ -30,13 +22,18 @@ export const MessageAPI = {
   async searchConversation(
     chatId: string,
     filters: TSearchConversationFilter
-  ): Promise<ApiResponse<SearchConversationResponse>> {
+  ): Promise<PaginatedResponse<Message>> {
     const query = buildQuery(filters);
-
-    const res = await api.get<ApiResponse<SearchConversationResponse>>(
-      `${API_END_POINTS.MESSAGES.SEARCH_IN_MESSAGES(chatId)}?${query}`
-    );
-
-    return res.data;
+    try {
+      const res = await api.get<PaginatedResponse<Message>>(
+        `${API_END_POINTS.MESSAGES.SEARCH_IN_MESSAGES(chatId)}?${query}`
+      );
+      if (res.data.statusCode !== 200) {
+        console.error("Error searching messages:", res.data.message);
+      }
+      return res.data;
+    } catch (error) {
+      throw new Error("Failed to search conversation");
+    }
   },
 };
