@@ -91,8 +91,6 @@ export default function ChatContainer() {
   };
 
   const updateChatLastMessage = (messageData: Message) => {
-    console.log("updateChatLastMessage: ", messageData);
-
     setCurrentChat((prev) =>
       prev
         ? {
