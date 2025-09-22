@@ -51,7 +51,7 @@ export default function HistoryItem({
       className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 text-black
         ${
           isActive
-            ? "bg-gray-200   hover:bg-gray-300 "
+            ? "bg-gray-200 hover:bg-gray-300 "
             : isSelected
               ? "  bg-gray-200 hover:bg-gray-200"
               : " hover:bg-gray-200"
