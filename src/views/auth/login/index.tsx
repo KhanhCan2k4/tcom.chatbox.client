@@ -9,6 +9,7 @@ import Cookies from "js-cookie";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/providers/user-provider";
 import { TOKEN } from "@/constants/token";
+import appText from "@/constants/appText.json";
 import InputCustom from "@/components/input-custom";
 
 function LoginContainers() {
@@ -27,7 +28,7 @@ function LoginContainers() {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
-    setError({ ...error, [e.target.name]: "" }); 
+    setError({ ...error, [e.target.name]: "" });
   };
   const handleLoginSuccess = (token: string) => {
     getMe();
@@ -50,24 +51,21 @@ function LoginContainers() {
     const newErrors: { email?: string; password?: string } = {};
 
     if (!form.email.trim()) {
-      newErrors.email = "Email không được để trống";
+      newErrors.email = appText.LOGIN_SCREEN.Error_email_required;
       hasError = true;
     } else if (form.email.length > 100) {
-      newErrors.email = "Email quá dài";
+      newErrors.email = appText.LOGIN_SCREEN.Error_email_too_long;
       hasError = true;
     }
 
     if (!form.password.trim()) {
-      newErrors.password = "Mật khẩu không được để trống";
+      newErrors.password = appText.LOGIN_SCREEN.Error_password_required;
       hasError = true;
-    } else if (form.password.length > 100) {
-      newErrors.password = "Mật khẩu quá dài";
-      hasError = true;
-    }
+    } 
 
     if (hasError) {
       setError(newErrors);
-      return; 
+      return;
     }
 
     setLoading(true);
@@ -81,7 +79,7 @@ function LoginContainers() {
       }
     } catch (error) {
       console.error("Login failed:", error);
-      setError({ apiError: "Đăng nhập thất bại. Vui lòng thử lại!" });
+      setError({ apiError: appText.LOGIN_SCREEN.Error_login_failed });
     } finally {
       setLoading(false);
     }
@@ -94,16 +92,16 @@ function LoginContainers() {
           <img src="/assets/message.png" alt="Message" className="w-16 h-16 sm:w-20 sm:h-20" />
         </div>
         <h1 className="text-lg sm:text-xl font-semibold text-center dark:text-white">
-          Welcome TCOM
+         {appText.LOGIN_SCREEN.Welcome_title}
         </h1>
         <h2 className="text-sm sm:text-base text-center  ">
-          bạn sẽ trải nghiệm nhiều hơn với Tcom khi đăng nhập!
+        {appText.LOGIN_SCREEN.Welcome_subtitle}
         </h2>
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
             <InputCustom
               type="email"
-              placeholder="Email address"
+              placeholder={appText.LOGIN_SCREEN.Enter_your_email}
               label="Email"
               name="email"
               value={form.email}
@@ -117,7 +115,7 @@ function LoginContainers() {
           <div>
             <InputCustom
               type="password"
-              placeholder="Enter your password"
+              placeholder= {appText.LOGIN_SCREEN.Enter_your_password}
               label="Password"
               name="password"
               value={form.password}

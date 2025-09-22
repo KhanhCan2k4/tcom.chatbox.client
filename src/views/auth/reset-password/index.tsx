@@ -70,7 +70,11 @@ function ResetPasswordContainer() {
               onClick={handleContinue}
               disabled={loading}
             />
-            <LinkCustom href="/login" label={appText.RESET_PASSWORD_SCREEN.Back_to_login} color="green" />
+            <LinkCustom
+              href="/login"
+              label={appText.RESET_PASSWORD_SCREEN.Back_to_login}
+              color="green"
+            />
           </div>
           <VerificationModal
             show={showVerificationModal}

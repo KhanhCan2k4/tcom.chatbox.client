@@ -14,7 +14,12 @@
     "Welcome_title": "Welcome TCOM",
     "Welcome_subtitle": "You will experience more with Tcom when you log in!",
     "Email_address": "Email address",
-    "Enter_your_password": "Enter your password"
+    "Enter_your_password": "Enter your password",
+    "Enter_your_email": "Enter your email",
+    "Error_email_required": "Email không được để trống",
+    "Error_email_too_long": "Email quá dài",
+    "Error_password_required": "Mật khẩu không được để trống",
+    "Error_login_failed": "Đăng nhập thất bại. Vui lòng thử lại!"
   },
   "RESET_PASSWORD_VERIFICATIONMODAL": {
     "Please_enter_otp": "⚠️ Please enter OTP!",
