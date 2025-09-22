@@ -19,11 +19,16 @@ function LoginContainers() {
   });
   const [loading, setLoading] = useState(false);
   const { setUser } = useUser();
+  const [error, setError] = useState<{
+    email?: string;
+    password?: string;
+    apiError?: string;
+  }>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+    setError({ ...error, [e.target.name]: "" }); 
   };
-
   const handleLoginSuccess = (token: string) => {
     getMe();
     Cookies.set(TOKEN.ACCESS, token, {
@@ -40,24 +45,50 @@ function LoginContainers() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    let hasError = false;
+    const newErrors: { email?: string; password?: string } = {};
+
+    if (!form.email.trim()) {
+      newErrors.email = "Email không được để trống";
+      hasError = true;
+    } else if (form.email.length > 100) {
+      newErrors.email = "Email quá dài";
+      hasError = true;
+    }
+
+    if (!form.password.trim()) {
+      newErrors.password = "Mật khẩu không được để trống";
+      hasError = true;
+    } else if (form.password.length > 100) {
+      newErrors.password = "Mật khẩu quá dài";
+      hasError = true;
+    }
+
+    if (hasError) {
+      setError(newErrors);
+      return; 
+    }
+
     setLoading(true);
     try {
       const res = await LoginAPI.login(form);
 
       if (res.data) {
-        const tolken = res.data.tokens.accessToken;
-        handleLoginSuccess(tolken);
+        const token = res.data.tokens.accessToken;
+        handleLoginSuccess(token);
+        router.push("/");
       }
-      router.push("/");
     } catch (error) {
       console.error("Login failed:", error);
+      setError({ apiError: "Đăng nhập thất bại. Vui lòng thử lại!" });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex h-screen items-center justify-center  ">
+    <div className="flex h-screen items-center justify-center">
       <div className="w-[80%] mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 space-y-6 border-gray-100 border shadow-lg">
         <div className="flex justify-center">
           <img src="/assets/message.png" alt="Message" className="w-16 h-16 sm:w-20 sm:h-20" />
@@ -65,26 +96,40 @@ function LoginContainers() {
         <h1 className="text-lg sm:text-xl font-semibold text-center dark:text-white">
           Welcome TCOM
         </h1>
-        <h2 className="text-sm sm:text-base text-center mb-6 sm:mb-12">
+        <h2 className="text-sm sm:text-base text-center  ">
           bạn sẽ trải nghiệm nhiều hơn với Tcom khi đăng nhập!
         </h2>
         <form className="space-y-4" onSubmit={handleSubmit}>
-          <InputCustom
-            type="email"
-            placeholder="Email address"
-            label="Email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-          />
-          <InputCustom
-            type="password"
-            placeholder="Enter your password"
-            label="Password"
-            name="password"
-            value={form.password}
-            onChange={handleChange}
-          />
+          <div>
+            <InputCustom
+              type="email"
+              placeholder="Email address"
+              label="Email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+                error.email ? "border-yellow-500" : "border-gray-300"
+              }`}
+            />
+            {error.email && <p className="text-yellow-500 text-sm">{error.email}</p>}
+          </div>
+          <div>
+            <InputCustom
+              type="password"
+              placeholder="Enter your password"
+              label="Password"
+              name="password"
+              value={form.password}
+              onChange={handleChange}
+              className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+                error.password ? "border-yellow-500" : "border-gray-300"
+              }`}
+            />
+            {error.password && <p className="text-yellow-500 text-sm">{error.password}</p>}
+          </div>
+          {error.apiError && <p className="text-yellow-500 text-sm">{error.apiError}</p>}
+
           <Button
             label={loading ? "Loading..." : "Login"}
             variant="pill"

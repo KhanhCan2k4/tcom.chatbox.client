@@ -53,7 +53,7 @@ function ResetPasswordContainer() {
             <Input
               type="text"
               label={appText.RESET_PASSWORD_SCREEN.Input_your_email}
-              className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+              className={`w-full px-2 py-2 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
               value={email}
@@ -70,11 +70,7 @@ function ResetPasswordContainer() {
               onClick={handleContinue}
               disabled={loading}
             />
-            <LinkCustom
-              href="/login"
-              label={appText.RESET_PASSWORD_SCREEN.Back_to_login}
-              color="green"
-            />
+            <LinkCustom href="/login" label={appText.RESET_PASSWORD_SCREEN.Back_to_login} color="green" />
           </div>
           <VerificationModal
             show={showVerificationModal}
