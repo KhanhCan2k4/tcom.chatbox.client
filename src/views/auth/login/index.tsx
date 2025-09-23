@@ -38,7 +38,7 @@ function LoginContainers() {
       sameSite: "Lax",
     });
   };
- const TEXT =appText.LOGIN_SCREEN;
+  const TEXT = appText.LOGIN_SCREEN;
   const getMe = async () => {
     const res = await LoginAPI.getMe();
     setUser(res.data);
@@ -94,9 +94,7 @@ function LoginContainers() {
         <h1 className="text-lg sm:text-xl font-semibold text-center dark:text-white">
           {TEXT.Welcome_title}
         </h1>
-        <h2 className="text-sm sm:text-base text-center  ">
-          {TEXT.Welcome_subtitle}
-        </h2>
+        <h2 className="text-sm sm:text-base text-center  ">{TEXT.Welcome_subtitle}</h2>
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
             <InputCustom

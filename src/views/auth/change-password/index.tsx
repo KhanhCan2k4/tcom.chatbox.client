@@ -16,7 +16,7 @@ function ChangePasswordContainer() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const [alertMessage, setAlertMessage] = useState("");
-const TEXT =appText.CHANGE_PASSWORD_SCREEN;
+  const TEXT = appText.CHANGE_PASSWORD_SCREEN;
   const handleContinue = async () => {
     if (!oldPassword || !newPassword || !confirmPassword) {
       setError(TEXT.Please_enter_all_information);

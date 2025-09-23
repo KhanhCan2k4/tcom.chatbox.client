@@ -44,9 +44,7 @@ function ResetPasswordContainer() {
           <img src="/assets/message.png" alt="Message" className="w-20 h-20" />
         </div>
         <div className="max-w-sm mx-auto space-y-6 ">
-          <h1 className="text-xl m-0 font-semibold text-center dark:text-white">
-            {TEXT.title}
-          </h1>
+          <h1 className="text-xl m-0 font-semibold text-center dark:text-white">{TEXT.title}</h1>
           <p className="text-gray-600 dark:text-gray-300 text-center">
             {TEXT.Enter_email_to_get_otp}
           </p>
@@ -71,11 +69,7 @@ function ResetPasswordContainer() {
               onClick={handleContinue}
               disabled={loading}
             />
-            <LinkCustom
-              href="/login"
-              label={TEXT.Back_to_login}
-              color="green"
-            />
+            <LinkCustom href="/login" label={TEXT.Back_to_login} color="green" />
           </div>
           <VerificationModal
             show={showVerificationModal}
