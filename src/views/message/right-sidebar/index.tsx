@@ -32,7 +32,7 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
   const { data, isLoading } = useSearchConversation(
     currentChat?.id || "",
     {
-      size: 10,
+      size: 20,
       page,
       keyword: debouncedKeyword.trim() || "",
       senderId,

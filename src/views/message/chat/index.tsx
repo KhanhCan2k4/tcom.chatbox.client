@@ -30,11 +30,11 @@ export default function ChatContainer() {
   const userId = useUser().user?.sub;
   const { unreadMessages, chatId } = useMessage();
 
-  const scrollToBottom = (smooth = true) => {
+  const scrollToBottom = () => {
     if (scrollRef.current) {
       scrollRef.current.scrollTo({
         top: 1,
-        behavior: smooth ? "smooth" : "instant",
+        behavior: "smooth",
       });
     }
   };
@@ -49,10 +49,12 @@ export default function ChatContainer() {
         creatorId: userId,
       });
 
-      requestAnimationFrame(() => {
-        scrollToBottom(true);
-        fetchMessages(currentChat?.id);
-      });
+      if (hasMore?.next) {
+        requestAnimationFrame(() => {
+          fetchMessages(routeChatId);
+          scrollToBottom();
+        });
+      }
     }
   };
 
@@ -120,7 +122,7 @@ export default function ChatContainer() {
       setMessages((prev) => {
         const exists = prev.some((msg) => msg.id === messageData.id);
         const isFirst = prev.length > 0 && prev[0].id === messageData.id;
-        const needUpdate = !exists || isFirst; // <-- tự tính
+        const needUpdate = !exists || isFirst;
 
         if (needUpdate) {
           queueMicrotask(() => updateChatLastMessage(messageData));
@@ -133,7 +135,7 @@ export default function ChatContainer() {
       });
 
       if (isAtBottom) {
-        requestAnimationFrame(() => scrollToBottom(true));
+        requestAnimationFrame(() => scrollToBottom());
         fetchMessages(currentChat?.id);
       }
     };
@@ -239,7 +241,7 @@ export default function ChatContainer() {
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.2 }}
             className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-800 p-2 rounded-full shadow-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
-            onClick={() => scrollToBottom(true)}
+            onClick={() => scrollToBottom()}
           >
             <Icons.IoArrowDownOutline size={22} className="text-gray-800 dark:text-gray-100" />
           </motion.button>
