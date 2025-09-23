@@ -61,7 +61,7 @@ function LoginContainers() {
     if (!form.password.trim()) {
       newErrors.password = appText.LOGIN_SCREEN.Error_password_required;
       hasError = true;
-    } 
+    }
 
     if (hasError) {
       setError(newErrors);
@@ -92,10 +92,10 @@ function LoginContainers() {
           <img src="/assets/message.png" alt="Message" className="w-16 h-16 sm:w-20 sm:h-20" />
         </div>
         <h1 className="text-lg sm:text-xl font-semibold text-center dark:text-white">
-         {appText.LOGIN_SCREEN.Welcome_title}
+          {appText.LOGIN_SCREEN.Welcome_title}
         </h1>
         <h2 className="text-sm sm:text-base text-center  ">
-        {appText.LOGIN_SCREEN.Welcome_subtitle}
+          {appText.LOGIN_SCREEN.Welcome_subtitle}
         </h2>
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
@@ -115,7 +115,7 @@ function LoginContainers() {
           <div>
             <InputCustom
               type="password"
-              placeholder= {appText.LOGIN_SCREEN.Enter_your_password}
+              placeholder={appText.LOGIN_SCREEN.Enter_your_password}
               label="Password"
               name="password"
               value={form.password}

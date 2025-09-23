@@ -50,10 +50,10 @@ function ChangePasswordContainer() {
     <div className="flex h-screen w-[100%] items-center justify-center ">
       <div className=" w-[90%]  sm:w-[70%] md:w-[50%] lg:w-[30%] xl:w-[20%] bg-white dark:bg-gray-900 rounded-xl p-8 space-y-6 border-gray-100 border shadow-lg min-h-120">
         <div className="flex justify-center">
-          <img src="/assets/message.png" alt="Message" className="w-22 h-22" />
+          <img src="/assets/message.png" alt="Message" className="w-20 h-20" />
         </div>
         <div className="max-w-sm mx-auto space-y-6 ">
-          <h1 className="text-xl m-0 font-semibold text-center dark:text-white">Change password</h1>
+          <h1 className="text-xl m-0 font-semibold text-center dark:text-white pb-5">Change password</h1>
 
           <div className="space-y-6 ">
             <Input
