@@ -54,7 +54,10 @@ const MessagesProvider = ({ children }: { children: React.ReactNode }) => {
     const newCursors = res.data.cursors;
     const newHasMore = res.data.hasMore;
 
-    if (!cursorValue || direction === Direction.Both) {
+    if (!cursorValue) {
+      setMessages(messagesList);
+      setIsSearch(false);
+    } else if (direction === Direction.Both) {
       setMessages(messagesList);
       setIsSearch(true);
     } else if (direction === Direction.Prev) {
