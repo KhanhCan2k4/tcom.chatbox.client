@@ -1,6 +1,6 @@
 const SIZE = {
   CHAT: 10,
-  MESSAGE: 20,
+  MESSAGE: 30,
   USER: 10,
 };
 
