@@ -10,8 +10,9 @@ type THistoryItemProps = {
   isSelected: boolean;
   isActive?: boolean;
   isRenaming?: boolean;
-  onRenameDone?: (newTitle: string) => void;
+  onRenameDone?: (newTitle: string | null) => void; // null = cancel
 };
+
 export default function HistoryItem({
   title,
   onClick,
@@ -25,12 +26,25 @@ export default function HistoryItem({
   const inputRef = useRef<HTMLInputElement>(null);
   const { addToast } = useToast();
   const TITLE_MAX_LENGHT = 100;
+
   useEffect(() => {
     if (isRenaming && inputRef.current) {
+      setValue(title); // reset input mỗi lần rename
       inputRef.current.focus();
     }
-  }, [isRenaming]);
-  const handleBlur = () => {
+  }, [isRenaming, title]);
+
+  const finishRename = (validValue: string | null) => {
+    if (!validValue) {
+      // reset về tên cũ
+      setValue(title);
+      onRenameDone?.(null); // báo cho parent hủy rename
+    } else {
+      onRenameDone?.(validValue);
+    }
+  };
+
+  const handleSave = () => {
     const trimmed = value.trim();
     if (!trimmed || trimmed.length > TITLE_MAX_LENGHT) {
       addToast({
@@ -38,42 +52,34 @@ export default function HistoryItem({
         type: "error",
         position: "top-center",
       });
-      setValue(title);
-
+      finishRename(null); // hủy và reset
       return;
     }
-    onRenameDone?.(trimmed);
+    finishRename(trimmed); // thành công
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
-      const trimmed = value.trim();
-      if (!trimmed || trimmed.length > TITLE_MAX_LENGHT) {
-        addToast({
-          message: "Invalid title chat",
-          type: "error",
-          position: "top-center",
-        });
-        // setValue(title);
-        return;
-      }
-      onRenameDone?.(trimmed);
+      handleSave();
+    } else if (e.key === "Escape") {
+      finishRename(null); // cancel bằng Escape
     }
   };
+
   return (
     <div
       className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 hover:bg-gray-200 dark:hover:bg-[#424242]
-        ${isSelected || isActive ? "dark:bg-[#212121] bg-gray-300" : " "} 
+        ${isSelected || isActive ? "dark:bg-[#212121] bg-gray-300" : ""} 
       `}
     >
       {isRenaming ? (
-        <div className="relative">
+        <div className="relative flex-1">
           <input
             ref={inputRef}
-            className={`flex-1 rounded-lg text-sm outline-none transition-all px-2`}
+            className="w-full rounded-lg text-sm outline-none transition-all px-2"
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            onBlur={handleBlur}
+            onBlur={handleSave}
             onKeyDown={handleKeyDown}
           />
         </div>

@@ -196,7 +196,7 @@ export default function HistoryView() {
         ${isHistoryOpen ? "w-[260px]" : "w-12"} 
         bg-gray-100 dark:bg-[#181818]`}
     >
-      <div className="menu p-3 flex items-center justify-between">
+      <div className="menu pt-3 px-3 flex items-center justify-between">
         {isHistoryOpen && (
           <>
             <ToggleSidebar />
@@ -211,7 +211,7 @@ export default function HistoryView() {
         )}
       </div>
       {isHistoryOpen ? (
-        <div className="ListItem px-3 py-2 space-y-1">
+        <div className="ListItem px-3 py-2 space-y-1 ">
           {sidebarActionsItem.slice(1).map((item, index) => (
             <MenuItem key={index} icon={item.icon} name={item.name} onClick={item.action} />
           ))}
@@ -261,7 +261,7 @@ export default function HistoryView() {
                     onClick={() => handleActive(index)}
                     onMore={(e: React.MouseEvent<HTMLButtonElement>) => handleMoreClick(e, index)}
                     isRenaming={renamingId === item.id}
-                    onRenameDone={(newTitle) => handleRenameDone(item.id, newTitle)}
+                    onRenameDone={(newTitle) => handleRenameDone(item.id, newTitle + "")}
                   />
                 );
               })}
@@ -282,7 +282,7 @@ export default function HistoryView() {
       <div className="px-3 py-2 border-t dark:border-gray-300/20 border-gray-300 mt-auto">
         <button
           className={`profile w-full flex items-center justify-center rounded-xl py-2
-          transition-all duration-300 hover:bg-white dark:hover:bg-[#232323]
+          transition-all duration-300 hover:bg-gray-300 dark:hover:bg-[#e9e4e4]
           cursor-pointer ${isProfileModalOpen ? "bg-white dark:bg-[#232323]" : ""}`}
           onClick={handleProfileClick}
         >
@@ -290,7 +290,7 @@ export default function HistoryView() {
             <>
               <UserItem
                 avatar={<Image src={logo} alt="logo" className="rounded-full w-7 h-7" />}
-                name={user?.email + ""}
+                name={user?.fullname + ""}
               />
               <Icons.IoIosArrowUp className="mr-2 text-xl text-black dark:text-white" />
             </>
