@@ -3,6 +3,7 @@ import Input from "@/components/input-custom";
 import React, { FC, useRef, useState } from "react";
 import { AuthAPI } from "@/apis/AAuth";
 import { useRouter } from "next/navigation";
+import appText from "@/constants/appText.json";
 
 interface IVerificationModalProps {
   show: boolean;
@@ -20,7 +21,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
   const [apiError, setApiError] = useState("");
   const [resendSuccess, setResendSuccess] = useState("");
   const [alertMessage, setAlertMessage] = useState("");
-
+  const TEXT = appText.RESET_PASSWORD_VERIFICATIONMODAL;
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleVerify = async (e?: React.FormEvent) => {
@@ -35,27 +36,27 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
     let hasError = false;
 
     if (!otp) {
-      setOtpError("⚠️ Vui lòng nhập OTP!");
+      setOtpError(TEXT.Please_enter_otp);
       hasError = true;
     } else {
       setOtpError("");
     }
 
     if (!newPassword) {
-      setPasswordError("⚠️ Vui lòng nhập mật khẩu mới!");
+      setPasswordError(TEXT.Please_enter_new_password);
       hasError = true;
     } else if (newPassword.length < 8 || newPassword.length > 36) {
-      setPasswordError("⚠️ Mật khẩu phải từ 8 đến 36 ký tự!");
+      setPasswordError(TEXT.Password_length_invalid);
       hasError = true;
     } else {
       setPasswordError("");
     }
 
     if (!confirmPassword) {
-      setConfirmPasswordError("⚠️ Vui lòng xác nhận lại mật khẩu!");
+      setConfirmPasswordError(TEXT.Confirm_new_password);
       hasError = true;
     } else if (confirmPassword !== newPassword) {
-      setConfirmPasswordError("⚠️ Mật khẩu xác nhận không khớp!");
+      setConfirmPasswordError(TEXT.Confirm_password_not_match);
       hasError = true;
     } else {
       setConfirmPasswordError("");
@@ -68,7 +69,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
       setApiError("");
       const res = await AuthAPI.resetPassword(email, otp, newPassword);
 
-      setAlertMessage("Đổi mật khẩu thành công!");
+      setAlertMessage(TEXT.Change_password_success);
 
       setTimeout(() => {
         setAlertMessage("");
@@ -77,7 +78,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
       }, 1500);
     } catch (error) {
       console.error("❌ Reset password failed:", error);
-      setApiError("Reset password thất bại. Vui lòng kiểm tra lại OTP hoặc thử lại sau.");
+      setApiError(TEXT.Reset_password_failed);
     } finally {
       setLoading(false);
     }
@@ -88,10 +89,10 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
       setResending(true);
       setApiError("");
       await AuthAPI.sendOTP(email);
-      setResendSuccess(" OTP đã gửi lại thành công!");
+      setResendSuccess(TEXT.Resend_otp_success);
     } catch (error) {
       console.error("❌ Resend OTP failed:", error);
-      setApiError("Gửi lại OTP thất bại. Vui lòng thử lại sau.");
+      setApiError(TEXT.Resend_otp_failed);
     } finally {
       setResending(false);
       setTimeout(() => setResendSuccess(""), 4000);
@@ -102,9 +103,9 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-white dark:bg-neutral-900 z-50">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl  w-9/10  p-6  max-w-sm shadow-lg border-1">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl  w-9/10  p-6  max-w-sm shadow-lg border-gray-200 border-1">
         <div className="flex justify-center mb-5 pt-10">
-          <img src="/assets/message.png" alt="Message" className="w-24 h-24 " />
+          <img src="/assets/message.png" alt="Message" className="w-20 h-20 " />
         </div>
         <h2 className=" font-bold text-center text-xl  dark:text-white mb-5 ">Reset Password</h2>
 
@@ -112,7 +113,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
           <div>
             <Input
               type="text"
-              placeholder="Enter verification code"
+              placeholder={TEXT.Enter_otp}
               label="Verification Code"
               name="verificationCode"
             />
@@ -122,7 +123,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
           <div>
             <Input
               type="password"
-              placeholder="Enter new password"
+              placeholder={TEXT.Enter_new_password}
               label="New Password"
               name="newPassword"
             />
@@ -132,7 +133,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
           <div>
             <Input
               type="password"
-              placeholder="Confirm new password"
+              placeholder={TEXT.Confirm_new_password}
               label="Confirm Password"
               name="confirmPassword"
             />
@@ -165,7 +166,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
         </form>
       </div>
       {alertMessage && (
-        <div className="fixed bottom-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
+        <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
           {alertMessage}
         </div>
       )}

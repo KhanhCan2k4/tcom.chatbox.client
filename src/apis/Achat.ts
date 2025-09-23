@@ -22,20 +22,10 @@ export const ChatAPI = {
   },
   async renameChat(id: string, newTitle: string) {
     try {
-      const res = await api.put(
-        `/chat`,
-        {
-          id,
-          title: newTitle,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-            "x-client-id": "app",
-            Accept: "application/json",
-          },
-        }
-      );
+      const res = await api.put(`/chat`, {
+        id,
+        title: newTitle,
+      });
       return res.data;
     } catch (error: any) {
       console.error("❌ Rename failed:", error.response?.data || error);
@@ -45,11 +35,6 @@ export const ChatAPI = {
   async deleteChat(id: string) {
     try {
       const res = await api.delete(`/chat/${id}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "x-client-id": "app",
-          Accept: "application/json",
-        },
         data: { id },
       });
       return res.data;
@@ -62,11 +47,6 @@ export const ChatAPI = {
     try {
       const res = await api.get("/chat/batched", {
         params: { page, size, type, searchKeyword },
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "x-client-id": "app",
-          Accept: "application/json",
-        },
       });
       return res.data?.data?.data || [];
     } catch (error: any) {

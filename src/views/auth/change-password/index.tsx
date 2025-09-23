@@ -6,7 +6,7 @@ import React, { useState } from "react";
 import { AuthAPI } from "@/apis/AAuth";
 import Input from "@/components/input-custom";
 import { useRouter } from "next/navigation";
-import { CHANGE_PASSWORD } from "@/constants/text";
+import appText from "@/constants/appText.json";
 
 function ChangePasswordContainer() {
   const [oldPassword, setOldPassword] = useState("");
@@ -16,14 +16,14 @@ function ChangePasswordContainer() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const [alertMessage, setAlertMessage] = useState("");
-
+  const TEXT = appText.CHANGE_PASSWORD_SCREEN;
   const handleContinue = async () => {
     if (!oldPassword || !newPassword || !confirmPassword) {
-      setError("Vui lòng nhập đầy đủ thông tin!");
+      setError(TEXT.Please_enter_all_information);
       return;
     }
     if (newPassword !== confirmPassword) {
-      setError(CHANGE_PASSWORD.Passwords_do_not_match);
+      setError(TEXT.Passwords_do_not_match);
       return;
     }
 
@@ -32,7 +32,7 @@ function ChangePasswordContainer() {
       setLoading(true);
       await AuthAPI.changePassword(oldPassword, newPassword);
 
-      setAlertMessage("Đổi mật khẩu thành công!");
+      setAlertMessage(TEXT.Change_password_success);
 
       setTimeout(() => {
         setAlertMessage("");
@@ -40,25 +40,27 @@ function ChangePasswordContainer() {
       }, 1500);
     } catch (error) {
       console.error("❌ Change password failed:", error);
-      setError("Không thể đổi mật khẩu. Vui lòng thử lại.");
+      setError(TEXT.Change_password_failed);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="flex h-screen items-center justify-center ">
-      <div className="w-360 max-w-sm bg-white dark:bg-gray-900 rounded-xl p-8 space-y-6 border-gray-100 border shadow-lg min-h-120">
+    <div className="flex h-screen w-[100%] items-center justify-center ">
+      <div className=" w-[90%]  sm:w-[70%] md:w-[50%] lg:w-[30%] xl:w-[20%] bg-white dark:bg-gray-900 rounded-xl p-8 space-y-6 border-gray-100 border shadow-lg min-h-120">
         <div className="flex justify-center">
-          <img src="/assets/message.png" alt="Message" className="w-22 h-22" />
+          <img src="/assets/message.png" alt="Message" className="w-20 h-20" />
         </div>
         <div className="max-w-sm mx-auto space-y-6 ">
-          <h1 className="text-xl m-0 font-semibold text-center dark:text-white">Change password</h1>
+          <h1 className="text-xl m-0 font-semibold text-center dark:text-white pb-5">
+            Change password
+          </h1>
 
           <div className="space-y-6 ">
             <Input
               type="password"
-              label="Input Your Old Password"
+              label={TEXT.Old_password}
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
@@ -67,7 +69,7 @@ function ChangePasswordContainer() {
             />
             <Input
               type="password"
-              label="Input Your New Password"
+              label={TEXT.New_password}
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
@@ -76,7 +78,7 @@ function ChangePasswordContainer() {
             />
             <Input
               type="password"
-              label="Confirm Your New Password"
+              label={TEXT.Confirm_new_password}
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
@@ -88,14 +90,13 @@ function ChangePasswordContainer() {
           </div>
           <div className="space-y-3">
             <Button
-              label={loading ? "Đang xử lý..." : "Continue"}
+              label={loading ? "Processing..." : "Continue"}
               variant="pill"
               color="blue"
               size="lg"
               onClick={handleContinue}
               disabled={loading}
             />
-
             <LinkCustom href="/" label="Back " color="green" />
           </div>
         </div>
