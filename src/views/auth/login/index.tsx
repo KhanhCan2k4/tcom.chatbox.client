@@ -38,7 +38,7 @@ function LoginContainers() {
       sameSite: "Lax",
     });
   };
-
+ const TEXT =appText.LOGIN_SCREEN;
   const getMe = async () => {
     const res = await LoginAPI.getMe();
     setUser(res.data);
@@ -51,15 +51,15 @@ function LoginContainers() {
     const newErrors: { email?: string; password?: string } = {};
 
     if (!form.email.trim()) {
-      newErrors.email = appText.LOGIN_SCREEN.Error_email_required;
+      newErrors.email = TEXT.Error_email_required;
       hasError = true;
     } else if (form.email.length > 100) {
-      newErrors.email = appText.LOGIN_SCREEN.Error_email_too_long;
+      newErrors.email = TEXT.Error_email_too_long;
       hasError = true;
     }
 
     if (!form.password.trim()) {
-      newErrors.password = appText.LOGIN_SCREEN.Error_password_required;
+      newErrors.password = TEXT.Error_password_required;
       hasError = true;
     }
 
@@ -79,7 +79,7 @@ function LoginContainers() {
       }
     } catch (error) {
       console.error("Login failed:", error);
-      setError({ apiError: appText.LOGIN_SCREEN.Error_login_failed });
+      setError({ apiError: TEXT.Error_login_failed });
     } finally {
       setLoading(false);
     }
@@ -92,16 +92,16 @@ function LoginContainers() {
           <img src="/assets/message.png" alt="Message" className="w-16 h-16 sm:w-20 sm:h-20" />
         </div>
         <h1 className="text-lg sm:text-xl font-semibold text-center dark:text-white">
-          {appText.LOGIN_SCREEN.Welcome_title}
+          {TEXT.Welcome_title}
         </h1>
         <h2 className="text-sm sm:text-base text-center  ">
-          {appText.LOGIN_SCREEN.Welcome_subtitle}
+          {TEXT.Welcome_subtitle}
         </h2>
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
             <InputCustom
               type="email"
-              placeholder={appText.LOGIN_SCREEN.Enter_your_email}
+              placeholder={TEXT.Enter_your_email}
               label="Email"
               name="email"
               value={form.email}
@@ -115,7 +115,7 @@ function LoginContainers() {
           <div>
             <InputCustom
               type="password"
-              placeholder={appText.LOGIN_SCREEN.Enter_your_password}
+              placeholder={TEXT.Enter_your_password}
               label="Password"
               name="password"
               value={form.password}

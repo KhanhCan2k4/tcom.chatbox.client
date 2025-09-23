@@ -16,14 +16,14 @@ function ChangePasswordContainer() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const [alertMessage, setAlertMessage] = useState("");
-
+const TEXT =appText.CHANGE_PASSWORD_SCREEN;
   const handleContinue = async () => {
     if (!oldPassword || !newPassword || !confirmPassword) {
-      setError(appText.CHANGE_PASSWORD_SCREEN.Please_enter_all_information);
+      setError(TEXT.Please_enter_all_information);
       return;
     }
     if (newPassword !== confirmPassword) {
-      setError(appText.CHANGE_PASSWORD_SCREEN.Passwords_do_not_match);
+      setError(TEXT.Passwords_do_not_match);
       return;
     }
 
@@ -32,7 +32,7 @@ function ChangePasswordContainer() {
       setLoading(true);
       await AuthAPI.changePassword(oldPassword, newPassword);
 
-      setAlertMessage(appText.CHANGE_PASSWORD_SCREEN.Change_password_success);
+      setAlertMessage(TEXT.Change_password_success);
 
       setTimeout(() => {
         setAlertMessage("");
@@ -40,7 +40,7 @@ function ChangePasswordContainer() {
       }, 1500);
     } catch (error) {
       console.error("❌ Change password failed:", error);
-      setError(appText.CHANGE_PASSWORD_SCREEN.Change_password_failed);
+      setError(TEXT.Change_password_failed);
     } finally {
       setLoading(false);
     }
@@ -53,12 +53,14 @@ function ChangePasswordContainer() {
           <img src="/assets/message.png" alt="Message" className="w-20 h-20" />
         </div>
         <div className="max-w-sm mx-auto space-y-6 ">
-          <h1 className="text-xl m-0 font-semibold text-center dark:text-white pb-5">Change password</h1>
+          <h1 className="text-xl m-0 font-semibold text-center dark:text-white pb-5">
+            Change password
+          </h1>
 
           <div className="space-y-6 ">
             <Input
               type="password"
-              label={appText.CHANGE_PASSWORD_SCREEN.Old_password}
+              label={TEXT.Old_password}
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
@@ -67,7 +69,7 @@ function ChangePasswordContainer() {
             />
             <Input
               type="password"
-              label={appText.CHANGE_PASSWORD_SCREEN.New_password}
+              label={TEXT.New_password}
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
@@ -76,7 +78,7 @@ function ChangePasswordContainer() {
             />
             <Input
               type="password"
-              label={appText.CHANGE_PASSWORD_SCREEN.Confirm_new_password}
+              label={TEXT.Confirm_new_password}
               className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}

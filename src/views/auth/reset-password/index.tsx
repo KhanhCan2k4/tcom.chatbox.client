@@ -13,9 +13,10 @@ function ResetPasswordContainer() {
   const [showVerificationModal, setShowVerificationModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
+  const TEXT = appText.RESET_PASSWORD_SCREEN;
   const handleContinue = async () => {
     if (!email) {
-      setError(appText.RESET_PASSWORD_SCREEN.Please_enter_email);
+      setError(TEXT.Please_enter_email);
       return;
     }
     setError("");
@@ -23,14 +24,14 @@ function ResetPasswordContainer() {
       setLoading(true);
       await AuthAPI.sendOTP(email);
 
-      setAlertMessage(appText.RESET_PASSWORD_SCREEN.Otp_sent_success);
+      setAlertMessage(TEXT.Otp_sent_success);
       setTimeout(() => {
         setAlertMessage("");
         setShowVerificationModal(true);
       }, 1500);
     } catch (error) {
       console.error("❌ Gửi OTP thất bại:", error);
-      setError(appText.RESET_PASSWORD_SCREEN.Otp_send_failed);
+      setError(TEXT.Otp_send_failed);
     } finally {
       setLoading(false);
     }
@@ -44,15 +45,15 @@ function ResetPasswordContainer() {
         </div>
         <div className="max-w-sm mx-auto space-y-6 ">
           <h1 className="text-xl m-0 font-semibold text-center dark:text-white">
-            {appText.RESET_PASSWORD_SCREEN.tittel}
+            {TEXT.title}
           </h1>
           <p className="text-gray-600 dark:text-gray-300 text-center">
-            {appText.RESET_PASSWORD_SCREEN.Enter_email_to_get_otp}
+            {TEXT.Enter_email_to_get_otp}
           </p>
           <div className="space-y-2">
             <Input
               type="text"
-              label={appText.RESET_PASSWORD_SCREEN.Input_your_email}
+              label={TEXT.Input_your_email}
               className={`w-full px-2 py-2 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
@@ -72,7 +73,7 @@ function ResetPasswordContainer() {
             />
             <LinkCustom
               href="/login"
-              label={appText.RESET_PASSWORD_SCREEN.Back_to_login}
+              label={TEXT.Back_to_login}
               color="green"
             />
           </div>

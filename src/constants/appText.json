@@ -1,13 +1,13 @@
 {
   "CHANGE_PASSWORD_SCREEN": {
-    "tittel": "Change password",
+    "title": "Change password",
     "Passwords_do_not_match": "New password and confirm password do not match!",
     "Please_enter_all_information": "Please enter all required information!",
     "Change_password_success": "Password changed successfully!",
     "Change_password_failed": "Unable to change password. Please try again.",
-    "Old_password": "Your Old Password",
-    "New_password": "Your New Password",
-    "Confirm_new_password": "Confirm New Password",
+    "Old_password": "Your old password",
+    "New_password": "Your new password",
+    "Confirm_new_password": "Confirm new password",
     "Processing": "Processing..."
   },
   "LOGIN_SCREEN": {
@@ -16,10 +16,10 @@
     "Email_address": "Email address",
     "Enter_your_password": "Enter your password",
     "Enter_your_email": "Enter your email",
-    "Error_email_required": "Email không được để trống",
-    "Error_email_too_long": "Email quá dài",
-    "Error_password_required": "Mật khẩu không được để trống",
-    "Error_login_failed": "Đăng nhập thất bại. Vui lòng thử lại!"
+    "Error_email_required": "Email is required",
+    "Error_email_too_long": "Email is too long",
+    "Error_password_required": "Password is required",
+    "Error_login_failed": "Login failed. Please try again!"
   },
   "RESET_PASSWORD_VERIFICATIONMODAL": {
     "Please_enter_otp": "⚠️ Please enter OTP!",
@@ -36,11 +36,11 @@
     "Confirm_new_password": "Confirm new password"
   },
   "RESET_PASSWORD_SCREEN": {
-    "tittel": "Reset password",
+    "title": "Reset password",
     "Please_enter_email": "⚠️ Please enter your email!",
-    "Otp_sent_success": "OTP has been sent to your email, please check to reset your password!",
+    "Otp_sent_success": "OTP has been sent to your email. Please check to reset your password!",
     "Otp_send_failed": "Unable to send OTP. Please try again.",
-    "Enter_email_to_get_otp": "Enter your email to receive the OTP for resetting your password",
+    "Enter_email_to_get_otp": "Enter your email to receive the OTP for resetting your password.",
     "Input_your_email": "Input your email",
     "Back_to_login": "Back to login"
   },

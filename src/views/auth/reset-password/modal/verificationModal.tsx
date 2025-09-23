@@ -21,7 +21,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
   const [apiError, setApiError] = useState("");
   const [resendSuccess, setResendSuccess] = useState("");
   const [alertMessage, setAlertMessage] = useState("");
-
+  const TEXT = appText.RESET_PASSWORD_VERIFICATIONMODAL;
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleVerify = async (e?: React.FormEvent) => {
@@ -36,27 +36,27 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
     let hasError = false;
 
     if (!otp) {
-      setOtpError(appText.RESET_PASSWORD_VERIFICATIONMODAL.Please_enter_otp);
+      setOtpError(TEXT.Please_enter_otp);
       hasError = true;
     } else {
       setOtpError("");
     }
 
     if (!newPassword) {
-      setPasswordError(appText.RESET_PASSWORD_VERIFICATIONMODAL.Please_enter_new_password);
+      setPasswordError(TEXT.Please_enter_new_password);
       hasError = true;
     } else if (newPassword.length < 8 || newPassword.length > 36) {
-      setPasswordError(appText.RESET_PASSWORD_VERIFICATIONMODAL.Password_length_invalid);
+      setPasswordError(TEXT.Password_length_invalid);
       hasError = true;
     } else {
       setPasswordError("");
     }
 
     if (!confirmPassword) {
-      setConfirmPasswordError(appText.RESET_PASSWORD_VERIFICATIONMODAL.Confirm_new_password);
+      setConfirmPasswordError(TEXT.Confirm_new_password);
       hasError = true;
     } else if (confirmPassword !== newPassword) {
-      setConfirmPasswordError(appText.RESET_PASSWORD_VERIFICATIONMODAL.Confirm_password_not_match);
+      setConfirmPasswordError(TEXT.Confirm_password_not_match);
       hasError = true;
     } else {
       setConfirmPasswordError("");
@@ -69,7 +69,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
       setApiError("");
       const res = await AuthAPI.resetPassword(email, otp, newPassword);
 
-      setAlertMessage(appText.RESET_PASSWORD_VERIFICATIONMODAL.Change_password_success);
+      setAlertMessage(TEXT.Change_password_success);
 
       setTimeout(() => {
         setAlertMessage("");
@@ -78,7 +78,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
       }, 1500);
     } catch (error) {
       console.error("❌ Reset password failed:", error);
-      setApiError(appText.RESET_PASSWORD_VERIFICATIONMODAL.Reset_password_failed);
+      setApiError(TEXT.Reset_password_failed);
     } finally {
       setLoading(false);
     }
@@ -89,10 +89,10 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
       setResending(true);
       setApiError("");
       await AuthAPI.sendOTP(email);
-      setResendSuccess(appText.RESET_PASSWORD_VERIFICATIONMODAL.Resend_otp_success);
+      setResendSuccess(TEXT.Resend_otp_success);
     } catch (error) {
       console.error("❌ Resend OTP failed:", error);
-      setApiError(appText.RESET_PASSWORD_VERIFICATIONMODAL.Resend_otp_failed);
+      setApiError(TEXT.Resend_otp_failed);
     } finally {
       setResending(false);
       setTimeout(() => setResendSuccess(""), 4000);
@@ -113,7 +113,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
           <div>
             <Input
               type="text"
-              placeholder={appText.RESET_PASSWORD_VERIFICATIONMODAL.Enter_otp}
+              placeholder={TEXT.Enter_otp}
               label="Verification Code"
               name="verificationCode"
             />
@@ -123,7 +123,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
           <div>
             <Input
               type="password"
-              placeholder={appText.RESET_PASSWORD_VERIFICATIONMODAL.Enter_new_password}
+              placeholder={TEXT.Enter_new_password}
               label="New Password"
               name="newPassword"
             />
@@ -133,7 +133,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
           <div>
             <Input
               type="password"
-              placeholder={appText.RESET_PASSWORD_VERIFICATIONMODAL.Confirm_new_password}
+              placeholder={TEXT.Confirm_new_password}
               label="Confirm Password"
               name="confirmPassword"
             />

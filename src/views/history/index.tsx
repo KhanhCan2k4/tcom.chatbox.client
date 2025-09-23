@@ -261,7 +261,7 @@ export default function HistoryView() {
                     onClick={() => handleActive(index)}
                     onMore={(e: React.MouseEvent<HTMLButtonElement>) => handleMoreClick(e, index)}
                     isRenaming={renamingId === item.id}
-                    onRenameDone={(newTitle) => handleRenameDone(item.id, newTitle)}
+                    onRenameDone={(newTitle) => handleRenameDone(item.id, newTitle+"")}
                   />
                 );
               })}
