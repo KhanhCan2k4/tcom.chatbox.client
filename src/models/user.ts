@@ -1,4 +1,3 @@
-import { Role } from "./role";
 import { Token } from "./token";
 
 export interface User {
@@ -6,7 +5,8 @@ export interface User {
   email: string;
   fullname: string;
   status: number;
-  role?: Role;
+  role?: string;
+  chatId?: string;
 }
 
 export type UserDTO = {
