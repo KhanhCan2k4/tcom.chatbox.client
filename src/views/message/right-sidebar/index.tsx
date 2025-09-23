@@ -1,20 +1,19 @@
-"use client";
-import ButtonCustom from "@/components/button";
-import InputCustom from "@/components/input-custom";
-import Icons from "@/constants/icons";
+import { Direction } from "@/constants/enum";
 import { formatRelativeTime, getSnippet } from "@/helper";
 import { useSearchConversation } from "@/hooks/message/use-message";
+import useDebounce from "@/hooks/use-debounce";
+import { Message } from "@/models/message";
 import { useChat } from "@/providers/chat-provider";
+import { useMessageProvider } from "@/providers/messages-provider";
 import { useUser } from "@/providers/user-provider";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Highlighter from "react-highlight-words";
-import useDebounce from "@/hooks/use-debounce";
 import Notfound from "./not-found";
-import { useMessageProvider } from "@/providers/messages-provider";
+import ButtonCustom from "@/components/button";
+import Icons from "@/constants/icons";
+import InputCustom from "@/components/input-custom";
 import DateDropdown from "./date-dropdown";
-import { Direction } from "@/constants/enum";
-import { Message } from "@/models/message";
 
 export default function SearchSidebar({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { user } = useUser();
@@ -25,11 +24,17 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
   const [timeRange, setTimeRange] = useState<{ startedDate?: string; endedDate?: string }>({});
   const [openFilter, setOpenFilter] = useState<"time" | "sender" | null>(null);
   const debouncedKeyword = useDebounce(keyword, 500);
+  const [page, setPage] = useState(1);
+  const [listSearch, setListSearch] = useState<Message[]>([]);
+  const [hasMore, setHasMore] = useState(true);
+  const listRef = useRef<HTMLDivElement | null>(null);
+
   const { data, isLoading } = useSearchConversation(
     currentChat?.id || "",
     {
-      size: 60,
-      keyword: debouncedKeyword || "",
+      size: 20,
+      page,
+      keyword: debouncedKeyword.trim() || "",
       senderId,
       startedDate: timeRange.startedDate,
       endedDate: timeRange.endedDate,
@@ -38,6 +43,30 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
       enabled: !!debouncedKeyword || !!senderId || !!timeRange.startedDate || !!timeRange.endedDate,
     }
   );
+  useEffect(() => {
+    if (data?.data?.data) {
+      if (page === 1) {
+        setListSearch(data.data.data);
+      } else {
+        setListSearch((prev) => [...prev, ...data.data.data]);
+      }
+      setHasMore(page < data.data.totalPage);
+    }
+  }, [data]);
+
+  useEffect(() => {
+    setPage(1);
+    setListSearch([]);
+  }, [debouncedKeyword, senderId, timeRange]);
+
+  const handleScroll = () => {
+    if (!listRef.current || isLoading || !hasMore) return;
+    const { scrollTop, scrollHeight, clientHeight } = listRef.current;
+
+    if (scrollHeight - scrollTop - clientHeight < 50) {
+      setPage((p) => p + 1);
+    }
+  };
 
   const handleJumpMessage = async (m: Message) => {
     const el = document.getElementById(m.id);
@@ -51,7 +80,6 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
       setTargetMessageId(m.id);
       await fetchMessages(currentChat?.id, m.createdAt.toString(), Direction.Both);
     }
-
     onClose();
   };
 
@@ -168,12 +196,12 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
               </div>
             </div>
           </div>
-          <div className="flex-1 overflow-y-auto">
-            {isLoading ? (
+          <div className="flex-1 overflow-y-auto" ref={listRef} onScroll={handleScroll}>
+            {isLoading && page === 1 ? (
               <p className="text-sm text-gray-500">Loading...</p>
-            ) : data?.data.messages?.length ? (
+            ) : listSearch.length ? (
               <ul>
-                {data.data.messages.map((m) => {
+                {listSearch.map((m) => {
                   const isMe = m.createdByUserId === user?.sub;
                   const sender = isMe
                     ? { fullname: "You", avatar: user?.email }
@@ -185,10 +213,7 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
                     <li
                       key={m.id}
                       onClick={() => handleJumpMessage(m)}
-                      className="flex items-start gap-3 cursor-pointer p-3 
-                                                border-b border-gray-200 dark:border-gray-700
-                                                hover:bg-blue-50 dark:hover:bg-blue-900/30
-                                                transition-colors"
+                      className="flex items-start gap-3 cursor-pointer p-3 border-b border-gray-200 dark:border-gray-700 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
                     >
                       <Image
                         src={`https://avatar.iran.liara.run/username?username=${sender.avatar || "U"}`}
@@ -221,6 +246,9 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
               </ul>
             ) : (
               <Notfound />
+            )}
+            {isLoading && page > 1 && (
+              <div className="w-6 h-6 border-3 border-t-blue-500 border-gray-300 rounded-full animate-spin"></div>
             )}
           </div>
         </div>

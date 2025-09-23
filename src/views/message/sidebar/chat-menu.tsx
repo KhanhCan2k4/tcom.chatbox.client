@@ -36,7 +36,7 @@ export default function ChatMenu({ chatId, openMenuId, setOpenMenuId, onDelete }
   }, [isOpen, setOpenMenuId]);
 
   return (
-    <div className="relative inline-block">
+    <div className="relative flex">
       {/* Button */}
       <button
         ref={buttonRef}

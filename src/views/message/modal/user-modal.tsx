@@ -1,6 +1,7 @@
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import UserApi from "@/apis/AUser";
 import ModalCustom from "@/components/modal-custom";
+import Icons from "@/constants/icons";
 import { IModal } from "@/constants/interface";
 import MODAL_TYPES from "@/constants/modal-type";
 import SIZE from "@/constants/size";
@@ -25,6 +26,7 @@ export default function UserModal({ modal, setModal }: TUserModalProps) {
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [search, setSearch] = useState("");
   const router = useRouter();
   const { setCurrentChat } = useChat();
 
@@ -33,7 +35,6 @@ export default function UserModal({ modal, setModal }: TUserModalProps) {
     const filters: TUserFilter = {
       page: pageNumber,
       size: SIZE.USER,
-      status: 1,
     };
     const userData = (await UserApi.getUsers(filters)).data;
 
@@ -87,7 +88,37 @@ export default function UserModal({ modal, setModal }: TUserModalProps) {
   return (
     <>
       {modal?.type === MODAL_TYPES.VIEW && (
-        <ModalCustom title="User" size="lg" open onClose={() => setModal(null)} isLoading={loading}>
+        <ModalCustom
+          title="New Chat"
+          size="lg"
+          open
+          onClose={() => setModal(null)}
+          isLoading={loading}
+        >
+          <div
+            className={`relative w-full pb-3 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 transition-colors`}
+          >
+            <input
+              type="text"
+              placeholder="Search chat..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full pl-10 pr-9 py-2 rounded-full border border-gray-300 dark:border-gray-600
+        bg-white dark:bg-gray-900 text-sm focus:ring-2 focus:ring-blue-500
+        focus:border-blue-500 outline-none transition-all"
+            />
+            <Icons.SearchIcon className="absolute left-3 top-1/3 -translate-y-1/3 w-5 h-5 text-gray-400 " />
+
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                className="absolute right-3 top-1/3 -translate-y-1/3 text-gray-400 hover:text-gray-700 cursor-pointer"
+              >
+                <Icons.IoIosClose className="w-5 h-5" />
+              </button>
+            )}
+          </div>
           <div
             className="max-h-[400px] overflow-y-auto"
             onScroll={(e) => {
@@ -123,6 +154,9 @@ export default function UserModal({ modal, setModal }: TUserModalProps) {
                     </span>
                     <span className="text-sm text-gray-500">{user.email}</span>
                   </div>
+                </div>
+                <div className="bg-blue-200 px-3 rounded-full flex items-center py-1">
+                  <span className="text-xs text-blue-900 font-semibold">{user.role?.name}</span>
                 </div>
               </Link>
             ))}
