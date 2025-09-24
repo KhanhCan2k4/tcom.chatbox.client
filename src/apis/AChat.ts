@@ -1,3 +1,4 @@
+import { API_END_POINTS } from "@/constants/end-points";
 import { TChatFilter } from "@/constants/types";
 import api from "@/lib/api";
 import { ApiResponse } from "@/models/api-response";
@@ -11,7 +12,9 @@ export const ChatAPI = {
   async getChats(filters: TChatFilter) {
     const query = buildQuery(filters);
     try {
-      const res = await api.get<PaginatedResponse<Chat>>(`/chat/batched?${query}`);
+      const res = await api.get<PaginatedResponse<Chat>>(
+        API_END_POINTS.CONVERSATIONS.GET_LIST(query)
+      );
       if (res.data.statusCode !== 200) {
         console.error("Error fetching chats:", res.data.message);
       }
@@ -22,7 +25,7 @@ export const ChatAPI = {
   },
   async renameChat(id: string, newTitle: string) {
     try {
-      const res = await api.put(`/chat`, {
+      const res = await api.put(API_END_POINTS.CONVERSATIONS.UPDATE, {
         id,
         title: newTitle,
       });
@@ -34,9 +37,7 @@ export const ChatAPI = {
   },
   async deleteChat(id: string) {
     try {
-      const res = await api.delete(`/chat/${id}`, {
-        data: { id },
-      });
+      const res = await api.delete(API_END_POINTS.CONVERSATIONS.DELETE(id));
       return res.data;
     } catch (error: any) {
       console.error("❌ Delete failed:", JSON.stringify(error.response?.data || error, null, 2));
@@ -57,7 +58,7 @@ export const ChatAPI = {
 
   async getChat(chatId: string) {
     try {
-      const res = await api.get<ApiResponse<Chat>>(`/chat/${chatId}`);
+      const res = await api.get<ApiResponse<Chat>>(API_END_POINTS.CONVERSATIONS.DETAIL(chatId));
       if (res.data.statusCode !== 200) {
         throw new CustomError(res.data.message.toString(), res.data.statusCode);
       }
@@ -71,7 +72,7 @@ export const ChatAPI = {
   },
   async creatNewChat(newChat: CreateChatDTO) {
     try {
-      const res = await api.post<ApiResponse<Chat>>(`/chat`, newChat);
+      const res = await api.post<ApiResponse<Chat>>(API_END_POINTS.CONVERSATIONS.CREATE, newChat);
       if (res.data.statusCode !== 200) {
         console.error("Error fetching chats:", res.data.message);
       }
@@ -81,6 +82,3 @@ export const ChatAPI = {
     }
   },
 };
-function buildChatQuery(filters: TChatFilter) {
-  throw new Error("Function not implemented.");
-}
