@@ -95,7 +95,10 @@ export default function ChatContainer() {
 
   const handleJumpToBottom = async () => {
     await fetchMessages(routeChatId);
-    requestAnimationFrame(() => scrollToBottom());
+    requestAnimationFrame(() => {
+      setIsAtBottom(true);
+      scrollToBottom();
+    });
   };
 
   const updateChatLastMessage = (messageData: Message) => {
@@ -178,7 +181,7 @@ export default function ChatContainer() {
 
         let newOnes: Message[] = [];
         if (currentChat?.id === chatId) {
-          newOnes = unreadMessages.filter((u) => !prev.some((msg) => msg.id === u.id));
+          newOnes = unreadMessages.filter((u) => !prev.some((msg) => msg.id === u.id)).reverse();
         }
         const result = [...newOnes, ...updated];
 
@@ -193,6 +196,9 @@ export default function ChatContainer() {
       setHasNewMessage(false);
     }
   }, [isAtBottom, hasNewMessage]);
+  useEffect(() => {
+    console.log("isAtBottom", isAtBottom);
+  }, [isAtBottom]);
 
   return (
     <div className="flex flex-col h-screen w-full relative bg-gray-50 dark:bg-gray-900 overflow-hidden transition-colors">
@@ -245,38 +251,36 @@ export default function ChatContainer() {
         </AnimatePresence>
       </div>
       <AnimatePresence>
-        {hasNewMessage && (
+        {(hasNewMessage || !isAtBottom) && (
           <motion.button
-            key="scroll-to-bottom-new"
+            key="scroll-to-bottom"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="flex gap-3 items-center absolute bottom-24 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-800 py-2 px-3 rounded-full shadow-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
             onClick={() => {
               scrollToBottom();
               handleJumpToBottom();
-              setHasNewMessage(false);
+              if (hasNewMessage) setHasNewMessage(false);
             }}
+            className={`absolute bottom-24 left-1/2 -translate-x-1/2 
+        bg-white dark:bg-gray-800 rounded-full shadow-md border 
+        border-gray-200 dark:border-gray-700 hover:bg-gray-50 
+        dark:hover:bg-gray-700 p-2.5`}
           >
-            <span className="text-gray-600">Tin nhắn mới</span>
-            <Icons.HiOutlineChevronDoubleDown className="text-gray-600" />
-          </motion.button>
-        )}
-        {!isAtBottom && !hasNewMessage && (
-          <motion.button
-            key="scroll-to-bottom-button"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.2 }}
-            className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-800 p-2 rounded-full shadow-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
-            onClick={() => handleJumpToBottom()}
-          >
-            <Icons.IoArrowDownOutline size={22} className="text-gray-800 dark:text-gray-100" />
+            {hasNewMessage && (
+              <span
+                className="absolute -top-1 -right-1 w-3 h-3
+                     bg-green-500 border border-white dark:border-gray-800
+                     rounded-full"
+              />
+            )}
+
+            <Icons.HiOutlineChevronDoubleDown size={22} className="text-gray-600" />
           </motion.button>
         )}
       </AnimatePresence>
+
       <div className="p-3 sticky bottom-0 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex items-center gap-3 shadow-sm">
         <MessageInput
           placeholder="Type your message..."

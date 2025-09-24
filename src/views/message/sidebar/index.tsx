@@ -162,7 +162,6 @@ export function MessageSidebarContainer() {
     if (!messages || messages.length === 0) return chats;
 
     const latestMessage = messages[0];
-    console.log("latestMessage: ", latestMessage);
 
     const updatedChats = chats.map((chat) =>
       chat.id === chatId ? { ...chat, lastMessage: latestMessage } : chat
@@ -281,13 +280,13 @@ export function MessageSidebarContainer() {
 
   // update tab title and manage status when user leaves/re-tabs chat
   useEffect(() => {
-    if (currentChat) {
-      document.title = `${currentChat.receiver?.fullname ?? "Chat"} | ${originalTitleRef.current}`;
-    } else {
-      document.title = originalTitleRef.current;
-    }
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
+        if (currentChat) {
+          document.title = `${currentChat.receiver?.fullname ?? "Chat"} | ${originalTitleRef.current}`;
+        } else {
+          document.title = originalTitleRef.current;
+        }
         if (currentChat) {
           const messageIds = urMessages?.map((msg) => msg.id) ?? [];
 
