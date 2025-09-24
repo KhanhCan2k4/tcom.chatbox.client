@@ -38,24 +38,26 @@ function ResetPasswordContainer() {
   };
 
   return (
-<div className="flex h-screen items-center justify-center">
-  <div className="w-[85%] mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 space-y-6 border-gray-100 border shadow-lg">
-    <img
-      src="/assets/TcomMainLogo.png"
-      alt="Message"
-      className="w-36 mb-12 items-start"
-    />
-    <div className="flex flex-col items-center space-y-1">
-      <h1 className="text-3xl font-semibold text-center text-blue-700 dark:text-white">
-        {TEXT.title}
-      </h1>
-      <h2 className="text-sm sm:text-base text-center text-gray-900 dark:text-gray-300">
-        {TEXT.Enter_email_to_get_otp}
-      </h2>
-    </div>
-    <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); handleContinue(); }}>
-      <div>
-         <Input
+    <div className="flex h-screen items-center justify-center">
+      <div className="w-[85%] mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 space-y-6 border-gray-100 border shadow-lg">
+        <img src="/assets/TcomMainLogo.png" alt="Message" className="w-36 mb-12 items-start" />
+        <div className="flex flex-col items-center space-y-1">
+          <h1 className="text-3xl font-semibold text-center text-blue-700 dark:text-white">
+            {TEXT.title}
+          </h1>
+          <h2 className="text-sm sm:text-base text-center text-gray-900 dark:text-gray-300">
+            {TEXT.Enter_email_to_get_otp}
+          </h2>
+        </div>
+        <form
+          className="space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleContinue();
+          }}
+        >
+          <div>
+            <Input
               type="text"
               label={TEXT.Input_your_email}
               className={`w-full px-2 py-2 border rounded-3xl dark:bg-gray-900 ${
@@ -64,32 +66,31 @@ function ResetPasswordContainer() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-        {error && <p className="text-yellow-500 text-sm">{error}</p>}
+            {error && <p className="text-yellow-500 text-sm">{error}</p>}
+          </div>
+          <Button
+            label={loading ? "Loading..." : "Continue"}
+            variant="pill"
+            size="lg"
+            color="blue"
+            disabled={loading}
+          />
+        </form>
+        <div className="flex justify-center">
+          <LinkCustom href="/login" label={TEXT.Back_to_login} color="green" />
+        </div>
+        <VerificationModal
+          show={showVerificationModal}
+          email={email}
+          onClose={() => setShowVerificationModal(false)}
+        />
       </div>
-      <Button
-        label={loading ? "Loading..." : "Continue"}
-        variant="pill"
-        size="lg"
-        color="blue"
-        disabled={loading}
-      />
-    </form>
-    <div className="flex justify-center">
-      <LinkCustom href="/login" label={TEXT.Back_to_login} color="green" />
+      {alertMessage && (
+        <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
+          {alertMessage}
+        </div>
+      )}
     </div>
-    <VerificationModal
-      show={showVerificationModal}
-      email={email}
-      onClose={() => setShowVerificationModal(false)}
-    />
-  </div>
-  {alertMessage && (
-    <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
-      {alertMessage}
-    </div>
-  )}
-</div>
-
   );
 }
 

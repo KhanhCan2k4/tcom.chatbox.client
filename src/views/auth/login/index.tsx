@@ -88,16 +88,15 @@ function LoginContainers() {
   return (
     <div className="flex h-screen items-center justify-center">
       <div className="w-[90%] mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 space-y-6 border-gray-100 border shadow-lg">
-     
-  <img src="/assets/TcomMainLogo.png" alt="Message" className="w-36 mb-12 items-start" />
-   <div className="flex flex-col items-center space-y-1">
-  <h1 className="text-3xl  font-semibold text-center text-blue-700 dark:text-white">
-    {TEXT.Title}
-  </h1>
-  <h2 className="text-sm sm:text-base text-center text-gray-900">
-    {TEXT.Welcome_subtitle}
-  </h2>
-</div>
+        <img src="/assets/TcomMainLogo.png" alt="Message" className="w-36 mb-12 items-start" />
+        <div className="flex flex-col items-center space-y-1">
+          <h1 className="text-3xl  font-semibold text-center text-blue-700 dark:text-white">
+            {TEXT.Title}
+          </h1>
+          <h2 className="text-sm sm:text-base text-center text-gray-900">
+            {TEXT.Welcome_subtitle}
+          </h2>
+        </div>
 
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
@@ -143,11 +142,8 @@ function LoginContainers() {
             <LinkCustom href="/" label="Back" color="green" />
           </div>
           <LinkCustom label="Forgot password?" href={URLS.AUTH.RESET_PASSWORD} />
-          
         </div>
-        
       </div>
-          
     </div>
   );
 }
