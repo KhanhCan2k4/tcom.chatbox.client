@@ -155,21 +155,12 @@ export default function HistoryView() {
     },
     {
       icon: (
-        <button className="cursor-pointer">
-          <Icons.FaQuestionCircle />
-        </button>
-      ),
-      name: "About us",
-      action: () => alert("About us"),
-    },
-    {
-      icon: (
-        <button className="cursor-pointer">
+        <button className="cursor-pointer t">
           {" "}
-          <Icons.TbMessageChatbotFilled />
+          <Icons.RiChatNewLine />
         </button>
       ),
-      name: "New Chat",
+      name: "Create New Conversation",
       action: () => {
         setCSelected(null);
         setSelectdChatAction(null);
@@ -179,7 +170,7 @@ export default function HistoryView() {
     {
       icon: (
         <button className="cursor-pointer">
-          <Icons.FaHistory />
+          <Icons.BsSearch />
         </button>
       ),
       name: "Search Conversation",
@@ -192,9 +183,9 @@ export default function HistoryView() {
   }
   return (
     <div
-      className={`h-screen relative flex flex-col transition-all duration-300 ease-in-out 
-        ${isHistoryOpen ? "w-[260px]" : "w-12"} 
-        bg-gray-100 dark:bg-[#181818]`}
+      className={`h-screen relative flex flex-col transition-all duration-300 ease-in-out
+    ${isHistoryOpen ? "w-full sm:w-[260px]" : "w-12"} 
+    bg-gray-100 dark:bg-[#181818] z-50`}
     >
       <div className="menu pt-3 px-3 flex items-center justify-between">
         {isHistoryOpen && (
@@ -221,7 +212,7 @@ export default function HistoryView() {
           {sidebarActionsItem.map((item, index) => (
             <div key={index} className="relative group flex justify-center">
               <button
-                className="p-2 rounded hover:bg-gray-200 dark:hover:bg-[#424242] 
+                className="p-2   rounded hover:bg-gray-200 dark:hover:bg-[#424242] 
                 dark:text-white transition-colors flex items-center justify-center"
                 onClick={item.action}
               >
@@ -283,24 +274,28 @@ export default function HistoryView() {
         <button
           className={`profile w-full flex items-center justify-center rounded-xl py-2
           transition-all duration-300 hover:bg-gray-300 dark:hover:bg-[#e9e4e4]
-          cursor-pointer ${isProfileModalOpen ? "bg-white dark:bg-[#232323]" : ""}`}
+          cursor-pointer ${isProfileModalOpen ? "bg-gray-200 dark:bg-[#232323]" : ""}`}
           onClick={handleProfileClick}
         >
           {isHistoryOpen ? (
             <>
-              <UserItem
-                avatar={<Image src={logo} alt="logo" className="rounded-full w-7 h-7" />}
-                name={user?.fullname + ""}
-              />
+              <UserItem name={user?.fullname + ""} />
               <Icons.IoIosArrowUp className="mr-2 text-xl text-black dark:text-white" />
             </>
           ) : (
-            <Image src={logo} alt="logo" className="rounded-full w-7 h-7" />
+            <div className="relative w-full h-full">
+              <Image
+                src={`https://avatar.iran.liara.run/username?username=${user?.fullname + "" || "U"}`}
+                alt={""}
+                width={50}
+                height={50}
+                className="rounded-full"
+              />
+            </div>
           )}
         </button>
       </div>
 
-      {/* Modals */}
       <SearchModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       {selectedChatAction && (
         <>

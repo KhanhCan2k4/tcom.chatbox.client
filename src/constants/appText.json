@@ -11,8 +11,8 @@
     "Processing": "Processing..."
   },
   "LOGIN_SCREEN": {
-    "Welcome_title": "Welcome TCOM",
-    "Welcome_subtitle": "You will experience more with Tcom when you log in!",
+    "Title": "Login",
+    "Welcome_subtitle": "Enjoy a better experience with Tcom every time you log in!",
     "Email_address": "Email address",
     "Enter_your_password": "Enter your password",
     "Enter_your_email": "Enter your email",

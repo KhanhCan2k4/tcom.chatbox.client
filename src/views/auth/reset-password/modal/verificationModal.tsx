@@ -103,11 +103,11 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
 
   return (
     <div className="fixed inset-0 flex items-center justify-center bg-white dark:bg-neutral-900 z-50">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl  w-9/10  p-6  max-w-sm shadow-lg border-gray-200 border-1">
-        <div className="flex justify-center mb-5 pt-10">
-          <img src="/assets/message.png" alt="Message" className="w-20 h-20 " />
-        </div>
-        <h2 className=" font-bold text-center text-xl  dark:text-white mb-5 ">Reset Password</h2>
+      <div className="bg-white dark:bg-gray-900 rounded-2xl  w-[100%] p-6  max-w-sm shadow-lg  border-gray-200 border-1">
+        <img src="/assets/TcomMainLogo.png" alt="Message" className="w-36 mb-12 items-start" />
+        <h2 className=" font-bold text-center text-2xl text-blue-700 dark:text-white mb-5 ">
+          Reset Password
+        </h2>
 
         <form ref={formRef} className="space-y-4">
           <div>
@@ -144,8 +144,8 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
 
           {apiError && <p className="text-yellow-500 text-sm">{apiError}</p>}
 
-          <div className="flex flex-col gap-3 mt-5 pb-10">
-            <div className="flex gap-2 justify-end">
+          <div className="flex flex-col gap-3 mt-5 ">
+            <div className="flex gap-2 justify-end ">
               <ButtonCustom
                 label={resending ? "Resending..." : "Resend "}
                 onClick={handleResendOTP}

@@ -87,14 +87,18 @@ function LoginContainers() {
 
   return (
     <div className="flex h-screen items-center justify-center">
-      <div className="w-[80%] mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 space-y-6 border-gray-100 border shadow-lg">
-        <div className="flex justify-center">
-          <img src="/assets/message.png" alt="Message" className="w-16 h-16 sm:w-20 sm:h-20" />
-        </div>
-        <h1 className="text-lg sm:text-xl font-semibold text-center dark:text-white">
-          {TEXT.Welcome_title}
-        </h1>
-        <h2 className="text-sm sm:text-base text-center  ">{TEXT.Welcome_subtitle}</h2>
+      <div className="w-[90%] mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 space-y-6 border-gray-100 border shadow-lg">
+     
+  <img src="/assets/TcomMainLogo.png" alt="Message" className="w-36 mb-12 items-start" />
+   <div className="flex flex-col items-center space-y-1">
+  <h1 className="text-3xl  font-semibold text-center text-blue-700 dark:text-white">
+    {TEXT.Title}
+  </h1>
+  <h2 className="text-sm sm:text-base text-center text-gray-900">
+    {TEXT.Welcome_subtitle}
+  </h2>
+</div>
+
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
             <InputCustom
@@ -104,7 +108,7 @@ function LoginContainers() {
               name="email"
               value={form.email}
               onChange={handleChange}
-              className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+              className={`w-full h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error.email ? "border-yellow-500" : "border-gray-300"
               }`}
             />
@@ -118,7 +122,7 @@ function LoginContainers() {
               name="password"
               value={form.password}
               onChange={handleChange}
-              className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+              className={`w-full h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error.password ? "border-yellow-500" : "border-gray-300"
               }`}
             />
@@ -134,10 +138,16 @@ function LoginContainers() {
             disabled={loading}
           />
         </form>
-        <div className="flex justify-center">
+        <div className="flex justify-between">
+          <div className="flex justify-start">
+            <LinkCustom href="/" label="Back" color="green" />
+          </div>
           <LinkCustom label="Forgot password?" href={URLS.AUTH.RESET_PASSWORD} />
+          
         </div>
+        
       </div>
+          
     </div>
   );
 }
