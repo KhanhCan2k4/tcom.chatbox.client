@@ -23,6 +23,7 @@ export default function ChatContainer() {
     useMessageProvider();
 
   const [isAtBottom, setIsAtBottom] = useState(true);
+  const [hasNewMessage, setHasNewMessage] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const params = useParams();
   const routeChatId = params?.slug as string;
@@ -92,6 +93,11 @@ export default function ChatContainer() {
     }
   };
 
+  const handleJumpToBottom = async () => {
+    await fetchMessages(routeChatId);
+    requestAnimationFrame(() => scrollToBottom());
+  };
+
   const updateChatLastMessage = (messageData: Message) => {
     setCurrentChat((prev) =>
       prev
@@ -135,8 +141,7 @@ export default function ChatContainer() {
       });
 
       if (isAtBottom) {
-        requestAnimationFrame(() => scrollToBottom());
-        fetchMessages(currentChat?.id);
+        setHasNewMessage(true);
       }
     };
 
@@ -181,6 +186,13 @@ export default function ChatContainer() {
       });
     }
   }, [unreadMessages, currentChat]);
+
+  // When user scrolls to bottom → reset badge
+  useEffect(() => {
+    if (isAtBottom && hasNewMessage) {
+      setHasNewMessage(false);
+    }
+  }, [isAtBottom, hasNewMessage]);
 
   return (
     <div className="flex flex-col h-screen w-full relative bg-gray-50 dark:bg-gray-900 overflow-hidden transition-colors">
@@ -233,7 +245,25 @@ export default function ChatContainer() {
         </AnimatePresence>
       </div>
       <AnimatePresence>
-        {!isAtBottom && (
+        {hasNewMessage && (
+          <motion.button
+            key="scroll-to-bottom-new"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            transition={{ duration: 0.2 }}
+            className="flex gap-3 items-center absolute bottom-24 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-800 py-2 px-3 rounded-full shadow-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
+            onClick={() => {
+              scrollToBottom();
+              handleJumpToBottom();
+              setHasNewMessage(false);
+            }}
+          >
+            <span className="text-gray-600">Tin nhắn mới</span>
+            <Icons.HiOutlineChevronDoubleDown className="text-gray-600" />
+          </motion.button>
+        )}
+        {!isAtBottom && !hasNewMessage && (
           <motion.button
             key="scroll-to-bottom-button"
             initial={{ opacity: 0, y: 20 }}
@@ -241,7 +271,7 @@ export default function ChatContainer() {
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.2 }}
             className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-white dark:bg-gray-800 p-2 rounded-full shadow-md border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
-            onClick={() => scrollToBottom()}
+            onClick={() => handleJumpToBottom()}
           >
             <Icons.IoArrowDownOutline size={22} className="text-gray-800 dark:text-gray-100" />
           </motion.button>

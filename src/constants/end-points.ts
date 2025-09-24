@@ -6,10 +6,22 @@ const API_END_POINTS = {
     LOGIN: `/auth/login`,
     FORGOT_PASSWORD: `/auth/forgot-password`,
     RESET_PASSWORD: `/auth/reset-password`,
+    CHANGE_PASSWORD: `/auth/change-password`,
     ME: `/auth/me`,
   },
   MESSAGES: {
+    GET_LIST: `/messages`,
     SEARCH_IN_MESSAGES: (chatId: string) => `/messages/${chatId}/search`,
+  },
+  CONVERSATIONS: {
+    GET_LIST: (query: string) => `/chat/batched?${query}`,
+    CREATE: `/chat`,
+    UPDATE: `/chat`,
+    DELETE: (id: string) => `/chat/${id}`,
+    DETAIL: (chatId: string) => `/chat/${chatId}`,
+  },
+  USERS: {
+    GET_LIST: (query: string) => `/users?${query}`,
   },
 };
 

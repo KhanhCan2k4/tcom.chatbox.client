@@ -9,7 +9,9 @@ export const MessageAPI = {
   async getMessages(filters: TMessageFilter) {
     const query = buildQuery(filters);
     try {
-      const res = await api.get<CursorPaginatedResponse<Message>>(`/messages?${query}`);
+      const res = await api.get<CursorPaginatedResponse<Message>>(
+        `${API_END_POINTS.MESSAGES.GET_LIST}?${query}`
+      );
       if (res.data.statusCode !== 200) {
         console.error("Error fetching message:", res.data.message);
       }

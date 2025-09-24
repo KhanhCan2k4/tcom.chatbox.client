@@ -43,6 +43,8 @@ import { PiDotsThreeBold } from "react-icons/pi";
 import { GoTrash } from "react-icons/go";
 import { BsSearch } from "react-icons/bs";
 import { RiChatNewLine } from "react-icons/ri";
+import { HiOutlineChevronDoubleDown } from "react-icons/hi";
+
 const Icons: any = {
   RiChatNewLine,
   BsSearch,
@@ -101,6 +103,7 @@ const Icons: any = {
   PiDotsThreeBold,
   GoTrash,
   IoIosClose,
+  HiOutlineChevronDoubleDown,
 };
 
 export default Icons;
