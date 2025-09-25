@@ -87,8 +87,8 @@ function LoginContainers() {
 
   return (
     <div className="w-full  flex h-screen items-center justify-center">
-     <div className=" w-1/4   mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 py-10 border-gray-100 border shadow-lg flex flex-col justify-center">
-       <div className="flex items-center justify-center">
+      <div className=" w-1/4   mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 py-10 border-gray-100 border shadow-lg flex flex-col justify-center">
+        <div className="flex items-center justify-center">
           <img src="/assets/TcomMainLogo.png" alt="Message" className="w-48 " />
         </div>
 
@@ -119,7 +119,6 @@ function LoginContainers() {
           <div>
             <InputCustom
               type="password"
-             
               placeholder={TEXT.Enter_your_password}
               label="Password"
               name="password"

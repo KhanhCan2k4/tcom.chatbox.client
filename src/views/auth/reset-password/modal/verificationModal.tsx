@@ -108,7 +108,9 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
         <div className="flex items-center justify-center">
           <img src="/assets/TcomMainLogo.png" alt="Message" className="w-48 " />
         </div>
-        <h2 className=" font-bold text-center text-2xl  dark:text-white mb-3 mt-3 ">Reset Password</h2>
+        <h2 className=" font-bold text-center text-2xl  dark:text-white mb-3 mt-3 ">
+          Reset Password
+        </h2>
 
         <form ref={formRef} className="space-y-4">
           <div>
@@ -153,19 +155,19 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               <ButtonCustom
                 label={resending ? "Resending..." : "Resend "}
                 onClick={handleResendOTP}
-                variant="color"    
+                variant="color"
                 color="blue"
                 disabled={resending}
               />
-             
+
               <ButtonCustom
                 label={loading ? "Processing..." : "Change Password"}
                 onClick={handleVerify}
                 variant="submit"
                 color="blue"
                 disabled={loading}
-              /> 
-            </div>          
+              />
+            </div>
           </div>
         </form>
       </div>

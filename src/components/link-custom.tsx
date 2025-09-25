@@ -12,14 +12,13 @@ export default function LinkCustom({ href, icon, label, color = "blue" }: ILinkP
     ? `font-semibold text-${color}-600 hover:text-${color}-600`
     : "font-normal ";
 
-return (
-  <Link
-    href={href}
-    className={`flex items-center gap-2 px-2 py-1 rounded transition text-blue-700`}
-  >
-    {icon && <span>{icon}</span>}
-    <span className="underline">{label}</span>
-  </Link>
-);
-
+  return (
+    <Link
+      href={href}
+      className={`flex items-center gap-2 px-2 py-1 rounded transition text-blue-700`}
+    >
+      {icon && <span>{icon}</span>}
+      <span className="underline">{label}</span>
+    </Link>
+  );
 }
