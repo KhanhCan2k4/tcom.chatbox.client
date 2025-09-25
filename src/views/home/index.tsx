@@ -17,6 +17,10 @@ import { IChatHistoryItem } from "@/constants/interface";
 import ToastCustom from "@/components/toast-custom";
 import { useToast } from "@/providers/toast-provider";
 import { TFetchChatBotCallbacks } from "@/constants/types";
+import Greeting from "../home/greeting";
+import ModeItem from "./mode-item";
+import AdminSupportModal from "./modals/admin-support-modal";
+import { useUser } from "@/providers/user-provider";
 
 interface IMessage {
   role: Role;
@@ -37,9 +41,13 @@ export default function HomeView() {
   const [currentDisplayResponse, setCurrentDisplayResponse] = useState("");
   const [isOpenLoginModal, setIsOpenLoginModal] = useState<boolean>(false);
   const { setHistoryList } = useChatBoxHistory();
+  const { user } = useUser();
   const { addToast } = useToast();
   const DURATION_CHAT_NOT_EXTITS = 3000;
   const TYPING_SPEED = 5;
+  const MODES = ["Chatbox AI", "Friendly admin"];
+  const [seletedMode, setSelectedMode] = useState<number>(0);
+  const [isNewSupport, setIsNewSupport] = useState<boolean>(false);
   const fetchChatBotAPIResponse = async (
     userMessage: string,
     callbacks: TFetchChatBotCallbacks
@@ -59,7 +67,6 @@ export default function HomeView() {
           callbacks.onError?.(err);
         },
       });
-
       return response;
     } catch (error) {
       setLoading(false);
@@ -78,6 +85,10 @@ export default function HomeView() {
     const userMsg = { role: Role.User, content: value };
     setMessages((prev) => [...prev, userMsg]);
     setCurrentDisplayResponse("");
+    // if (seletedMode === 1) {
+    //   await createNewChatWithRandomAdmin(value);
+    //   return;
+    // }
     setMessages((prev) => [...prev, { role: Role.Bot, content: "" }]);
     let chunksString = "";
     await fetchChatBotAPIResponse(value, {
@@ -96,7 +107,7 @@ export default function HomeView() {
         chunksString += content;
         if (content.length < 100) {
           setQueueResponseMessage((prev) => [...prev, content]);
-        } else if (content.length < 150) {
+        } else if (content.length < 300) {
           const parts: string[] = [];
           for (let i = 0; i < content.length; i += 3) {
             parts.push(content.slice(i, i + 3));
@@ -184,6 +195,26 @@ export default function HomeView() {
     }
   };
 
+  const createNewChatWithRandomAdmin = async (value: string) => {
+    setIsNewSupport(true);
+    try {
+      // const data = await ChatAPI.creatNewChat({
+      //   message: value,
+      //   receiverId: "",
+      // });
+      router.push("/messages");
+    } catch (error) {
+      console.log("error", error);
+      addToast({
+        message: "Try again",
+        position: "top-center",
+        type: "error",
+      });
+    } finally {
+      setIsNewSupport(false);
+    }
+  };
+
   useEffect(() => {
     if (!chatId) {
       setMessages([]);
@@ -228,9 +259,22 @@ export default function HomeView() {
                   ${chatId || hasMessages ? "bottom-0 z-10 top-auto left-1/2 -translate-x-1/2 translate-y-0" : "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"}`}
           >
             <div className="w-full text-center">
-              {!chatId && !hasMessages && (
-                <h1 className="text-2xl font-bold uppercase mb-5">ask Tcom</h1>
+              {!chatId && !hasMessages && <Greeting />}
+
+              {!chatId && !hasMessages && user && (
+                <div className="flex gap-2 items-center mb-6 justify-center">
+                  <span className="font-bold">Mode:</span>
+                  {MODES.map((item, index) => (
+                    <ModeItem
+                      onClick={() => setSelectedMode(index)}
+                      isActice={index === seletedMode}
+                      name={item}
+                      description="a"
+                    />
+                  ))}
+                </div>
               )}
+
               <MessageInput
                 placeholder="Ask me something..."
                 onSend={handleSend}
@@ -241,6 +285,7 @@ export default function HomeView() {
         </div>
       </div>
       <RequiredLoginModal isOpen={isOpenLoginModal} />
+      <AdminSupportModal isOpen={isNewSupport} />
       <ToastCustom />
     </div>
   );

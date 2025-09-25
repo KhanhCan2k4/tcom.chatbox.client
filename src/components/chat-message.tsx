@@ -13,7 +13,7 @@ import TcomLogo from "../../public/assets/tcom_logo.png";
 export default function ChatMessage({ role, label, isComplated, error }: TChatMessageProps) {
   const isUser = role === Role.User;
   const { addToast } = useToast();
-
+  console.log("aaa-----", label);
   const handleCopy = async () => {
     try {
       if (navigator && navigator.clipboard) {
