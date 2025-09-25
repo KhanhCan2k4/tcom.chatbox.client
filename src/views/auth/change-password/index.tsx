@@ -47,16 +47,13 @@ function ChangePasswordContainer() {
   };
 
   return (
-    <div className="flex w-[90%] h-screen items-center justify-center">
-      <div className=" mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 space-y-6 border-gray-100 border shadow-lg">
-        <img src="/assets/TcomMainLogo.png" alt="Message" className="w-36 mb-12 items-start" />
-        <div className="flex flex-col items-center space-y-1">
-          <h1 className="text-3xl font-semibold text-center text-blue-700 dark:text-white">
-            Change Password
-          </h1>
-          <h2 className="text-sm sm:text-base text-center text-gray-900 dark:text-gray-300">
-            Please enter your current and new password
-          </h2>
+    <div className="w-full  flex h-screen items-center justify-center">
+      <div className=" w-1/4  mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 py-10 border-gray-100 border shadow-lg flex flex-col justify-center">
+        <div className="flex items-center justify-center">
+          <img src="/assets/TcomMainLogo.png" alt="Message" className="w-48 " />
+        </div>
+        <div className="flex flex-col items-center space-y-1 mb-3 mt-3">
+          <h1 className="text-3xl font-semibold text-center  dark:text-white">Change Password</h1>
         </div>
         <form className="space-y-4" onSubmit={handleContinue}>
           <div>
@@ -65,7 +62,7 @@ function ChangePasswordContainer() {
               label={TEXT.Old_password}
               value={oldPassword}
               onChange={(e) => setOldPassword(e.target.value)}
-              className={`w-full h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+              className={`w-full h-12 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
             />
@@ -76,7 +73,7 @@ function ChangePasswordContainer() {
               label={TEXT.New_password}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className={`w-full h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+              className={`w-full h-12 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
             />
@@ -87,7 +84,7 @@ function ChangePasswordContainer() {
               label={TEXT.Confirm_new_password}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className={`w-full h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+              className={`w-full h-12 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300"
               }`}
             />
@@ -96,14 +93,14 @@ function ChangePasswordContainer() {
           {error && <p className="text-yellow-500 text-sm">{error}</p>}
 
           <Button
-            label={loading ? "Processing..." : "Continue"}
-            variant="pill"
+            label={loading ? "Processing..." : "Submit"}
+            variant="submit"
             size="lg"
             color="blue"
             disabled={loading}
           />
         </form>
-        <div className="flex justify-start">
+        <div className="flex justify-start mt-2">
           <LinkCustom href="/" label="Back" color="green" />
         </div>
         {alertMessage && (

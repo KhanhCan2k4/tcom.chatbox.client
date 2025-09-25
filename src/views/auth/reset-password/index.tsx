@@ -38,14 +38,16 @@ function ResetPasswordContainer() {
   };
 
   return (
-    <div className="flex h-screen items-center justify-center">
-      <div className="w-[85%] mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 space-y-6 border-gray-100 border shadow-lg">
-        <img src="/assets/TcomMainLogo.png" alt="Message" className="w-36 mb-12 items-start" />
-        <div className="flex flex-col items-center space-y-1">
-          <h1 className="text-3xl font-semibold text-center text-blue-700 dark:text-white">
+    <div className=" flex h-screen w-full items-center justify-center">
+      <div className=" w-1/4   mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 py-10 border-gray-100 border shadow-lg flex flex-col justify-center">
+       <div className="flex items-center justify-center">
+          <img src="/assets/TcomMainLogo.png" alt="Message" className="w-48 " />
+        </div>
+        <div className="flex flex-col items-center space-y-1 mb-3 mt-3">
+          <h1 className="text-3xl font-semibold text-center  dark:text-white">
             {TEXT.title}
           </h1>
-          <h2 className="text-sm sm:text-base text-center text-gray-900 dark:text-gray-300">
+          <h2 className="text-sm sm:text-base text-center text-gray-900 dark:text-gray-300 ">
             {TEXT.Enter_email_to_get_otp}
           </h2>
         </div>
@@ -60,7 +62,7 @@ function ResetPasswordContainer() {
             <Input
               type="text"
               label={TEXT.Input_your_email}
-              className={`w-full px-2 py-2 border rounded-3xl dark:bg-gray-900 ${
+              className={`w-full px-2 py-2 h-14 border rounded-3xl dark:bg-gray-900 ${
                 error ? "border-yellow-500" : "border-gray-300 h-14"
               }`}
               value={email}
@@ -70,13 +72,13 @@ function ResetPasswordContainer() {
           </div>
           <Button
             label={loading ? "Loading..." : "Continue"}
-            variant="pill"
+            variant="submit"
             size="lg"
             color="blue"
             disabled={loading}
           />
         </form>
-        <div className="flex justify-center">
+        <div className="flex justify-start mt-3">
           <LinkCustom href="/login" label={TEXT.Back_to_login} color="green" />
         </div>
         <VerificationModal

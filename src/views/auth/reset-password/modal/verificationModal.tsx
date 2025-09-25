@@ -4,6 +4,7 @@ import React, { FC, useRef, useState } from "react";
 import { AuthAPI } from "@/apis/AAuth";
 import { useRouter } from "next/navigation";
 import appText from "@/constants/appText.json";
+import LinkCustom from "@/components/link-custom";
 
 interface IVerificationModalProps {
   show: boolean;
@@ -102,12 +103,12 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
   if (!show) return null;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-white dark:bg-neutral-900 z-50">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl  w-[100%] p-6  max-w-sm shadow-lg  border-gray-200 border-1">
-        <img src="/assets/TcomMainLogo.png" alt="Message" className="w-36 mb-12 items-start" />
-        <h2 className=" font-bold text-center text-2xl text-blue-700 dark:text-white mb-5 ">
-          Reset Password
-        </h2>
+    <div className="fixed h-screen  w-full inset-0 flex items-center justify-center bg-white dark:bg-neutral-900 z-50">
+      <div className="w-1/4 py-10 bg-white dark:bg-gray-900 rounded-2xl   p-6  shadow-lg  border-gray-200 border-1 flex flex-col justify-center">
+        <div className="flex items-center justify-center">
+          <img src="/assets/TcomMainLogo.png" alt="Message" className="w-48 " />
+        </div>
+        <h2 className=" font-bold text-center text-2xl  dark:text-white mb-3 mt-3 ">Reset Password</h2>
 
         <form ref={formRef} className="space-y-4">
           <div>
@@ -116,6 +117,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               placeholder={TEXT.Enter_otp}
               label="Verification Code"
               name="verificationCode"
+              className={`w-full h-14 px-4 py-2.5 border  rounded-3xl dark:bg-gray-900 }`}
             />
             {otpError && <p className="text-yellow-500 text-sm">{otpError}</p>}
             {resendSuccess && <p className="text-green-500 text-sm">{resendSuccess}</p>}
@@ -126,6 +128,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               placeholder={TEXT.Enter_new_password}
               label="New Password"
               name="newPassword"
+              className={`w-full h-14 px-4 py-2.5 border  rounded-3xl dark:bg-gray-900 }`}
             />
             {passwordError && <p className="text-yellow-500 text-sm">{passwordError}</p>}
           </div>
@@ -136,6 +139,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               placeholder={TEXT.Confirm_new_password}
               label="Confirm Password"
               name="confirmPassword"
+              className={`w-full h-14 px-4 py-2.5 border  rounded-3xl dark:bg-gray-900 }`}
             />
             {confirmPasswordError && (
               <p className="text-yellow-500 text-sm">{confirmPasswordError}</p>
@@ -144,24 +148,24 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
 
           {apiError && <p className="text-yellow-500 text-sm">{apiError}</p>}
 
-          <div className="flex flex-col gap-3 mt-5 ">
+          <div className="flex flex-col gap-3 mt-3 ">
             <div className="flex gap-2 justify-end ">
               <ButtonCustom
                 label={resending ? "Resending..." : "Resend "}
                 onClick={handleResendOTP}
-                variant="outline"
+                variant="color"    
                 color="blue"
                 disabled={resending}
               />
-              <ButtonCustom label="Cancel" onClick={onClose} variant="outline" color="red" />
+             
               <ButtonCustom
-                label={loading ? "Processing..." : "Change"}
+                label={loading ? "Processing..." : "Change Password"}
                 onClick={handleVerify}
-                variant="outline"
-                color="green"
+                variant="submit"
+                color="blue"
                 disabled={loading}
-              />
-            </div>
+              /> 
+            </div>          
           </div>
         </form>
       </div>
