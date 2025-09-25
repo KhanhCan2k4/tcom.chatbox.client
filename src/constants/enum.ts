@@ -17,3 +17,8 @@ export enum Direction {
   Prev = "prev",
   Both = "both",
 }
+
+export enum Action {
+  Create = "create",
+  Edit = "edit",
+}
