@@ -13,7 +13,7 @@ import ChatHeader from "./chat-header";
 import { SOCKET_EVENTS } from "@/constants/socket-events";
 import { useMessage } from "@/providers/unread-messages";
 import { useMessageProvider } from "@/providers/messages-provider";
-import { Direction } from "@/constants/enum";
+import { Action, Direction } from "@/constants/enum";
 import URLS from "@/constants/urls";
 
 export default function ChatContainer() {
@@ -126,7 +126,7 @@ export default function ChatContainer() {
     if (!socket) return;
 
     const handleMessage = (data: any) => {
-      const messageData = data.data;
+      const messageData = data.data.message;
 
       setMessages((prev) => {
         const exists = prev.some((msg) => msg.id === messageData.id);
@@ -140,12 +140,16 @@ export default function ChatContainer() {
         if (exists) {
           return prev.map((msg) => (msg.id === messageData.id ? messageData : msg));
         }
-        return [messageData, ...prev];
-      });
 
-      if (isAtBottom) {
-        setHasNewMessage(true);
-      }
+        if (!isAtBottom && data.data.action == Action.Create) {
+          queueMicrotask(() => setHasNewMessage(true));
+        }
+
+        if (!isSearch && isAtBottom) {
+          return [messageData, ...prev];
+        }
+        return prev;
+      });
     };
 
     const handleMessageDeleted = (data: any) => {
@@ -169,7 +173,7 @@ export default function ChatContainer() {
       socket.off(SOCKET_EVENTS.RESPONSE_MESSAGE, handleMessage);
       socket.off(SOCKET_EVENTS.RESPONSE_RETRIEVE_MESSAGE, handleMessageDeleted);
     };
-  }, [socket]);
+  }, [socket, isAtBottom]);
 
   useEffect(() => {
     if (unreadMessages && unreadMessages.length > 0) {
@@ -196,9 +200,6 @@ export default function ChatContainer() {
       setHasNewMessage(false);
     }
   }, [isAtBottom, hasNewMessage]);
-  useEffect(() => {
-    console.log("isAtBottom", isAtBottom);
-  }, [isAtBottom]);
 
   return (
     <div className="flex flex-col h-screen w-full relative bg-gray-50 dark:bg-gray-900 overflow-hidden transition-colors">
