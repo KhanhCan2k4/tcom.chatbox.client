@@ -1,9 +1,5 @@
 "use client";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
-import URLS from "@/constants/urls";
-import Link from "next/link";
-import Image from "next/image";
-import { cn, getFirstAndLast } from "@/utils/util";
 import Icons from "@/constants/icons";
 import ButtonCustom from "@/components/button";
 import { ChatAPI } from "@/apis/AChat";
@@ -17,15 +13,13 @@ import MessageSidebarSkeleton from "./skeleton";
 import { IModal } from "@/constants/interface";
 import MODAL_TYPES from "@/constants/modal-type";
 import UserModal from "../modal/user-modal";
-import LastMessagePreview from "../post/last-message-preview";
 import { useMessage } from "@/providers/unread-messages";
 import { Message } from "@/models/message";
 import { SOCKET_EVENTS } from "@/constants/socket-events";
-import ChatTime from "./chat-time";
-import ChatMenu from "./chat-menu";
 import DeleteChatModal from "../modal/delete-chat-modal";
 import { usePathname, useRouter } from "next/navigation";
 import { LoadingTime } from "@/constants/enum";
+import ChatItem from "./items/chat-item";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
@@ -369,79 +363,18 @@ export function MessageSidebarContainer() {
             {chats.length === 0 && !loading && (
               <p className="text-center text-gray-500 py-4">No results found</p>
             )}
-            {chats.map((chat) => {
-              const isActive = chat.id === currentChat?.id;
-
-              return (
-                <Link
-                  key={chat.id}
-                  href={URLS.MAIN.MESSAGE_DETAIL(chat.id)}
-                  onClick={() => handleChatRegister(chat)}
-                  className={cn(
-                    "flex justify-between gap-3 p-3 transition rounded-lg group",
-                    isActive
-                      ? "bg-gray-100 dark:bg-gray-800"
-                      : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                  )}
-                >
-                  <div className="relative w-9 h-9">
-                    <Image
-                      src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(chat.receiver?.fullname) || "U"}`}
-                      alt={chat.title}
-                      width={40}
-                      height={40}
-                      className="rounded-full"
-                    />
-                  </div>
-
-                  <div
-                    className={`flex-1 ${!chat.lastMessage ? "flex items-center" : ""} overflow-hidden`}
-                  >
-                    <div
-                      className={`flex justify-between items-center ${!chat.lastMessage ? "flex-1" : ""}`}
-                    >
-                      <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100">
-                        {chat.receiver?.fullname}
-                      </span>
-                      <div className="flex items-center h-4">
-                        <div
-                          className={`${openMenuId === chat.id ? "block" : "hidden group-hover:block"} `}
-                        >
-                          <ChatMenu
-                            chatId={chat.id}
-                            openMenuId={openMenuId}
-                            setOpenMenuId={setOpenMenuId}
-                            onDelete={(chatId) => openConfirmDeleteChat(chatId)}
-                          />
-                        </div>
-                        <div
-                          className={`${openMenuId === chat.id ? "hidden" : "block group-hover:hidden"} `}
-                        >
-                          {chat.lastMessage?.createdAt && (
-                            <ChatTime date={chat.lastMessage?.createdAt} />
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                    {chat.lastMessage && (
-                      <div className="flex justify-between items-center">
-                        <LastMessagePreview
-                          message={chat.lastMessage}
-                          currentUserId={userId!}
-                          isActive={isActive}
-                        />
-                        {chat.id !== currentChat?.id &&
-                          chat.lastMessage &&
-                          !chat.lastMessage?.isRead &&
-                          chat.lastMessage?.createdByUserId !== userId && (
-                            <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                          )}
-                      </div>
-                    )}
-                  </div>
-                </Link>
-              );
-            })}
+            {chats.map((chat) => (
+              <ChatItem
+                key={chat.id}
+                chat={chat}
+                currentChatId={currentChat?.id}
+                userId={userId!}
+                openMenuId={openMenuId}
+                setOpenMenuId={setOpenMenuId}
+                onDelete={(id) => openConfirmDeleteChat(id)}
+                onRegister={handleChatRegister}
+              />
+            ))}
             {loadingMore && (
               <div className="flex justify-center">
                 <div className="w-5 h-5 border-3 border-t-blue-500 border-gray-300 rounded-full animate-spin"></div>

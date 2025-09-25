@@ -1,7 +1,7 @@
 import Icons from "@/constants/icons";
 import { TPostProps } from "@/constants/types";
 import { useUser } from "@/providers/user-provider";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import EditMessage from "./edit-message";
 import { useChat } from "@/providers/chat-provider";
 import { SOCKET_EVENTS } from "@/constants/socket-events";
@@ -23,6 +23,8 @@ export default function PostContainer({
   const isMe = author === userId;
   const [isEditing, setIsEditing] = useState(false);
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
+  const [showActions, setShowActions] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   const handleDeleteMessage = (messageId: string) => {
     socket.emit(SOCKET_EVENTS.RETRIEVE_MESSAGE, {
@@ -52,6 +54,13 @@ export default function PostContainer({
     setSelectedMessageId((prev) => (prev === postId ? null : postId));
   };
 
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
   return (
     <div className="flex flex-col">
       {selectedMessageId === postId && (
@@ -63,10 +72,24 @@ export default function PostContainer({
         className={`flex min-w-fit pb-1 items-end group ${isMe ? "justify-end" : "justify-start"}`}
       >
         <div
+          onClick={() => {
+            if (isMobile) setShowActions((prev) => !prev);
+          }}
           className={`flex items-center ${isEditing ? "w-[80%]" : ""} ${!isMe ? "max-w-[90%]" : ""}`}
         >
           {isMe && !isEditing && !deletedAt && (
-            <div className="flex justify-center items-center mr-2 gap-2 transform translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-200 ease-in-out">
+            <div
+              className={`
+                flex justify-center items-center mr-2 gap-2 transition-all duration-200
+                ${
+                  isMobile
+                    ? showActions
+                      ? "opacity-100 translate-x-0"
+                      : "opacity-0 -translate-x-2"
+                    : "opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0"
+                }
+      `}
+            >
               <button
                 onClick={() => setIsEditing(true)}
                 className="cursor-pointer p-1.5 rounded-full shadow-md border border-gray-100 hover:bg-gray-200 dark:border-gray-600 hover:border-gray-200 dark:hover:bg-gray-700 dark:hover:border-gray-700"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Icons from "@/constants/icons";
 import { createPortal } from "react-dom";
 
@@ -15,7 +15,7 @@ export default function ChatMenu({ chatId, openMenuId, setOpenMenuId, onDelete }
   const isOpen = openMenuId === chatId;
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -49,32 +49,39 @@ export default function ChatMenu({ chatId, openMenuId, setOpenMenuId, onDelete }
       >
         <Icons.PiDotsThreeBold />
       </button>
-      {isOpen &&
-        createPortal(
-          <div
-            ref={menuRef}
-            style={{
-              position: "fixed",
-              top: buttonRef.current?.getBoundingClientRect().bottom ?? 0,
-              left: buttonRef.current?.getBoundingClientRect().left ?? 0,
+      {isOpen && (
+        <div
+          ref={menuRef}
+          style={
+            isMobile
+              ? {
+                  position: "absolute",
+                  top: "50%",
+                  left: "10%",
+                  transform: "translate(-50%, -50%)",
+                }
+              : {
+                  position: "fixed",
+                  top: buttonRef.current?.getBoundingClientRect().bottom ?? 0,
+                  left: buttonRef.current?.getBoundingClientRect().left ?? 0,
+                }
+          }
+          className="z-[9999] w-40 bg-white border border-gray-100 rounded-md shadow-lg mt-1"
+        >
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onDelete(chatId);
+              setOpenMenuId(null);
             }}
-            className="z-[9999] w-40 bg-white border border-gray-100 rounded-md shadow-lg mt-1"
+            className="flex items-center gap-3 cursor-pointer w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
           >
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onDelete(chatId);
-                setOpenMenuId(null);
-              }}
-              className="flex items-center gap-3 cursor-pointer w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
-            >
-              <Icons.GoTrash />
-              <span>Delete</span>
-            </button>
-          </div>,
-          document.body
-        )}
+            <Icons.GoTrash />
+            <span>Delete</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
