@@ -8,6 +8,7 @@ export interface Chat {
   type: number;
   receiver?: User;
   lastMessage?: Message;
+  isAccepted?: boolean;
 }
 
 export type CreateChatDTO = {

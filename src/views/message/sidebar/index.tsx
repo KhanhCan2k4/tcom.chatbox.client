@@ -26,6 +26,7 @@ import ChatMenu from "./chat-menu";
 import DeleteChatModal from "../modal/delete-chat-modal";
 import { usePathname, useRouter } from "next/navigation";
 import { LoadingTime } from "@/constants/enum";
+import { MdMailOutline } from "react-icons/md";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
@@ -386,13 +387,19 @@ export function MessageSidebarContainer() {
                   )}
                 >
                   <div className="relative w-9 h-9">
-                    <Image
-                      src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(chat.receiver?.fullname) || "U"}`}
-                      alt={chat.title}
-                      width={40}
-                      height={40}
-                      className="rounded-full"
-                    />
+                    {chat.title === "default" ? (
+                      <Image
+                        src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(chat.receiver?.fullname) || "U"}`}
+                        alt={chat.title}
+                        width={40}
+                        height={40}
+                        className="rounded-full"
+                      />
+                    ) : (
+                      <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white">
+                        <MdMailOutline size={24} />
+                      </div>
+                    )}
                   </div>
 
                   <div
@@ -401,9 +408,16 @@ export function MessageSidebarContainer() {
                     <div
                       className={`flex justify-between items-center ${!chat.lastMessage ? "flex-1" : ""}`}
                     >
-                      <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100">
-                        {chat.receiver?.fullname}
-                      </span>
+                      {chat.title == "default" ? (
+                        <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100">
+                          {chat.receiver?.fullname}
+                        </span>
+                      ) : (
+                        <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100 block">
+                          {chat.title}
+                        </span>
+                      )}
+
                       <div className="flex items-center h-4">
                         <div
                           className={`${openMenuId === chat.id ? "block" : "hidden group-hover:block"} `}
