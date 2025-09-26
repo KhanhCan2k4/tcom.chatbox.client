@@ -147,22 +147,30 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
           </div>
           {apiError && <p className="text-yellow-500 text-sm">{apiError}</p>}
           <div className="flex flex-col gap-3 mt-4">
-            <div className="flex gap-2 justify-end flex-wrap">
-              <ButtonCustom
-                label={resending ? "Resending..." : "Resend"}
-                onClick={handleResendOTP}
-                variant="color"
-                color="blue"
-                disabled={resending}
-              />
-              <ButtonCustom
-                label={loading ? "Processing..." : "Change Password"}
-                onClick={handleVerify}
-                variant="submit"
-                color="blue"
-                disabled={loading}
-              />
-            </div>
+            <div className="flex gap-2 justify-end flex-wrap w-full">
+<div className="flex  justify-end w-full">
+  <div className="flex-grow-[2]">
+    <ButtonCustom
+      label={resending ? "Resending..." : "Resend"}
+      onClick={handleResendOTP}
+      variant="color"
+      color="blue"
+      disabled={resending}
+    />
+  </div>
+
+  <div className="flex-grow-[8]">
+    <ButtonCustom
+      label={loading ? "Processing..." : "Change Password"}
+      onClick={handleVerify}
+      variant="submit"
+      color="blue"
+      disabled={loading}
+    />
+  </div>
+</div>
+
+</div>
           </div>
         </form>
       </div>
