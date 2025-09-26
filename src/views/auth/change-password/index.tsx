@@ -47,65 +47,78 @@ function ChangePasswordContainer() {
   };
 
   return (
-    <div className="flex h-screen w-[100%] items-center justify-center ">
-      <div className=" w-[90%]  sm:w-[70%] md:w-[50%] lg:w-[30%] xl:w-[20%] bg-white dark:bg-gray-900 rounded-xl p-8 space-y-6 border-gray-100 border shadow-lg min-h-120">
-        <div className="flex justify-center">
-          <img src="/assets/message.png" alt="Message" className="w-20 h-20" />
+    <div className="w-full flex min-h-screen items-center justify-center bg-white dark:bg-neutral-900 px-4">
+      <div
+        className="w-full sm:w-3/4 md:w-2/3 lg:w-2/5 xl:w-1/4 max-w-md mx-auto 
+                  bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 py-10 
+                  border border-gray-200 shadow-lg flex flex-col justify-center 
+                  transition-all duration-200"
+      >
+        <div className="flex items-center justify-center">
+          <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
         </div>
-        <div className="max-w-sm mx-auto space-y-6 ">
-          <h1 className="text-xl m-0 font-semibold text-center dark:text-white pb-5">
-            Change password
+        <div className="flex flex-col items-center space-y-1 mb-3 mt-3">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-center text-black dark:text-white">
+            Change Password
           </h1>
-
-          <div className="space-y-6 ">
+        </div>
+        <form className="space-y-4" onSubmit={handleContinue}>
+          <div>
             <Input
               type="password"
               label={TEXT.Old_password}
-              className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
-                error ? "border-yellow-500" : "border-gray-300"
-              }`}
               value={oldPassword}
               onChange={(e) => setOldPassword(e.target.value)}
+              className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
+                      focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
+                      ${error ? "border-yellow-500" : "border-gray-300"}`}
             />
+          </div>
+          <div>
             <Input
               type="password"
               label={TEXT.New_password}
-              className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
-                error ? "border-yellow-500" : "border-gray-300"
-              }`}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
+              className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
+                      focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
+                      ${error ? "border-yellow-500" : "border-gray-300"}`}
             />
+          </div>
+          <div>
             <Input
               type="password"
               label={TEXT.Confirm_new_password}
-              className={`w-full px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
-                error ? "border-yellow-500" : "border-gray-300"
-              }`}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
+              className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
+                      focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
+                      ${error ? "border-yellow-500" : "border-gray-300"}`}
             />
-
-            {error && <p className="text-yellow-500 text-sm">{error}</p>}
           </div>
-          <div className="space-y-3">
-            <Button
-              label={loading ? "Processing..." : "Continue"}
-              variant="pill"
-              color="blue"
-              size="lg"
-              onClick={handleContinue}
-              disabled={loading}
-            />
-            <LinkCustom href="/" label="Back " color="green" />
-          </div>
+          {error && <p className="text-yellow-500 text-sm mt-1">{error}</p>}
+          <Button
+            label={loading ? "Processing..." : "Submit"}
+            variant="submit"
+            size="lg"
+            color="blue"
+            disabled={loading}
+          />
+        </form>
+        <div className="flex justify-start mt-3">
+          <LinkCustom
+            href="/"
+            label="Back"
+            color="green"
+            className="hover:underline transition-all"
+          />
         </div>
+        {alertMessage && (
+          <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded-lg shadow-lg animate-slide-in">
+            {alertMessage}
+          </div>
+        )}
       </div>
-      {alertMessage && (
-        <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
-          {alertMessage}
-        </div>
-      )}
     </div>
   );
 }

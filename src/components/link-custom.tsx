@@ -15,10 +15,10 @@ export default function LinkCustom({ href, icon, label, color = "blue" }: ILinkP
   return (
     <Link
       href={href}
-      className={`flex items-center gap-2 px-2 py-1 rounded transition text-blue-700 hover:underline`}
+      className={`flex items-center gap-2 px-2 py-1 rounded transition text-blue-700`}
     >
       {icon && <span>{icon}</span>}
-      <span>{label}</span>
+      <span className="underline">{label}</span>
     </Link>
   );
 }
