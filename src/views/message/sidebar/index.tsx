@@ -20,6 +20,7 @@ import DeleteChatModal from "../modal/delete-chat-modal";
 import { usePathname, useRouter } from "next/navigation";
 import { LoadingTime } from "@/constants/enum";
 import ChatItem from "./items/chat-item";
+import URLS from "@/constants/urls";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
@@ -126,6 +127,8 @@ export function MessageSidebarContainer() {
       chatId: chat.id,
       messageIds: messageIds,
     });
+
+    router.push(`${URLS.MAIN.MESSAGES}/${chat.id}`);
   };
 
   // Open a modal with given type and extra data

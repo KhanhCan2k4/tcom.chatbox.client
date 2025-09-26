@@ -10,6 +10,7 @@ interface UserContextType {
   user: UserDTO | null;
   setUser: (user: UserDTO | null) => void;
   setLoading: (loading: boolean) => void;
+  isAuthenticated: boolean;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -40,7 +41,11 @@ export function UserProvider({ children }: { children: ReactNode }) {
   if (loading) return null;
 
   return (
-    <UserContext.Provider value={{ user, setUser, setLoading }}>{children}</UserContext.Provider>
+    <UserContext.Provider
+      value={{ user, setUser, setLoading, isAuthenticated: !(loading || !user) }}
+    >
+      {children}
+    </UserContext.Provider>
   );
 }
 
