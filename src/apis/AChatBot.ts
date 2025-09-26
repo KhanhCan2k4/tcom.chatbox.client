@@ -1,4 +1,5 @@
 import { ChatboxSseDataType, ChatboxSseEvent } from "@/constants/chatbox-sse";
+import { API_END_POINTS, API_URL } from "@/constants/end-points";
 import { TOKEN } from "@/constants/token";
 import { TFetchChatBotCallbacks } from "@/constants/types";
 import URLS from "@/constants/urls";
@@ -45,7 +46,7 @@ export async function ChatBotAPIResponse(
   chatId: string | null,
   { onCreated, onDelta, onCompleted, onError }: TFetchChatBotCallbacks
 ) {
-  const url = `${URLS.CHATBOT.API_URL}`;
+  const url = `${API_URL}${API_END_POINTS.CONVERSATIONS.CHATBOT}`;
   try {
     if (userMessage.length > 300) {
       throw new CustomError("The message you submitted was too long,please edit it and resubmit.");

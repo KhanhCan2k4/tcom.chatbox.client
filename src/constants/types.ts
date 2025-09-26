@@ -17,6 +17,7 @@ export type TChatMessageProps = {
   label: string;
   isComplated: boolean;
   error?: string;
+  isLoading?: boolean;
 };
 
 export type TPost = {
@@ -82,8 +83,17 @@ export type TMessageFilter = {
 export type TUserFilter = {
   page: number;
   size: number;
-  status: number;
+  isAdmin?: boolean;
   search?: string;
+};
+
+export type TSearchConversationFilter = {
+  size: number;
+  page: number;
+  keyword?: string;
+  senderId?: string;
+  startedDate?: string;
+  endedDate?: string;
 };
 
 export type TRangeOption = "today" | "7d" | "30d" | "custom" | "clear";

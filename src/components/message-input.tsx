@@ -5,6 +5,7 @@ type TMessageInputProps = {
   isLoadingTyping?: boolean;
   isUserChat?: boolean;
   onSend?: (value: string) => void;
+  disabled?: boolean;
 };
 
 export default function MessageInput({
@@ -12,6 +13,7 @@ export default function MessageInput({
   isLoadingTyping,
   isUserChat,
   onSend,
+  disabled = false,
 }: TMessageInputProps) {
   const [value, setValue] = useState("");
   const textbox = useRef<HTMLTextAreaElement>(null);
@@ -77,15 +79,16 @@ export default function MessageInput({
       onClick={() => textbox.current?.focus()}
       className={`relative flex ${
         isMultiline ? "flex-col items-end" : "flex-row items-center"
-      } gap-3 bg-white dark:bg-[#303030] ${isUserChat ? "py-1" : "py-2 md:py-3 px-2 md:px-4"}  rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-full transition-all duration-200 ease-in-out z-10`}
+      } gap-3 bg-white dark:bg-[#303030] ${isUserChat ? "py-1 md:py-2 px-2 md:px-4" : "py-2 md:py-3 px-2 md:px-4"}  rounded-[28px] border border-gray-300 shadow-sm dark:border-gray-300/20 w-full transition-all duration-200 ease-in-out z-10`}
     >
       <textarea
+        disabled={disabled}
         ref={textbox}
         value={value}
         placeholder={placeholder}
         onChange={handleChange}
         onKeyDown={handleKeyDown}
-        className={`w-full h-7 ${isUserChat ? "ml-6" : " ml-3"} outline-none resize-none overflow-y-auto transition-all duration-200 ease-in-out`}
+        className={`w-full h-7 ${isUserChat ? "ml-3" : " ml-3"} outline-none resize-none overflow-y-auto transition-all duration-200 ease-in-out`}
       />
 
       <button

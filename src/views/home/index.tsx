@@ -5,10 +5,10 @@ import Header from "@/views/home/header";
 import ChatMessage from "@/components/chat-message";
 import { ChatBotAPIResponse } from "@/apis/AChatBot";
 import { Role } from "@/constants/enum";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import MessageInput from "@/components/message-input";
 import { MessageAPI } from "@/apis/AMessage";
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import RequiredLoginModal from "./modals/required-login-modal";
 import { CustomError } from "@/utils/custom-error";
 import HttpStatusCode from "@/utils/http-status-code";
@@ -19,8 +19,8 @@ import { useToast } from "@/providers/toast-provider";
 import { TFetchChatBotCallbacks } from "@/constants/types";
 import Greeting from "../home/greeting";
 import ModeItem from "./mode-item";
-import AdminSupportModal from "./modals/admin-support-modal";
 import { useUser } from "@/providers/user-provider";
+import { AnimatePresence, motion } from "framer-motion";
 
 interface IMessage {
   role: Role;
@@ -41,12 +41,26 @@ export default function HomeView() {
   const [currentDisplayResponse, setCurrentDisplayResponse] = useState("");
   const [isOpenLoginModal, setIsOpenLoginModal] = useState<boolean>(false);
   const { setHistoryList } = useChatBoxHistory();
+  const searchParams = useSearchParams();
+  const mode = searchParams.get("mode");
   const { user } = useUser();
   const { addToast } = useToast();
   const DURATION_CHAT_NOT_EXTITS = 3000;
+  const DELAY_TO_MESSAGES = 1000;
   const TYPING_SPEED = 5;
-  const MODES = ["Chatbox AI", "Friendly admin"];
-  const [seletedMode, setSelectedMode] = useState<number>(0);
+  const MODES = [
+    {
+      key: "chatbot",
+      name: "TCOM chatbot AI",
+      description: "Quick support with available resources",
+    },
+    {
+      key: "admin-support",
+      name: "TCOM Admin Support",
+      description: " Detailed answers to questions",
+    },
+  ];
+  const [seletedMode, setSelectedMode] = useState<string | null>(null);
   const [isNewSupport, setIsNewSupport] = useState<boolean>(false);
   const fetchChatBotAPIResponse = async (
     userMessage: string,
@@ -85,10 +99,11 @@ export default function HomeView() {
     const userMsg = { role: Role.User, content: value };
     setMessages((prev) => [...prev, userMsg]);
     setCurrentDisplayResponse("");
-    // if (seletedMode === 1) {
-    //   await createNewChatWithRandomAdmin(value);
-    //   return;
-    // }
+    if (seletedMode === MODES[1].key) {
+      setMessages((prev) => [...prev, { role: Role.Bot, content: "Connecting you to admin ..." }]);
+      await createNewChatSupport(value);
+      return;
+    }
     setMessages((prev) => [...prev, { role: Role.Bot, content: "" }]);
     let chunksString = "";
     await fetchChatBotAPIResponse(value, {
@@ -163,6 +178,21 @@ export default function HomeView() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
 
+  useEffect(() => {
+    if (!mode || !MODES.find((m) => m.key === mode)) {
+      setSelectedMode(MODES[0].key);
+    } else {
+      setSelectedMode(mode);
+    }
+  }, [mode]);
+
+  const handleSelectMode = (mode: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    setSelectedMode(mode);
+    params.set("mode", mode);
+    router.push("?" + params.toString());
+  };
+
   const checkExitsChat = async (chatId: string) => {
     try {
       await ChatAPI.getChat(chatId);
@@ -195,14 +225,29 @@ export default function HomeView() {
     }
   };
 
-  const createNewChatWithRandomAdmin = async (value: string) => {
-    setIsNewSupport(true);
+  const createNewChatSupport = async (value: string) => {
     try {
-      // const data = await ChatAPI.creatNewChat({
-      //   message: value,
-      //   receiverId: "",
-      // });
-      router.push("/messages");
+      const data = await ChatAPI.createNewSupportChat({
+        message: value,
+      });
+
+      setTimeout(() => {
+        setMessages((prev) => {
+          const newMessages = [...prev];
+          const lastMsg = newMessages[newMessages.length - 1];
+          if (lastMsg && lastMsg.role === Role.Bot) {
+            newMessages[newMessages.length - 1] = {
+              ...lastMsg,
+              content: "Navigate to support page ...",
+            };
+          }
+          return newMessages;
+        });
+      }, DELAY_TO_MESSAGES);
+
+      setTimeout(() => {
+        router.push(`/messages/${data.id}`);
+      }, DELAY_TO_MESSAGES);
     } catch (error) {
       console.log("error", error);
       addToast({
@@ -210,8 +255,6 @@ export default function HomeView() {
         position: "top-center",
         type: "error",
       });
-    } finally {
-      setIsNewSupport(false);
     }
   };
 
@@ -238,6 +281,7 @@ export default function HomeView() {
                     error={msg.error}
                     isComplated={!loading || index < messages.length - 1}
                     key={index}
+                    isLoading={seletedMode === MODES[1].key}
                     label={
                       !loading || index < messages.length - 1 ? msg.content : currentDisplayResponse
                     }
@@ -260,32 +304,43 @@ export default function HomeView() {
           >
             <div className="w-full text-center">
               {!chatId && !hasMessages && <Greeting />}
-
-              {!chatId && !hasMessages && user && (
-                <div className="flex gap-2 items-center mb-6 justify-center">
-                  <span className="font-bold">Mode:</span>
-                  {MODES.map((item, index) => (
-                    <ModeItem
-                      onClick={() => setSelectedMode(index)}
-                      isActice={index === seletedMode}
-                      name={item}
-                      description="a"
-                    />
-                  ))}
-                </div>
+              <AnimatePresence>
+                {!chatId && !hasMessages && user && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -20 }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                    className="rounded-xl shadow-xl mb-5 text-start bg-[#f0f4f9] overflow-hidden border-1 border-gray-300"
+                  >
+                    <h4 className="text-gray-500 font-bold mb-3 px-4 pt-3">
+                      Choose mode conversation
+                    </h4>
+                    {MODES.map((mode, index) => (
+                      <ModeItem
+                        key={index}
+                        isActice={seletedMode === mode.key}
+                        onClick={() => handleSelectMode(mode.key)}
+                        name={mode.name}
+                        description={mode.description}
+                      />
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+              {seletedMode && (
+                <MessageInput
+                  disabled={isNewSupport}
+                  placeholder="Ask me something..."
+                  onSend={handleSend}
+                  isLoadingTyping={isLoadingTyping}
+                />
               )}
-
-              <MessageInput
-                placeholder="Ask me something..."
-                onSend={handleSend}
-                isLoadingTyping={isLoadingTyping}
-              />
             </div>
           </div>
         </div>
       </div>
       <RequiredLoginModal isOpen={isOpenLoginModal} />
-      <AdminSupportModal isOpen={isNewSupport} />
       <ToastCustom />
     </div>
   );

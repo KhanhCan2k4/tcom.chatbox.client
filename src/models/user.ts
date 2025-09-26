@@ -5,6 +5,8 @@ export interface User {
   email: string;
   fullname: string;
   status: number;
+  role?: string;
+  chatId?: string;
 }
 
 export type UserDTO = {

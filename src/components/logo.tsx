@@ -6,7 +6,7 @@ export default function Logo() {
       <Image width={40} height={40} src={TcomLogo} alt="logo" />
       <div>
         <h3 className="font-bold text-lg sm:text-xl">TCOM</h3>
-        <p className="text-sm text-gray-300">Chatbox support</p>
+        <p className="text-sm dark:text-gray-300 text-gray-500">Chatbox support</p>
       </div>
     </div>
   );

@@ -1,7 +1,8 @@
+import { API_END_POINTS } from "@/constants/end-points";
 import { TChatFilter } from "@/constants/types";
 import api from "@/lib/api";
 import { ApiResponse } from "@/models/api-response";
-import { Chat, CreateChatDTO } from "@/models/chat";
+import { Chat, CreateChatDTO, SupportChatDTO } from "@/models/chat";
 
 import { PaginatedResponse } from "@/models/pagination";
 import { buildQuery } from "@/utils/build-query";
@@ -11,7 +12,9 @@ export const ChatAPI = {
   async getChats(filters: TChatFilter) {
     const query = buildQuery(filters);
     try {
-      const res = await api.get<PaginatedResponse<Chat>>(`/chat/batched?${query}`);
+      const res = await api.get<PaginatedResponse<Chat>>(
+        API_END_POINTS.CONVERSATIONS.GET_LIST(query)
+      );
       if (res.data.statusCode !== 200) {
         console.error("Error fetching chats:", res.data.message);
       }
@@ -22,20 +25,10 @@ export const ChatAPI = {
   },
   async renameChat(id: string, newTitle: string) {
     try {
-      const res = await api.put(
-        `/chat`,
-        {
-          id,
-          title: newTitle,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-            "x-client-id": "app",
-            Accept: "application/json",
-          },
-        }
-      );
+      const res = await api.put(API_END_POINTS.CONVERSATIONS.UPDATE, {
+        id,
+        title: newTitle,
+      });
       return res.data;
     } catch (error: any) {
       console.error("❌ Rename failed:", error.response?.data || error);
@@ -44,14 +37,7 @@ export const ChatAPI = {
   },
   async deleteChat(id: string) {
     try {
-      const res = await api.delete(`/chat/${id}`, {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "x-client-id": "app",
-          Accept: "application/json",
-        },
-        data: { id },
-      });
+      const res = await api.delete(API_END_POINTS.CONVERSATIONS.DELETE(id));
       return res.data;
     } catch (error: any) {
       console.error("❌ Delete failed:", JSON.stringify(error.response?.data || error, null, 2));
@@ -62,11 +48,6 @@ export const ChatAPI = {
     try {
       const res = await api.get("/chat/batched", {
         params: { page, size, type, searchKeyword },
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-          "x-client-id": "app",
-          Accept: "application/json",
-        },
       });
       return res.data?.data?.data || [];
     } catch (error: any) {
@@ -77,7 +58,7 @@ export const ChatAPI = {
 
   async getChat(chatId: string) {
     try {
-      const res = await api.get<ApiResponse<Chat>>(`/chat/${chatId}`);
+      const res = await api.get<ApiResponse<Chat>>(API_END_POINTS.CONVERSATIONS.DETAIL(chatId));
       if (res.data.statusCode !== 200) {
         throw new CustomError(res.data.message.toString(), res.data.statusCode);
       }
@@ -91,7 +72,7 @@ export const ChatAPI = {
   },
   async creatNewChat(newChat: CreateChatDTO) {
     try {
-      const res = await api.post<ApiResponse<Chat>>(`/chat`, newChat);
+      const res = await api.post<ApiResponse<Chat>>(API_END_POINTS.CONVERSATIONS.CREATE, newChat);
       if (res.data.statusCode !== 200) {
         console.error("Error fetching chats:", res.data.message);
       }
@@ -100,7 +81,16 @@ export const ChatAPI = {
       throw new Error("Failed to fetch data");
     }
   },
+
+  async createNewSupportChat(supportChatDto: SupportChatDTO) {
+    try {
+      const response = await api.post<ApiResponse<Chat>>(
+        API_END_POINTS.CONVERSATIONS.SUPPORT,
+        supportChatDto
+      );
+      return response.data.data;
+    } catch (error) {
+      throw new CustomError("create new chat failed, pls try again.");
+    }
+  },
 };
-function buildChatQuery(filters: TChatFilter) {
-  throw new Error("Function not implemented.");
-}

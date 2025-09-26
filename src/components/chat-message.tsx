@@ -5,15 +5,19 @@ import Image from "next/image";
 import React from "react";
 import { IoCopyOutline } from "react-icons/io5";
 import { MdError } from "react-icons/md";
-import { SiReactquery } from "react-icons/si";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import TcomLogo from "../../public/assets/tcom_logo.png";
 
-export default function ChatMessage({ role, label, isComplated, error }: TChatMessageProps) {
+export default function ChatMessage({
+  role,
+  label,
+  isComplated,
+  error,
+  isLoading = false,
+}: TChatMessageProps) {
   const isUser = role === Role.User;
   const { addToast } = useToast();
-  console.log("aaa-----", label);
   const handleCopy = async () => {
     try {
       if (navigator && navigator.clipboard) {
@@ -53,7 +57,7 @@ export default function ChatMessage({ role, label, isComplated, error }: TChatMe
                   src={TcomLogo}
                   width={30}
                   alt="TCOM LOGO"
-                  className="mr-auto px-[1px] animate-[zoom-rotate_0.5s_ease-in-out_forwards]"
+                  className={`mr-auto px-[1px] animate-[zoom-rotate_0.5s_ease-in-out_forwards] ${isLoading ? "animate-spin" : ""}`}
                 />
               )}
             </div>
@@ -66,7 +70,7 @@ export default function ChatMessage({ role, label, isComplated, error }: TChatMe
             {!error ? (
               <>
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                  {!label ? "Juc a sec..." : label}
+                  {!label ? "Just a sec..." : label}
                 </ReactMarkdown>
                 {/* toolbar */}
                 {isComplated && (

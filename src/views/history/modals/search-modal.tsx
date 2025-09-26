@@ -1,6 +1,6 @@
 "use client";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ChatAPI } from "@/apis/Achat";
+import { ChatAPI } from "@/apis/AChat";
 import { useRouter } from "next/navigation";
 import ModalCustom from "@/components/modal-custom";
 import { IChatHistoryItem } from "@/constants/interface";
@@ -77,12 +77,13 @@ export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
     <ModalCustom
       size="2xl"
       title=""
-      backgroundOverlay=""
+      backgroundOverlay="bg-black/40"
       onClose={onClose}
       open={isOpen}
+      backdrop="blur-2xl"
       modalBackground="bg-transparent"
     >
-      <div className="w-ful bg-gray-500 dark:bg-[#353535] rounded-2xl shadow-3xl border-gray-400 relative z-[1000] py-5">
+      <div className="w-full bg-white dark:bg-[#353535] rounded-2xl shadow-3xl border-1 border-gray-300 dark:border-gray-400 relative z-[1000] py-5">
         {/* seach bar header*/}
         <div className="flex gap-2 items-center px-5 pb-5 border-b-1 border-gray-400 mb-3">
           <input
@@ -107,7 +108,7 @@ export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
                 <div
                   onClick={() => handleClickHistoryItem(item.id)}
                   key={index}
-                  className="px-3 py-2 dark:hover:bg-[#424242] flex items-center justify-start gap-3 rounded-xl cursor-pointer mb-2"
+                  className="px-3 py-2 hover:bg-gray-300 dark:hover:bg-[#424242] flex items-center justify-start gap-3 rounded-xl cursor-pointer mb-2"
                 >
                   <div className="w-8 h-8">
                     <BiConversation size={20} />
@@ -117,7 +118,7 @@ export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
                     <h5 className="text-[14px] break-all">
                       {HighlightText(item.title || "", searchText)}
                     </h5>
-                    <span className="text-[10px] text-gray-300">
+                    <span className="text-[10px] dark:text-gray-300 text-gray-500">
                       {date.isToday()
                         ? `Hôm nay lúc ${date.format("HH:mm")}`
                         : date.format("DD/MM/YYYY HH:mm")}{" "}
