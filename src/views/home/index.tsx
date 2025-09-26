@@ -21,6 +21,7 @@ import Greeting from "../home/greeting";
 import ModeItem from "./mode-item";
 import { useUser } from "@/providers/user-provider";
 import { AnimatePresence, motion } from "framer-motion";
+import { MODES } from "@/constants/conversation-mode";
 
 interface IMessage {
   role: Role;
@@ -48,18 +49,6 @@ export default function HomeView() {
   const DURATION_CHAT_NOT_EXTITS = 3000;
   const DELAY_TO_MESSAGES = 1000;
   const TYPING_SPEED = 5;
-  const MODES = [
-    {
-      key: "chatbot",
-      name: "TCOM chatbot AI",
-      description: "Quick support with available resources",
-    },
-    {
-      key: "admin-support",
-      name: "TCOM Admin Support",
-      description: " Detailed answers to questions",
-    },
-  ];
   const [seletedMode, setSelectedMode] = useState<string | null>(null);
   const [isNewSupport, setIsNewSupport] = useState<boolean>(false);
   const fetchChatBotAPIResponse = async (
