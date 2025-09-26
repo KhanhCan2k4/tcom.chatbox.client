@@ -124,7 +124,6 @@ export default function ChatContainer() {
   // Listen for new messages from the server
   useEffect(() => {
     if (!socket) return;
-
     const handleMessage = (data: any) => {
       const messageData = data.data.message;
       setMessages((prev) => {

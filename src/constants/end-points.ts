@@ -23,7 +23,7 @@ const API_END_POINTS = {
     SUPPORT: "/chat/admin",
   },
   USERS: {
-    GET_LIST: (query: string) => `/users/list?${query}`,
+    GET_LIST: (query: string) => `/users?${query}`,
   },
 };
 

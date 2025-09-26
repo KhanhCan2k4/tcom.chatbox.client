@@ -217,7 +217,7 @@ export default function UserModal({ modal, setModal }: TUserModalProps) {
                       </div>
                     </div>
                     <div className="bg-blue-200 px-3 rounded-full flex items-center py-1">
-                      <span className="text-xs text-blue-900 font-semibold"></span>
+                      <span className="text-xs text-blue-900 font-semibold">{user.role}</span>
                     </div>
                   </Link>
                 ))}
