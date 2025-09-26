@@ -86,68 +86,64 @@ function LoginContainers() {
   };
 
   return (
-    <div className="w-full  flex h-screen items-center justify-center">
-      <div className=" w-1/4   mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 py-10 border-gray-100 border shadow-lg flex flex-col justify-center">
-        <div className="flex items-center justify-center">
-          <img src="/assets/TcomMainLogo.png" alt="Message" className="w-48 " />
-        </div>
-
-        <div className="flex flex-col items-center space-y-1 mb-3 mt-3">
-          <h1 className="text-3xl  font-semibold text-center text-black dark:text-white">
-            {TEXT.Title}
-          </h1>
-          <h2 className="text-sm sm:text-base text-center text-gray-900">
-            {TEXT.Welcome_subtitle}
-          </h2>
-        </div>
-
-        <form className="space-y-4" onSubmit={handleSubmit}>
-          <div>
-            <InputCustom
-              type="email"
-              placeholder={TEXT.Enter_your_email}
-              label="Email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              className={`w-full h-14 px-4 py-2.5 border  rounded-3xl dark:bg-gray-900 ${
-                error.email ? "border-yellow-500" : "border-gray-300"
-              }`}
-            />
-            {error.email && <p className="text-yellow-500 text-sm">{error.email}</p>}
-          </div>
-          <div>
-            <InputCustom
-              type="password"
-              placeholder={TEXT.Enter_your_password}
-              label="Password"
-              name="password"
-              value={form.password}
-              onChange={handleChange}
-              className={`w-full h-14 px-4  border  rounded-3xl dark:bg-gray-900 ${
-                error.password ? "border-yellow-500" : "border-gray-300"
-              }`}
-            />
-            {error.password && <p className="text-yellow-500 text-sm">{error.password}</p>}
-          </div>
-          {error.apiError && <p className="text-yellow-500 text-sm">{error.apiError}</p>}
-
-          <Button
-            label={loading ? "Loading..." : "Login"}
-            variant="submit"
-            size="lg"
-            color="blue"
-            disabled={loading}
-          />
-        </form>
-        <div className="flex justify-between mt-3">
-          <div className="flex justify-start">
-            <LinkCustom href="/" label="Guest experience" color="green" />
-          </div>
-          <LinkCustom label="Forgot password?" href={URLS.AUTH.RESET_PASSWORD} />
-        </div>
-      </div>
+ <div className="w-full flex min-h-screen items-center justify-center bg-white dark:bg-neutral-900 px-4">
+  <div className="w-full sm:w-3/4 md:w-2/3 lg:w-2/5 xl:w-1/4 mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 py-10 border border-gray-200 shadow-lg flex flex-col justify-center">
+    <div className="flex items-center justify-center">
+      <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
     </div>
+    <div className="flex flex-col items-center space-y-1 mb-3 mt-3">
+      <h1 className="text-2xl sm:text-3xl font-semibold text-center text-black dark:text-white">
+        {TEXT.Title}
+      </h1>
+      <h2 className="text-sm sm:text-base text-center text-gray-900 dark:text-gray-300">
+        {TEXT.Welcome_subtitle}
+      </h2>
+    </div>
+    <form className="space-y-4" onSubmit={handleSubmit}>
+      <div>
+        <InputCustom
+          type="email"
+          placeholder={TEXT.Enter_your_email}
+          label="Email"
+          name="email"
+          value={form.email}
+          onChange={handleChange}
+          className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+            error.email ? "border-yellow-500" : "border-gray-300"
+          }`}
+        />
+        {error.email && <p className="text-yellow-500 text-sm">{error.email}</p>}
+      </div>
+      <div>
+        <InputCustom
+          type="password"
+          placeholder={TEXT.Enter_your_password}
+          label="Password"
+          name="password"
+          value={form.password}
+          onChange={handleChange}
+          className={`w-full h-12 sm:h-14 px-4 border rounded-3xl dark:bg-gray-900 ${
+            error.password ? "border-yellow-500" : "border-gray-300"
+          }`}
+        />
+        {error.password && <p className="text-yellow-500 text-sm">{error.password}</p>}
+      </div>
+      {error.apiError && <p className="text-yellow-500 text-sm">{error.apiError}</p>}
+      <Button
+        label={loading ? "Loading..." : "Login"}
+        variant="submit"
+        size="lg"
+        color="blue"
+        disabled={loading}
+      />
+    </form>
+    <div className="flex flex-col sm:flex-row justify-between items-center mt-3 gap-2">
+      <LinkCustom href="/" label="Guest experience" color="green" />
+      <LinkCustom label="Forgot password?" href={URLS.AUTH.RESET_PASSWORD} />
+    </div>
+  </div>
+</div>
+
   );
 }
 export default LoginContainers;
