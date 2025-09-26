@@ -21,6 +21,14 @@ export default function ButtonCustom({
       "text-yellow-600 hover:text-black hover:bg-yellow-400 dark:text-yellow-400 dark:hover:text-black dark:hover:bg-yellow-500",
   };
 
+  const filledColorMap: Record<string, string> = {
+    gray: "bg-gray-500 text-white hover:bg-gray-600",
+    green: "bg-green-500 text-white hover:bg-green-600",
+    red: "bg-red-500 text-white hover:bg-red-600",
+    blue: "bg-blue-500 text-white hover:bg-blue-600",
+    yellow: "bg-yellow-500 text-black hover:bg-yellow-600",
+  };
+
   const sizeMap: Record<string, string> = {
     sm: "text-sm px-3 py-1.5",
     md: "text-base px-5 py-2",
@@ -45,6 +53,8 @@ export default function ButtonCustom({
     circle: `${circleSizeMap[size]} ${colorMap[color]} rounded-full`,
     outline: `${sizeMap[size]} ${colorMap[color]} rounded-md min-w-20 border gap-1`,
     icon: `${iconSizeMap[size]} ${colorMap[color]} rounded-full bg-transparent border-none`,
+    submit: `w-full ${sizeMap[size]} ${filledColorMap[color]} rounded-full transition duration-100 hover:brightness-110 h-14`,
+    color: `${sizeMap[size]} ${filledColorMap[color]} rounded-full min-w-30 border gap-1 transition duration-100 hover:brightness-110 h-14`,
   };
 
   return (

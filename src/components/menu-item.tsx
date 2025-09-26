@@ -40,7 +40,7 @@ export default function MenuItem({
           ${active ? "dark:bg-[#424242] bg-gray-200" : ""}`}
         onClick={!hasSubmenu ? onClick : undefined}
       >
-        <div className="flex items-center">{icon}</div>
+        <div className="flex items-center text-lg">{icon}</div>
         <div className="flex-1 ml-2">{name}</div>
         {hasSubmenu && <IoChevronForward size={14} />}
       </div>

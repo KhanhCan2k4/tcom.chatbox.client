@@ -41,9 +41,13 @@ import { FiTrash2 } from "react-icons/fi";
 import { VscEye } from "react-icons/vsc";
 import { PiDotsThreeBold } from "react-icons/pi";
 import { GoTrash } from "react-icons/go";
+import { BsSearch } from "react-icons/bs";
+import { RiChatNewLine } from "react-icons/ri";
 import { HiOutlineChevronDoubleDown } from "react-icons/hi";
 
 const Icons: any = {
+  RiChatNewLine,
+  BsSearch,
   FcGoogle,
   FaGithub,
   FaFacebook,

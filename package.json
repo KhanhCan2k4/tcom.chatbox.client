@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev -p 5001 --turbopack",
     "dev:container": "WATCHPACK_POLLING=true next dev",
     "socket": "npx tsx src/server/websocket-server.ts",
     "build": "next build",
