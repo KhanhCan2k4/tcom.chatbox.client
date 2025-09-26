@@ -8,6 +8,7 @@ import URLS from "@/constants/urls";
 import ChatMenu from "./chat-menu";
 import ChatTime from "./chat-time";
 import { useRef } from "react";
+import { MdMailOutline } from "react-icons/md";
 
 export type ChatItemProps = {
   chat: any;
@@ -44,42 +45,44 @@ export default function ChatItem({
   };
 
   return (
-    <Link
+    <div
       key={chat.id}
-      href={URLS.MAIN.MESSAGE_DETAIL(chat.id)}
       onClick={() => onRegister(chat)}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      onTouchMove={handleTouchEnd}
-      onContextMenu={(e) => e.preventDefault()}
       className={cn(
-        "flex justify-between gap-3 p-3 transition rounded-lg group",
+        "flex cursor-pointer justify-between gap-3 p-3 transition rounded-lg group",
         isActive ? "bg-gray-100 dark:bg-gray-800" : "hover:bg-gray-100 dark:hover:bg-gray-800"
       )}
     >
-      {/* Avatar */}
       <div className="relative w-9 h-9">
-        <Image
-          src={`https://avatar.iran.liara.run/username?username=${
-            getFirstAndLast(chat.receiver?.fullname) || "U"
-          }`}
-          alt={chat.title}
-          width={40}
-          height={40}
-          className="rounded-full"
-        />
+        {chat.title === "default" ? (
+          <Image
+            src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(chat.receiver?.fullname) || "U"}`}
+            alt={chat.title}
+            width={40}
+            height={40}
+            className="rounded-full"
+          />
+        ) : (
+          <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white">
+            <MdMailOutline size={24} />
+          </div>
+        )}
       </div>
 
-      {/* Content */}
       <div className={`flex-1 ${!chat.lastMessage ? "flex items-center" : ""} overflow-hidden`}>
         <div className={`flex justify-between items-center ${!chat.lastMessage ? "flex-1" : ""}`}>
-          <span className="text-[15px] font-semibold text-gray-900 dark:text-gray-100">
-            {chat.receiver?.fullname}
-          </span>
+          {chat.title == "default" ? (
+            <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100">
+              {chat.receiver?.fullname}
+            </span>
+          ) : (
+            <span className="text-[15px] font-semibold  text-gray-900 dark:text-gray-100 block">
+              {chat.title}
+            </span>
+          )}
 
-          {/* Time & Menu */}
           <div className="flex items-center h-4">
-            <div className={`${openMenuId === chat.id ? "block" : "hidden group-hover:block"}`}>
+            <div className={`${openMenuId === chat.id ? "block" : "hidden group-hover:block"} `}>
               <ChatMenu
                 chatId={chat.id}
                 openMenuId={openMenuId}
@@ -87,28 +90,27 @@ export default function ChatItem({
                 onDelete={onDelete}
               />
             </div>
-            <div className={`${openMenuId === chat.id ? "hidden" : "block group-hover:hidden"}`}>
+            <div className={`${openMenuId === chat.id ? "hidden" : "block group-hover:hidden"} `}>
               {chat.lastMessage?.createdAt && <ChatTime date={chat.lastMessage?.createdAt} />}
             </div>
           </div>
         </div>
-
         {chat.lastMessage && (
           <div className="flex justify-between items-center">
             <LastMessagePreview
               message={chat.lastMessage}
-              currentUserId={userId}
+              currentUserId={userId!}
               isActive={isActive}
             />
             {chat.id !== currentChatId &&
               chat.lastMessage &&
               !chat.lastMessage?.isRead &&
               chat.lastMessage?.createdByUserId !== userId && (
-                <div className="w-2 h-2 bg-blue-500 rounded-full" />
+                <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
               )}
           </div>
         )}
       </div>
-    </Link>
+    </div>
   );
 }

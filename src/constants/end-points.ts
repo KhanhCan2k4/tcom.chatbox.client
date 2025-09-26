@@ -19,6 +19,8 @@ const API_END_POINTS = {
     UPDATE: `/chat`,
     DELETE: (id: string) => `/chat/${id}`,
     DETAIL: (chatId: string) => `/chat/${chatId}`,
+    CHATBOT: "/chat/conversation",
+    SUPPORT: "/chat/admin",
   },
   USERS: {
     GET_LIST: (query: string) => `/users?${query}`,

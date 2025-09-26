@@ -124,10 +124,8 @@ export default function ChatContainer() {
   // Listen for new messages from the server
   useEffect(() => {
     if (!socket) return;
-
     const handleMessage = (data: any) => {
       const messageData = data.data.message;
-
       setMessages((prev) => {
         const exists = prev.some((msg) => msg.id === messageData.id);
         const isFirst = prev.length > 0 && prev[0].id === messageData.id;
