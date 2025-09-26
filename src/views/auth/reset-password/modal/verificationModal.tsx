@@ -5,6 +5,7 @@ import { AuthAPI } from "@/apis/AAuth";
 import { useRouter } from "next/navigation";
 import appText from "@/constants/appText.json";
 import LinkCustom from "@/components/link-custom";
+import LayoutWrapper from "../..";
 
 interface IVerificationModalProps {
   show: boolean;
@@ -103,14 +104,22 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
   if (!show) return null;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center min-h-screen w-full bg-white dark:bg-neutral-900 z-50 px-4">
-      <div className="w-full sm:w-3/4 md:w-2/3 lg:w-2/5 xl:w-1/4 py-10 bg-white dark:bg-gray-900 rounded-2xl p-6 sm:p-8 shadow-lg border border-gray-200 flex flex-col justify-center">
+    <div className="fixed inset-0 flex items-center justify-center bg-black/50 z-50">
+      <div className="w-full max-w-sm mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 border border-gray-200 shadow-lg relative">
+        <button
+          onClick={onClose}
+          className="absolute top-2 right-2 text-gray-400 hover:text-gray-700"
+        >
+          ✕
+        </button>
+
         <div className="flex items-center justify-center">
           <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
         </div>
         <h2 className="font-bold text-center text-xl sm:text-2xl dark:text-white mb-3 mt-4">
           Reset Password
         </h2>
+
         <form ref={formRef} className="space-y-4">
           <div>
             <Input
@@ -118,66 +127,62 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               placeholder={TEXT.Enter_otp}
               label="Verification Code"
               name="verificationCode"
-              className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900`}
+              className="w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900"
             />
             {otpError && <p className="text-yellow-500 text-sm">{otpError}</p>}
             {resendSuccess && <p className="text-green-500 text-sm">{resendSuccess}</p>}
           </div>
+
           <div>
             <Input
               type="password"
               placeholder={TEXT.Enter_new_password}
               label="New Password"
               name="newPassword"
-              className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900`}
+              className="w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900"
             />
             {passwordError && <p className="text-yellow-500 text-sm">{passwordError}</p>}
           </div>
+
           <div>
             <Input
               type="password"
               placeholder={TEXT.Confirm_new_password}
               label="Confirm Password"
               name="confirmPassword"
-              className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900`}
+              className="w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900"
             />
             {confirmPasswordError && (
               <p className="text-yellow-500 text-sm">{confirmPasswordError}</p>
             )}
           </div>
-          {apiError && <p className="text-yellow-500 text-sm">{apiError}</p>}
-          <div className="flex flex-col gap-3 mt-4">
-            <div className="flex gap-2 justify-end flex-wrap w-full">
-              <div className="flex  justify-end w-full">
-                <div className="flex-grow-[2]">
-                  <ButtonCustom
-                    label={resending ? "Resending..." : "Resend"}
-                    onClick={handleResendOTP}
-                    variant="color"
-                    color="blue"
-                    disabled={resending}
-                  />
-                </div>
 
-                <div className="flex-grow-[8]">
-                  <ButtonCustom
-                    label={loading ? "Processing..." : "Change Password"}
-                    onClick={handleVerify}
-                    variant="submit"
-                    color="blue"
-                    disabled={loading}
-                  />
-                </div>
-              </div>
-            </div>
+          {apiError && <p className="text-yellow-500 text-sm">{apiError}</p>}
+
+          <div className="flex gap-3 mt-4">
+            <ButtonCustom
+              label={resending ? "Resending..." : "Resend"}
+              onClick={handleResendOTP}
+              variant="color"
+              color="blue"
+              disabled={resending}
+            />
+            <ButtonCustom
+              label={loading ? "Processing..." : "Change Password"}
+              onClick={handleVerify}
+              variant="submit"
+              color="blue"
+              disabled={loading}
+            />
           </div>
         </form>
+
+        {alertMessage && (
+          <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
+            {alertMessage}
+          </div>
+        )}
       </div>
-      {alertMessage && (
-        <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
-          {alertMessage}
-        </div>
-      )}
     </div>
   );
 };

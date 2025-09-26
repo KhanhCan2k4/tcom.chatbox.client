@@ -11,9 +11,10 @@ export default function MessagesContainer({ children }: { children: React.ReactN
     <div className="flex h-full">
       <aside
         className={`
-          w-full md:w-1/4 h-full md:min-h-screen 
-          ${isDetailPage ? "hidden md:block" : ""}
-        `}
+      w-full md:w-[300px] shrink-0
+      h-full md:min-h-screen
+      ${isDetailPage ? "hidden md:block" : ""}
+    `}
       >
         <MessageSidebarContainer />
       </aside>

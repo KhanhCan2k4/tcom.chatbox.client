@@ -6,6 +6,7 @@ import VerificationModal from "./modal/verificationModal";
 import { AuthAPI } from "@/apis/AAuth";
 import Input from "@/components/input-custom";
 import appText from "@/constants/appText.json";
+import LayoutWrapper from "..";
 
 function ResetPasswordContainer() {
   const [email, setEmail] = useState("");
@@ -38,8 +39,8 @@ function ResetPasswordContainer() {
   };
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center px-4">
-      <div className="w-full sm:w-3/4 md:w-2/3 lg:w-2/5 xl:w-1/4 mx-auto bg-white dark:bg-gray-900 rounded-xl p-6 sm:p-8 py-10 border border-gray-200 shadow-lg flex flex-col justify-center">
+    <>
+      <LayoutWrapper>
         <div className="flex items-center justify-center mb-4">
           <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
         </div>
@@ -86,13 +87,13 @@ function ResetPasswordContainer() {
           email={email}
           onClose={() => setShowVerificationModal(false)}
         />
-      </div>
+      </LayoutWrapper>
       {alertMessage && (
         <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded shadow-lg animate-slide-in">
           {alertMessage}
         </div>
       )}
-    </div>
+    </>
   );
 }
 
