@@ -2,7 +2,7 @@ import { API_END_POINTS } from "@/constants/end-points";
 import { TChatFilter } from "@/constants/types";
 import api from "@/lib/api";
 import { ApiResponse } from "@/models/api-response";
-import { Chat, CreateChatDTO } from "@/models/chat";
+import { Chat, CreateChatDTO, SupportChatDTO } from "@/models/chat";
 
 import { PaginatedResponse } from "@/models/pagination";
 import { buildQuery } from "@/utils/build-query";
@@ -79,6 +79,18 @@ export const ChatAPI = {
       return res.data;
     } catch (error) {
       throw new Error("Failed to fetch data");
+    }
+  },
+
+  async createNewSupportChat(supportChatDto: SupportChatDTO) {
+    try {
+      const response = await api.post<ApiResponse<Chat>>(
+        API_END_POINTS.CONVERSATIONS.SUPPORT,
+        supportChatDto
+      );
+      return response.data.data;
+    } catch (error) {
+      throw new CustomError("create new chat failed, pls try again.");
     }
   },
 };

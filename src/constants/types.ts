@@ -17,6 +17,7 @@ export type TChatMessageProps = {
   label: string;
   isComplated: boolean;
   error?: string;
+  isLoading?: boolean;
 };
 
 export type TPost = {

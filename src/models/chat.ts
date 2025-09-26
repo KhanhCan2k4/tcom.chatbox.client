@@ -14,3 +14,7 @@ export type CreateChatDTO = {
   receiverId?: string;
   message: string;
 };
+
+export type SupportChatDTO = {
+  message: string;
+};
