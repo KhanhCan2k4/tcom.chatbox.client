@@ -35,28 +35,28 @@ export default function HistoryItem({
   }, [isRenaming, title]);
 
   const finishRename = (validValue: string | null) => {
-  if (!validValue) {
-    setValue(title); // giữ lại tên cũ
-    onRenameDone?.(title); // báo về callback bằng tên cũ thay vì null
-  } else {
-    setValue(validValue);
-    onRenameDone?.(validValue);
-  }
-};
+    if (!validValue) {
+      setValue(title); // giữ lại tên cũ
+      onRenameDone?.(title); // báo về callback bằng tên cũ thay vì null
+    } else {
+      setValue(validValue);
+      onRenameDone?.(validValue);
+    }
+  };
 
-const handleSave = () => {
-  const trimmed = value.trim();
-  if (!trimmed || trimmed.length > TITLE_MAX_LENGHT) {
-    addToast({
-      message: "The new title must be between 1 and 100 characters",
-      type: "error",
-      position: "top-center",
-    });
-    finishRename(null); // ❌ invalid thì quay lại tên cũ
-    return;
-  }
-  finishRename(trimmed);
-};
+  const handleSave = () => {
+    const trimmed = value.trim();
+    if (!trimmed || trimmed.length > TITLE_MAX_LENGHT) {
+      addToast({
+        message: "The new title must be between 1 and 100 characters",
+        type: "error",
+        position: "top-center",
+      });
+      finishRename(null); // ❌ invalid thì quay lại tên cũ
+      return;
+    }
+    finishRename(trimmed);
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {

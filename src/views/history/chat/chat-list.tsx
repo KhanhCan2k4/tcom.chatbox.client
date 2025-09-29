@@ -111,11 +111,9 @@ export default function ChatList() {
   }, [chatId]);
   return (
     <>
-     <span className="font-bold mx-6">Chat History</span>
+      <span className="font-bold mx-6">Chat History</span>
       <div className="history flex-1 overflow-y-auto py-1 px-3" onScroll={handleScroll}>
-        <div className="name w-full rounded-lg flex items-center py-0.5 mb-2">
-         
-        </div>
+        <div className="name w-full rounded-lg flex items-center py-0.5 mb-2"></div>
         <div className="listItem space-y-1 cursor-pointer">
           {historyList.map((item, index) => {
             return (

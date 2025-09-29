@@ -26,9 +26,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/messages/:path*",
-    "/auth/:path*",
-    "/change-password",
-  ],
+  matcher: ["/messages/:path*", "/auth/:path*", "/change-password"],
 };
