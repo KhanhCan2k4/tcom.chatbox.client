@@ -29,11 +29,11 @@ export function UserProvider({ children }: { children: ReactNode }) {
       setLoading(false);
     }
   };
-    
+
   const logout = () => {
     Cookies.remove(TOKEN.ACCESS);
-    setUser(null); 
-    setLoading(false); 
+    setUser(null);
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
   return (
     <UserContext.Provider
-      value={{ user, setUser, setLoading, isAuthenticated: !(loading || !user), logout, }}
+      value={{ user, setUser, setLoading, isAuthenticated: !(loading || !user), logout }}
     >
       {children}
     </UserContext.Provider>

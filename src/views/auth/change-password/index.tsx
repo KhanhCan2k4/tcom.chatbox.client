@@ -18,9 +18,9 @@ function ChangePasswordContainer() {
   const router = useRouter();
   const [alertMessage, setAlertMessage] = useState("");
   const TEXT = appText.CHANGE_PASSWORD_SCREEN;
-     const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
+  const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
   if (!token) {
-    router.replace("/"); 
+    router.replace("/");
     return null;
   }
   const handleContinue = async (e: { preventDefault: () => void }) => {

@@ -42,7 +42,7 @@ export default function ProfileModal({ onClose, position, isOpen }: TProfileModa
         title=""
         onClose={onClose}
         open={isOpen}
-        top={position.y+100}
+        top={position.y + 100}
       >
         <div className="px-2">
           <div className="w-full px-2 bg-white border-gray-200 border-1 dark:border-none dark:bg-[#353535] rounded-2xl p-2 shadow-3xl">
@@ -51,7 +51,7 @@ export default function ProfileModal({ onClose, position, isOpen }: TProfileModa
               name="Change Password"
               onClick={() => router.push(URLS.AUTH.CHANGE_PASSWORD)}
             />
-           
+
             <MenuItem type="danger" icon={<IoIosLogOut />} onClick={handleLogout} name="Logout" />
           </div>
         </div>

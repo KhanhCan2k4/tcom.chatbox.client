@@ -319,12 +319,12 @@ export default function HomeView() {
               </AnimatePresence>
               {seletedMode && (
                 <div className="px-2 lg:px-0">
-                <MessageInput
-                  disabled={isNewSupport}
-                  placeholder="Ask me something..."
-                  onSend={handleSend}
-                  isLoadingTyping={isLoadingTyping}
-                />
+                  <MessageInput
+                    disabled={isNewSupport}
+                    placeholder="Ask me something..."
+                    onSend={handleSend}
+                    isLoadingTyping={isLoadingTyping}
+                  />
                 </div>
               )}
             </div>
