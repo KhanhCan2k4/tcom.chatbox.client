@@ -1,7 +1,7 @@
 "use client";
 import Button from "@/components/button";
 import LinkCustom from "@/components/link-custom";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { AuthAPI } from "@/apis/AAuth";
 import Input from "@/components/input-custom";
@@ -17,15 +17,24 @@ function ChangePasswordContainer() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const [alertMessage, setAlertMessage] = useState("");
+
   const TEXT = appText.CHANGE_PASSWORD_SCREEN;
+
   const handleContinue = async (e: { preventDefault: () => void }) => {
     e.preventDefault();
+
     if (!oldPassword || !newPassword || !confirmPassword) {
-      setError(TEXT.Please_enter_all_information);
+      setError("Please enter all information");
       return;
     }
+
+    if (newPassword.length < 6 || newPassword.length > 36) {
+      setError("Password must be 6-36 characters");
+      return;
+    }
+
     if (newPassword !== confirmPassword) {
-      setError(TEXT.Passwords_do_not_match);
+      setError("Passwords do not match");
       return;
     }
 
@@ -34,15 +43,15 @@ function ChangePasswordContainer() {
       setLoading(true);
       await AuthAPI.changePassword(oldPassword, newPassword);
 
-      setAlertMessage(TEXT.Change_password_success);
+      setAlertMessage("Password changed successfully");
 
       setTimeout(() => {
         setAlertMessage("");
         router.push("/");
       }, 1500);
     } catch (error) {
-      console.error("❌ Change password failed:", error);
-      setError(TEXT.Change_password_failed);
+      console.error("Change password failed:", error);
+      setError("Password change failed, please check your password and try again.");
     } finally {
       setLoading(false);
     }
@@ -109,6 +118,7 @@ function ChangePasswordContainer() {
           className="hover:underline transition-all"
         />
       </div>
+
       {alertMessage && (
         <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded-lg shadow-lg animate-slide-in">
           {alertMessage}

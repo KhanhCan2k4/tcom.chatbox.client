@@ -80,7 +80,10 @@ function LoginContainers() {
       }
     } catch (error) {
       console.error("Login failed:", error);
-      setError({ apiError: TEXT.Error_login_failed });
+      setError({
+        // ...error,
+        apiError: "Login failed, please check your email or password.",
+      });
     } finally {
       setLoading(false);
     }

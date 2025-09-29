@@ -10,7 +10,7 @@ type THistoryItemProps = {
   isSelected: boolean;
   isActive?: boolean;
   isRenaming?: boolean;
-  onRenameDone?: (newTitle: string | null) => void; // null = cancel
+  onRenameDone?: (newTitle: string | null) => void;
 };
 
 export default function HistoryItem({
@@ -29,17 +29,17 @@ export default function HistoryItem({
 
   useEffect(() => {
     if (isRenaming && inputRef.current) {
-      setValue(title); // reset input mỗi lần rename
+      setValue(title);
       inputRef.current.focus();
     }
   }, [isRenaming, title]);
 
   const finishRename = (validValue: string | null) => {
     if (!validValue) {
-      // reset về tên cũ
-      setValue(title);
-      onRenameDone?.(null); // báo cho parent hủy rename
+      setValue(title); // giữ lại tên cũ
+      onRenameDone?.(title); // báo về callback bằng tên cũ thay vì null
     } else {
+      setValue(validValue);
       onRenameDone?.(validValue);
     }
   };
@@ -48,29 +48,30 @@ export default function HistoryItem({
     const trimmed = value.trim();
     if (!trimmed || trimmed.length > TITLE_MAX_LENGHT) {
       addToast({
-        message: "Invalid title chat",
+        message: "The new title must be between 1 and 100 characters",
         type: "error",
         position: "top-center",
       });
-      finishRename(null); // hủy và reset
+      finishRename(null); // ❌ invalid thì quay lại tên cũ
       return;
     }
-    finishRename(trimmed); // thành công
+    finishRename(trimmed);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       handleSave();
     } else if (e.key === "Escape") {
-      finishRename(null); // cancel bằng Escape
+      finishRename(null);
     }
   };
 
   return (
     <div
       className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 hover:bg-gray-200 dark:hover:bg-[#424242]
-        ${isSelected || isActive ? "dark:bg-[#212121] bg-gray-300" : ""} 
-      `}
+      ${isSelected || isActive ? "dark:bg-[#212121] bg-gray-300" : ""} 
+    `}
+      onClick={onClick} // ✅ click vào bất kỳ chỗ nào trong vùng xanh lá đều gọi onClick
     >
       {isRenaming ? (
         <div className="relative flex-1">
@@ -84,19 +85,18 @@ export default function HistoryItem({
           />
         </div>
       ) : (
-        <button
-          className="flex-1 h-full text-left font-medium truncate cursor-pointer px-3"
-          onClick={onClick}
-        >
-          {title}
-        </button>
+        <div className="flex-1 h-full text-left font-medium truncate px-3">{title}</div>
       )}
+
       {!isRenaming && (
         <button
           className={`w-5 flex items-center justify-center rounded-lg cursor-pointer transition-opacity duration-200
-            ${isSelected || isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}
-          `}
-          onClick={onMore}
+          ${isSelected || isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}
+        `}
+          onClick={(e) => {
+            e.stopPropagation(); // ✅ chặn click lan ra div cha
+            onMore?.(e);
+          }}
         >
           <Icons.IoMdMore />
         </button>

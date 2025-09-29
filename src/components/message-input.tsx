@@ -25,16 +25,18 @@ export default function MessageInput({
   };
 
   const handleSend = () => {
-    if (!value) return;
-    if (onSend) onSend(value);
+    const trimmed = value.trim();
+    if (!trimmed) return;
+    onSend?.(trimmed);
     setValue("");
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
+      const trimmed = value.trim();
+      if (!trimmed) return;
       handleSend();
-      setValue("");
     }
   };
 

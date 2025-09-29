@@ -11,6 +11,7 @@ interface UserContextType {
   setUser: (user: UserDTO | null) => void;
   setLoading: (loading: boolean) => void;
   isAuthenticated: boolean;
+  logout: () => void;
 }
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
@@ -29,6 +30,12 @@ export function UserProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const logout = () => {
+    Cookies.remove(TOKEN.ACCESS);
+    setUser(null);
+    setLoading(false);
+  };
+
   useEffect(() => {
     const token = Cookies.get(TOKEN.ACCESS);
     if (!token) {
@@ -42,7 +49,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
   return (
     <UserContext.Provider
-      value={{ user, setUser, setLoading, isAuthenticated: !(loading || !user) }}
+      value={{ user, setUser, setLoading, isAuthenticated: !(loading || !user), logout }}
     >
       {children}
     </UserContext.Provider>

@@ -39,7 +39,7 @@
     "title": "Reset password",
     "Please_enter_email": "⚠️ Please enter your email!",
     "Otp_sent_success": "OTP has been sent to your email. Please check to reset your password!",
-    "Otp_send_failed": "Unable to send OTP. Please try again.",
+    "Otp_send_failed": "Unable to send OTP. Please check your email or try again.",
     "Enter_email_to_get_otp": "Enter your email to receive the OTP for resetting your password.",
     "Input_your_email": "Input your email",
     "Back_to_login": "Back to login"

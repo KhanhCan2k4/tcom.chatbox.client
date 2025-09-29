@@ -8,7 +8,7 @@ import Logo from "@/components/logo";
 export default function Header() {
   const { user } = useUser();
   return (
-    <header className="flex justify-between items-center p-3 sticky top-0 z-30 bg-white shadow-xs dark:border-gray-700/40 dark:border-b dark:bg-[#212121]">
+    <header className=" flex justify-between items-center  pl-14 md:pl-3  pr-3 py-3 sticky top-0 z-30 bg-white shadow-xs dark:border-gray-700/40 dark:border-b dark:bg-[#212121]">
       <Logo />
       {!user && (
         <Link
