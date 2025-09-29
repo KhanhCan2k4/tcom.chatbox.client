@@ -44,8 +44,11 @@ import { GoTrash } from "react-icons/go";
 import { BsSearch } from "react-icons/bs";
 import { RiChatNewLine } from "react-icons/ri";
 import { HiOutlineChevronDoubleDown } from "react-icons/hi";
-
+import { BsLayoutTextSidebar } from "react-icons/bs";
+import { RxHamburgerMenu } from "react-icons/rx";
 const Icons: any = {
+  RxHamburgerMenu,
+  BsLayoutTextSidebar,
   RiChatNewLine,
   BsSearch,
   FcGoogle,

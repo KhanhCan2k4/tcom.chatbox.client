@@ -80,7 +80,7 @@ function LoginContainers() {
       }
     } catch (error) {
       console.error("Login failed:", error);
-      setError({ apiError: TEXT.Error_login_failed });
+
     } finally {
       setLoading(false);
     }

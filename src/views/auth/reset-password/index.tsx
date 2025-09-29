@@ -31,7 +31,7 @@ function ResetPasswordContainer() {
         setShowVerificationModal(true);
       }, 1500);
     } catch (error) {
-      console.error("❌ Gửi OTP thất bại:", error);
+      // console.error("❌ Gửi OTP thất bại:", error);
       setError(TEXT.Otp_send_failed);
     } finally {
       setLoading(false);

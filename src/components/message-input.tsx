@@ -24,19 +24,21 @@ export default function MessageInput({
     setValue(e.target.value);
   };
 
-  const handleSend = () => {
-    if (!value) return;
-    if (onSend) onSend(value);
-    setValue("");
-  };
+ const handleSend = () => {
+  const trimmed = value.trim();
+  if (!trimmed) return; 
+  onSend?.(trimmed);
+  setValue("");
+};
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
-      setValue("");
-    }
-  };
+const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    const trimmed = value.trim();
+    if (!trimmed) return;
+    handleSend();
+  }
+};
 
   function adjustHeight() {
     const lineHeight = 28;

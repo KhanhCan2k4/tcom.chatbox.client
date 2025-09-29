@@ -1,7 +1,7 @@
 "use client";
 import Button from "@/components/button";
 import LinkCustom from "@/components/link-custom";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { AuthAPI } from "@/apis/AAuth";
 import Input from "@/components/input-custom";
@@ -18,6 +18,11 @@ function ChangePasswordContainer() {
   const router = useRouter();
   const [alertMessage, setAlertMessage] = useState("");
   const TEXT = appText.CHANGE_PASSWORD_SCREEN;
+     const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
+  if (!token) {
+    router.replace("/"); 
+    return null;
+  }
   const handleContinue = async (e: { preventDefault: () => void }) => {
     e.preventDefault();
     if (!oldPassword || !newPassword || !confirmPassword) {
