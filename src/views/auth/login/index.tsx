@@ -46,44 +46,48 @@ function LoginContainers() {
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    let hasError = false;
-    const newErrors: { email?: string; password?: string } = {};
+  let hasError = false;
+  const newErrors: { email?: string; password?: string } = {};
 
-    if (!form.email.trim()) {
-      newErrors.email = TEXT.Error_email_required;
-      hasError = true;
-    } else if (form.email.length > 100) {
-      newErrors.email = TEXT.Error_email_too_long;
-      hasError = true;
+  if (!form.email.trim()) {
+    newErrors.email = TEXT.Error_email_required;
+    hasError = true;
+  } else if (form.email.length > 100) {
+    newErrors.email = TEXT.Error_email_too_long;
+    hasError = true;
+  }
+
+  if (!form.password.trim()) {
+    newErrors.password = TEXT.Error_password_required;
+    hasError = true;
+  }
+
+  if (hasError) {
+    setError(newErrors);
+    return;
+  }
+
+  setLoading(true);
+  try {
+    const res = await LoginAPI.login(form);
+
+    if (res.data) {
+      const token = res.data.tokens.accessToken;
+      handleLoginSuccess(token);
+      router.push("/");
     }
-
-    if (!form.password.trim()) {
-      newErrors.password = TEXT.Error_password_required;
-      hasError = true;
-    }
-
-    if (hasError) {
-      setError(newErrors);
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const res = await LoginAPI.login(form);
-
-      if (res.data) {
-        const token = res.data.tokens.accessToken;
-        handleLoginSuccess(token);
-        router.push("/");
-      }
-    } catch (error) {
-      console.error("Login failed:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+  } catch (error) {
+    console.error("Login failed:", error);
+    setError({
+      // ...error,
+      apiError: "Login failed, please check your email or password.",
+    });
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <LayoutWrapper>

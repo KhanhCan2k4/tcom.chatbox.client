@@ -44,10 +44,12 @@ import { GoTrash } from "react-icons/go";
 import { BsSearch } from "react-icons/bs";
 import { RiChatNewLine } from "react-icons/ri";
 import { HiOutlineChevronDoubleDown } from "react-icons/hi";
+import { IoIosMore } from "react-icons/io";
 import { BsLayoutTextSidebar } from "react-icons/bs";
 import { RxHamburgerMenu } from "react-icons/rx";
 const Icons: any = {
   RxHamburgerMenu,
+  IoIosMore,
   BsLayoutTextSidebar,
   RiChatNewLine,
   BsSearch,

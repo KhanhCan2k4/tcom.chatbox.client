@@ -89,7 +89,7 @@ export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
           <input
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
-            placeholder="Search chats..."
+            placeholder="Search Conversation..."
             className="outline-0 w-full"
           />
           <button
@@ -129,9 +129,13 @@ export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
             })}
           </div>
           {isLoading && <HistorySearchListSkeleton />}
-          {!hasMore && (
+          {!isLoading && !hasMore && (
             <p className="text-[14px] text-gray-400 text-center">
-              {page === 1 && historyList.length === 0 ? "not found" : "out of data"}
+              {page === 1 && historyList.length === 0
+                ? searchText
+                  ? "No results found."
+                  : "You don't have any chat history yet."
+                : ""}
             </p>
           )}
         </div>

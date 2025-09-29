@@ -19,7 +19,7 @@ export default function DeleteChatModal({ isOpen, onClose, onDelete, historyId }
     >
       <div className="rounded-xl bg-gray-100 dark:bg-[#353535] p-5">
         <h3 className="text-xl mb-3">Delete chat ?</h3>
-        <p className="mb-3">This will delete React lay vi tri element.</p>
+        <p className="mb-3">Once deleted, you cannot recover this chat.</p>
         <div className="flex gap-2 justify-end items-center">
           <button
             onClick={onClose}

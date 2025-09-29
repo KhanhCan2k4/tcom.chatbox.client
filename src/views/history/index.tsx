@@ -133,33 +133,38 @@ export default function HistoryView() {
         </>
       )}
 
-      <div className="px-3 py-2 border-t dark:border-gray-300/20 border-gray-300 mt-auto">
-        <button
-          className={
-            isHistoryOpen
-              ? `profile w-full flex items-center justify-center rounded-xl py-2
-          transition-all duration-300 hover:bg-gray-300 dark:hover:bg-[#e9e4e4]
-          cursor-pointer ${isProfileModalOpen ? "bg-gray-200 dark:bg-[#232323]" : ""}`
-              : ` rounded-full cursor-pointer`
-          }
-          onClick={handleProfileClick}
-        >
-          {isHistoryOpen ? (
-            <>
-              <UserItem name={user?.fullname + ""} />
-              <Icons.IoIosArrowUp className="mr-2 text-xl text-black dark:text-white" />
-            </>
-          ) : (
-            <Image
-              src={`https://avatar.iran.liara.run/username?username=${user?.fullname + "" || "U"}`}
-              alt="avatar"
-              width={36}
-              height={36}
-              className="rounded-full"
-            />
-          )}
-        </button>
-      </div>
+   <div
+  className={`px-3 py-2 mt-auto
+    ${isHistoryOpen ? "border-t dark:border-gray-300/20 border-gray-300" : ""}
+  `}
+>
+  <button
+    className={
+      isHistoryOpen
+        ? `profile w-full flex items-center justify-center rounded-xl py-2
+        transition-all duration-300 hover:bg-gray-300 dark:hover:bg-[#e9e4e4]
+        cursor-pointer ${isProfileModalOpen ? "bg-gray-200 dark:bg-[#232323]" : ""}`
+        : `rounded-full cursor-pointer`
+    }
+    onClick={handleProfileClick}
+  >
+    {isHistoryOpen ? (
+      <>
+        <UserItem name={user?.fullname + ""} />
+        <Icons.IoIosArrowUp className="mr-2 text-xl text-black dark:text-white" />
+      </>
+    ) : (
+      <Image
+        src={`https://avatar.iran.liara.run/username?username=${user?.fullname + "" || "U"}`}
+        alt="avatar"
+        width={36}
+        height={36}
+        className="rounded-full"
+      />
+    )}
+  </button>
+</div>
+
 
       {/* Modals */}
       <SearchModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />

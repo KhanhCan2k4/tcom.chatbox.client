@@ -11,7 +11,7 @@ export default function NotFound() {
         </div>
         <h1 className="text-3xl font-bold text-red-600 mb-2">Not Found</h1>
         <p className="text-gray-600 mb-6">The page you are looking for does not exist.</p>
-        <LinkCustom label="Back to Login Page" href={URLS.AUTH.LOGIN} />
+        <LinkCustom label="Back to home" href={"/"} />
       </div>
     </div>
   );

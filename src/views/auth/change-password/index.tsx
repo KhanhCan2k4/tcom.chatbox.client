@@ -17,41 +17,45 @@ function ChangePasswordContainer() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const [alertMessage, setAlertMessage] = useState("");
+  
   const TEXT = appText.CHANGE_PASSWORD_SCREEN;
-  const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
-  if (!token) {
-    router.replace("/");
-    return null;
+
+const handleContinue = async (e: { preventDefault: () => void }) => {
+  e.preventDefault();
+
+  if (!oldPassword || !newPassword || !confirmPassword) {
+    setError("Please enter all information");
+    return;
   }
-  const handleContinue = async (e: { preventDefault: () => void }) => {
-    e.preventDefault();
-    if (!oldPassword || !newPassword || !confirmPassword) {
-      setError(TEXT.Please_enter_all_information);
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setError(TEXT.Passwords_do_not_match);
-      return;
-    }
 
-    setError("");
-    try {
-      setLoading(true);
-      await AuthAPI.changePassword(oldPassword, newPassword);
+  if (newPassword.length < 6 || newPassword.length > 36) {
+    setError("Password must be 6-36 characters");
+    return;
+  }
 
-      setAlertMessage(TEXT.Change_password_success);
+  if (newPassword !== confirmPassword) {
+    setError("Passwords do not match");
+    return;
+  }
 
-      setTimeout(() => {
-        setAlertMessage("");
-        router.push("/");
-      }, 1500);
-    } catch (error) {
-      console.error("❌ Change password failed:", error);
-      setError(TEXT.Change_password_failed);
-    } finally {
-      setLoading(false);
-    }
-  };
+  setError("");
+  try {
+    setLoading(true);
+    await AuthAPI.changePassword(oldPassword, newPassword);
+
+    setAlertMessage("Password changed successfully");
+
+    setTimeout(() => {
+      setAlertMessage("");
+      router.push("/");
+    }, 1500);
+  } catch (error) {
+    console.error("Change password failed:", error);
+    setError("Password change failed, please check your password and try again.");
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <LayoutWrapper>
@@ -114,6 +118,7 @@ function ChangePasswordContainer() {
           className="hover:underline transition-all"
         />
       </div>
+      
       {alertMessage && (
         <div className="fixed top-5 right-5 bg-green-500 text-white px-4 py-3 rounded-lg shadow-lg animate-slide-in">
           {alertMessage}
