@@ -1,0 +1,68 @@
+{
+  "name": "chat-widget",
+  "version": "1.0.0",
+  "main": "dist/cjs/index.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "rollup -c --bundleConfigAsCjs",
+    "dev": "vite",
+    "test": "echo \"no tests\"",
+    "check:deps": "npx depcheck"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.6",
+    "@rollup/plugin-image": "^3.0.3",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.1",
+    "@rollup/plugin-replace": "^6.0.2",
+    "@tailwindcss/postcss": "^4.1.13",
+    "@types/js-cookie": "^3.0.6",
+    "@types/react": "^19.1.15",
+    "@types/react-dom": "^19.1.9",
+    "@types/react-highlight-words": "^0.20.0",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "rollup": "^4.52.3",
+    "rollup-plugin-peer-deps-external": "^2.2.4",
+    "rollup-plugin-postcss": "^4.0.2",
+    "rollup-plugin-typescript2": "^0.36.0",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@floating-ui/react": "^0.27.16",
+    "@tanstack/react-query": "^5.87.4",
+    "axios": "^1.11.0",
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.18",
+    "framer-motion": "^12.23.12",
+    "idb": "^8.0.3",
+    "js-cookie": "^3.0.5",
+    "lucide-react": "^0.541.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-highlight-words": "^0.21.0",
+    "react-icons": "^5.5.0",
+    "react-loading-skeleton": "^3.5.0",
+    "react-markdown": "^10.1.0",
+    "react-responsive": "^10.0.1",
+    "react-router-dom": "^7.9.3",
+    "react-toastify": "^11.0.5",
+    "remark-gfm": "^4.0.1",
+    "socket.io-client": "^4.8.1",
+    "tailwind-merge": "^3.3.1",
+    "uuid": "^11.1.0"
+  }
+}
