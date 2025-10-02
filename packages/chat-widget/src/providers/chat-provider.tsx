@@ -14,7 +14,6 @@ import {
   SetStateAction,
 } from "react";
 import { useUser } from "@chat-widget/providers/user-provider";
-import { useMessage } from "@chat-widget/providers/unread-messages";
 
 interface ChatContextType {
   currentChat: Chat | null;

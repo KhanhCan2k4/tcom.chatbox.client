@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, ReactNode, useEffect } from "react";
-import { Message } from "@/models/message";
+import { Message } from "@chat-widget/models/message";
 
 interface MessageContextType {
   unreadMessages: Message[] | null;

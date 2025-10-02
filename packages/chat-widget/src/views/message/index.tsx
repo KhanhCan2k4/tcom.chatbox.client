@@ -3,14 +3,16 @@ import React from "react";
 import { MessageSidebarContainer } from "@chat-widget/views/message/sidebar";
 import { useChat } from "@chat-widget/providers/chat-provider";
 import { Scope, useScope } from "@chat-widget/providers/scope-provider";
+import { ChatWidgetProps } from "@chat-widget/app/main";
 
 export default function MessagesContainer({
   children,
   scope = "intenal",
+  topSideBar,
+  bottomSideBar,
 }: {
   children: React.ReactNode;
-  scope?: Scope;
-}) {
+} & ChatWidgetProps) {
   const pathname = window.location.pathname;
   const isDetailPage = /^\/messages\/[^/]+$/.test(pathname);
   const { currentChat } = useChat();
@@ -24,12 +26,12 @@ export default function MessagesContainer({
           shrink-0 h-full 
           ${
             scope === "external"
-              ? "w-[300px]"
-              : `w-full md:w-[300px] ${isDetailPage ? "hidden md:block" : ""}`
+              ? "w-[400px]"
+              : `w-full md:w-[400px] ${isDetailPage ? "hidden md:block" : ""}`
           }
         `}
       >
-        <MessageSidebarContainer />
+        <MessageSidebarContainer topSideBar={topSideBar} bottomSideBar={bottomSideBar} />
       </aside>
 
       <main

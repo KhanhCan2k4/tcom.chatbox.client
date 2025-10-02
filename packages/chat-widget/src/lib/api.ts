@@ -1,4 +1,4 @@
-import { API_URL } from "@/constants/end-points";
+import { API_URL } from "@chat-widget/constants/end-points";
 import axios from "axios";
 import Cookies from "js-cookie";
 const api = axios.create({

@@ -1,12 +1,11 @@
-import { API_END_POINTS } from "@/constants/end-points";
-import { TChatFilter } from "@/constants/types";
-import api from "@/lib/api";
-import { ApiResponse } from "@/models/api-response";
-import { Chat, CreateChatDTO, SupportChatDTO } from "@/models/chat";
-
-import { PaginatedResponse } from "@/models/pagination";
-import { buildQuery } from "@/utils/build-query";
-import { CustomError } from "@/utils/custom-error";
+import { API_END_POINTS } from "@chat-widget/constants/end-points";
+import { TChatFilter } from "@chat-widget/constants/types";
+import api from "@chat-widget/lib/api";
+import { ApiResponse } from "@chat-widget/models/api-response";
+import { Chat, CreateChatDTO, SupportChatDTO } from "@chat-widget/models/chat";
+import { PaginatedResponse } from "@chat-widget/models/pagination";
+import { buildQuery } from "@chat-widget/utils/build-query";
+import { CustomError } from "@chat-widget/utils/custom-error";
 
 export const ChatAPI = {
   async getChats(filters: TChatFilter) {
@@ -23,6 +22,26 @@ export const ChatAPI = {
       throw error;
     }
   },
+
+  async getPendingConversations({
+    page = 1,
+    size = 10,
+    type = 1,
+  }: {
+    page: number;
+    size?: number;
+    type?: number;
+  }): Promise<PaginatedResponse<Chat>> {
+    try {
+      const res = await api.get(
+        `${API_END_POINTS.CONVERSATIONS.PENDDING_SUPPORT_LIST}?page=${page}&size=${size}&type=${type}`
+      );
+      return res.data;
+    } catch (error) {
+      throw error;
+    }
+  },
+
   async renameChat(id: string, newTitle: string) {
     try {
       const res = await api.put(API_END_POINTS.CONVERSATIONS.UPDATE, {
@@ -35,6 +54,7 @@ export const ChatAPI = {
       throw error;
     }
   },
+
   async deleteChat(id: string) {
     try {
       const res = await api.delete(API_END_POINTS.CONVERSATIONS.DELETE(id));
@@ -44,6 +64,7 @@ export const ChatAPI = {
       throw error;
     }
   },
+
   async search(page: number, searchKeyword: string, size: number = 10, type: number = 0) {
     try {
       const res = await api.get("/chat/batched", {
@@ -70,6 +91,7 @@ export const ChatAPI = {
       throw new CustomError("Error call api");
     }
   },
+
   async creatNewChat(newChat: CreateChatDTO) {
     try {
       const res = await api.post<ApiResponse<Chat>>(API_END_POINTS.CONVERSATIONS.CREATE, newChat);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Icons from "@/constants/icons";
+import Icons from "@chat-widget/constants/icons";
 import { createPortal } from "react-dom";
 
 type TChatMenuProps = {

@@ -1,4 +1,4 @@
-import { IModalProps } from "@/constants/interface";
+import { IModalProps } from "@chat-widget/constants/interface";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function ModalCustom({

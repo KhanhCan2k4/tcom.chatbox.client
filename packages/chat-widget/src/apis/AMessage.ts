@@ -1,9 +1,9 @@
-import { API_END_POINTS } from "@/constants/end-points";
-import { TMessageFilter, TSearchConversationFilter } from "@/constants/types";
-import api from "@/lib/api";
-import { Message } from "@/models/message";
-import { CursorPaginatedResponse, PaginatedResponse } from "@/models/pagination";
-import { buildQuery } from "@/utils/build-query";
+import { API_END_POINTS } from "@chat-widget/constants/end-points";
+import { TMessageFilter, TSearchConversationFilter } from "@chat-widget/constants/types";
+import api from "@chat-widget/lib/api";
+import { Message } from "@chat-widget/models/message";
+import { CursorPaginatedResponse, PaginatedResponse } from "@chat-widget/models/pagination";
+import { buildQuery } from "@chat-widget/utils/build-query";
 
 export const MessageAPI = {
   async getMessages(filters: TMessageFilter) {

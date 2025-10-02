@@ -1,8 +1,8 @@
 "use client";
-import ButtonCustom from "@/components/button";
-import InputCustom from "@/components/input-custom";
-import { TRangeOption } from "@/constants/types";
-import { getDateRange } from "@/helper";
+import ButtonCustom from "@chat-widget/components/button";
+import InputCustom from "@chat-widget/components/input-custom";
+import { TRangeOption } from "@chat-widget/constants/types";
+import { getDateRange } from "@chat-widget/helper";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 

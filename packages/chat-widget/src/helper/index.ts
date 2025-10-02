@@ -1,4 +1,4 @@
-import { TDateRange, TRangeOption } from "@/constants/types";
+import { TDateRange, TRangeOption } from "@chat-widget/constants/types";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 dayjs.extend(relativeTime);

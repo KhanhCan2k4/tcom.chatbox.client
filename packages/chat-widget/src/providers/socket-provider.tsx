@@ -1,8 +1,8 @@
 "use client";
 import { createContext, useContext, useEffect } from "react";
-import socket from "@/lib/socket";
-import { useUser } from "@/providers/user-provider";
-import { SOCKET_EVENTS } from "@/constants/socket-events";
+import socket from "@chat-widget/lib/socket";
+import { useUser } from "@chat-widget/providers/user-provider";
+import { SOCKET_EVENTS } from "@chat-widget/constants/socket-events";
 
 const SocketContext = createContext(socket);
 

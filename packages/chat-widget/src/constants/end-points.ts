@@ -15,6 +15,7 @@ const API_END_POINTS = {
   },
   CONVERSATIONS: {
     GET_LIST: (query: string) => `/chat/batched?${query}`,
+    PENDDING_SUPPORT_LIST: "chat/admin/list",
     CREATE: `/chat`,
     UPDATE: `/chat`,
     DELETE: (id: string) => `/chat/${id}`,

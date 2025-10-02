@@ -1,4 +1,4 @@
-import { Message } from "@/models/message";
+import { Message } from "@chat-widget/models/message";
 
 type TLastMessagePreviewProps = {
   message?: Message | null;

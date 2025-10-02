@@ -2,9 +2,9 @@
 
 // import Link from "next/link";
 // import Image from "next/image";
-import { cn, getFirstAndLast } from "@/utils/util";
+import { cn, getFirstAndLast } from "@chat-widget/utils/util";
 import LastMessagePreview from "../../post/last-message-preview";
-import URLS from "@/constants/urls";
+import URLS from "@chat-widget/constants/urls";
 import ChatMenu from "./chat-menu";
 import ChatTime from "./chat-time";
 import { useRef } from "react";
@@ -57,16 +57,13 @@ export default function ChatItem({
         {chat.title === "default" ? (
           <></>
         ) : (
-          // <Image
-          //   src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(chat.receiver?.fullname) || "U"}`}
-          //   alt={chat.title}
-          //   width={40}
-          //   height={40}
-          //   className="rounded-full"
-          // />
-          <div className="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white">
-            <MdMailOutline size={24} />
-          </div>
+          <img
+            src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(chat.receiver?.fullname) || "U"}`}
+            alt={chat.title}
+            width={40}
+            height={40}
+            className="rounded-full"
+          />
         )}
       </div>
 

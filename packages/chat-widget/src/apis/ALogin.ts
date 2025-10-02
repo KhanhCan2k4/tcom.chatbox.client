@@ -1,7 +1,7 @@
-import { API_END_POINTS } from "@/constants/end-points";
-import api from "@/lib/api";
-import { ApiResponse } from "@/models/api-response";
-import { LoginDTO, UserDTO } from "@/models/user";
+import { API_END_POINTS } from "@chat-widget/constants/end-points";
+import api from "@chat-widget/lib/api";
+import { ApiResponse } from "@chat-widget/models/api-response";
+import { LoginDTO, UserDTO } from "@chat-widget/models/user";
 
 export const LoginAPI = {
   async login(loginDto: LoginDTO) {

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import Icons from "@/constants/icons";
+import Icons from "@chat-widget/constants/icons";
 type TMessageInputProps = {
   placeholder: string;
   isLoadingTyping?: boolean;

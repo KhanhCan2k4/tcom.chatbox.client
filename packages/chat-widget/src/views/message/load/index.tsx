@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import Icons from "@/constants/icons";
+import Icons from "@chat-widget/constants/icons";
 
 export default function LoadContainer() {
   return (

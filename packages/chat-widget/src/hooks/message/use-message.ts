@@ -1,8 +1,8 @@
 import { useQuery, UseQueryOptions } from "@tanstack/react-query";
-import { MessageAPI } from "@/apis/AMessage";
-import { TSearchConversationFilter } from "@/constants/types";
-import { PaginatedResponse } from "@/models/pagination";
-import { Message } from "@/models/message";
+import { MessageAPI } from "@chat-widget/apis/AMessage";
+import { TSearchConversationFilter } from "@chat-widget/constants/types";
+import { PaginatedResponse } from "@chat-widget/models/pagination";
+import { Message } from "@chat-widget/models/message";
 
 export const useSearchConversation = (
   chatId: string,

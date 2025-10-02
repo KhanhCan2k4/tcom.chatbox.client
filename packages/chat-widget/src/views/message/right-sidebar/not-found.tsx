@@ -1,5 +1,4 @@
-import Icons from "@/constants/icons";
-import React from "react";
+import Icons from "@chat-widget/constants/icons";
 
 export default function Notfound() {
   return (

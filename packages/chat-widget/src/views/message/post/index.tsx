@@ -1,11 +1,11 @@
-import Icons from "@/constants/icons";
-import { TPostProps } from "@/constants/types";
-import { useUser } from "@/providers/user-provider";
+import Icons from "@chat-widget/constants/icons";
+import { TPostProps } from "@chat-widget/constants/types";
+import { useUser } from "@chat-widget/providers/user-provider";
 import { useEffect, useState } from "react";
 import EditMessage from "./edit-message";
-import { useChat } from "@/providers/chat-provider";
-import { SOCKET_EVENTS } from "@/constants/socket-events";
-import dayjs from "@/utils/dayjs";
+import { useChat } from "@chat-widget/providers/chat-provider";
+import { SOCKET_EVENTS } from "@chat-widget/constants/socket-events";
+import dayjs from "@chat-widget/utils/dayjs";
 
 export default function PostContainer({
   postId,

@@ -1,9 +1,8 @@
-import { ChatAPI } from "@/apis/AChat";
-import ButtonCustom from "@/components/button";
-import ModalCustom from "@/components/modal-custom";
-import { IModal } from "@/constants/interface";
-import MODAL_TYPES from "@/constants/modal-type";
-import React, { useState } from "react";
+import ButtonCustom from "@chat-widget/components/button";
+import ModalCustom from "@chat-widget/components/modal-custom";
+import { IModal } from "@chat-widget/constants/interface";
+import MODAL_TYPES from "@chat-widget/constants/modal-type";
+import React from "react";
 
 type TDeleteChatModalProps = {
   modal: IModal | null;

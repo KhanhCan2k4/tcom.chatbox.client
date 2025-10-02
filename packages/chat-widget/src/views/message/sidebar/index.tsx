@@ -10,7 +10,6 @@ import { useUser } from "@chat-widget/providers/user-provider";
 import MessageSidebarSkeleton from "./skeleton";
 import { IModal } from "@chat-widget/constants/interface";
 import MODAL_TYPES from "@chat-widget/constants/modal-type";
-import UserModal from "../modal/user-modal";
 import { useMessage } from "@chat-widget/providers/unread-messages";
 import { Message } from "@chat-widget/models/message";
 import { SOCKET_EVENTS } from "@chat-widget/constants/socket-events";
@@ -20,8 +19,11 @@ import ChatItem from "./items/chat-item";
 import URLS from "@chat-widget/constants/urls";
 import { useNavigate } from "react-router-dom";
 import { useScope } from "@chat-widget/providers/scope-provider";
+import { PaginatedResponse } from "@chat-widget/models/pagination";
+import TabsFilter from "./tabs-filter";
+import { ChatWidgetProps } from "@chat-widget/app/main";
 
-export function MessageSidebarContainer() {
+export function MessageSidebarContainer({ topSideBar, bottomSideBar }: ChatWidgetProps) {
   const [chats, setChats] = useState<Chat[]>([]);
   const [urMessages, setUrMessages] = useState<Message[] | null>(null);
   const [page, setPage] = useState(1);
@@ -47,6 +49,8 @@ export function MessageSidebarContainer() {
   const { setCurrentChat } = useChat();
   const userId = useUser().user?.sub;
 
+  const [mode, setMode] = useState<"all" | "pending">("all");
+
   // Fetch chat list with pagination
   const fetchChat = async (pageNumber: number, keyword?: string) => {
     if (pageNumber === 1) {
@@ -55,12 +59,25 @@ export function MessageSidebarContainer() {
       setLoadingMore(true);
     }
     const start = Date.now();
-    const res = await ChatAPI.getChats({
-      page: pageNumber,
-      size: SIZE.CHAT,
-      type: 1,
-      searchKeyword: keyword,
-    });
+    let res: PaginatedResponse<Chat>;
+
+    switch (mode) {
+      case "all":
+        res = await ChatAPI.getChats({
+          page: pageNumber,
+          size: SIZE.CHAT,
+          type: 1,
+          searchKeyword: keyword,
+        });
+        break;
+      case "pending":
+        res = await ChatAPI.getPendingConversations({
+          page: pageNumber,
+          size: SIZE.CHAT,
+          type: 1,
+        });
+        break;
+    }
 
     const elapsed = Date.now() - start;
     if (elapsed < LoadingTime.MinTime && keyword) {
@@ -142,7 +159,6 @@ export function MessageSidebarContainer() {
     }, 0);
   };
 
-  const openUserModal = () => openModal(MODAL_TYPES.VIEW);
   const openConfirmDeleteChat = (chatId: string) => {
     openModal(MODAL_TYPES.DELETE, chatId, {
       content: {
@@ -314,25 +330,13 @@ export function MessageSidebarContainer() {
     }
   }, [totalUnread]);
 
+  useEffect(() => {
+    fetchChat(page, debouncedSearch);
+  }, [mode]);
+
   return (
-    <div className="flex flex-col h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
-      <div className="p-3 flex justify-between items-start gap-3 border-b border-gray-200 dark:border-gray-700">
-        {/* {scope !== "external" ? (
-          <div>
-            <ButtonCustom
-              variant="pill"
-              icon={<Icons.AddIcon className="size-4" />}
-              label="New Chat"
-              size="sm"
-              color="blue"
-              onClick={() => openUserModal()}
-            />
-          </div>
-        ) : (
-          <strong className="w-full text-center text-xl">Messages</strong>
-        )} */}
-        <h2 className="w-full text-center text-xl">Messages</h2>
-      </div>
+    <div className="flex flex-col h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 px-3">
+      {topSideBar}
       <div className="relative w-full p-3 border-b border-gray-200 dark:border-gray-700">
         <input
           type="text"
@@ -355,7 +359,11 @@ export function MessageSidebarContainer() {
           </button>
         )}
       </div>
-
+      {scope === "external" && (
+        <div className="w-full p-3">
+          <TabsFilter activeTab={mode} onChange={setMode} />
+        </div>
+      )}
       <div
         ref={containerRef}
         onScroll={handleScroll}
@@ -388,8 +396,8 @@ export function MessageSidebarContainer() {
           </>
         )}
       </div>
+      {bottomSideBar}
 
-      <UserModal modal={modal} setModal={setModal} />
       <DeleteChatModal modal={modal} setModal={setModal} />
     </div>
   );

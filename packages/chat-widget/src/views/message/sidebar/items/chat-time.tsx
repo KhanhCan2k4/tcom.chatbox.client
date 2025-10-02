@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import dayjs from "@/utils/dayjs";
+import dayjs from "@chat-widget/utils/dayjs";
 
 export default function ChatTime({ date }: { date: string | Date }) {
   const [now, setNow] = useState(Date.now());

@@ -3,15 +3,19 @@ import LoadContainer from "@chat-widget/views/message/load/index";
 import MessageContainer from "@chat-widget/views/message";
 import Providers from "@chat-widget/providers/providers";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
-import { Scope, useScope } from "@chat-widget/providers/scope-provider";
+import { Scope } from "@chat-widget/providers/scope-provider";
 
 export type ChatWidgetProps = {
   scope?: Scope;
+  topSideBar?: React.ReactElement;
+  bottomSideBar?: React.ReactElement;
 };
 
-export default function ChatWidget({ scope = "intenal" }: ChatWidgetProps) {
-  const { setScope } = useScope();
-  setScope(scope);
+export default function ChatWidget({
+  scope = "intenal",
+  topSideBar,
+  bottomSideBar,
+}: ChatWidgetProps) {
   return (
     <Router>
       <Providers>
@@ -19,7 +23,7 @@ export default function ChatWidget({ scope = "intenal" }: ChatWidgetProps) {
           <Route
             path="/messages/:slug"
             element={
-              <MessageContainer scope={scope}>
+              <MessageContainer scope={scope} topSideBar={topSideBar} bottomSideBar={bottomSideBar}>
                 <ChatContainer />
               </MessageContainer>
             }
@@ -27,7 +31,7 @@ export default function ChatWidget({ scope = "intenal" }: ChatWidgetProps) {
           <Route
             path="/messages"
             element={
-              <MessageContainer scope={scope}>
+              <MessageContainer scope={scope} topSideBar={topSideBar} bottomSideBar={bottomSideBar}>
                 <LoadContainer />
               </MessageContainer>
             }

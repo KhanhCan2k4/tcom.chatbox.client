@@ -1,4 +1,4 @@
-import { TButton } from "@/constants/types";
+import { TButton } from "@chat-widget/constants/types";
 
 export default function ButtonCustom({
   label,

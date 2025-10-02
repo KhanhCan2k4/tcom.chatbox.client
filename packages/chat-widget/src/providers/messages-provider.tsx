@@ -1,10 +1,10 @@
 "use client";
-import { Message } from "@/models/message";
+import { Message } from "@chat-widget/models/message";
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { useChat } from "@/providers/chat-provider";
-import { MessageAPI } from "@/apis/AMessage";
-import SIZE from "@/constants/size";
-import { Direction } from "@/constants/enum";
+import { useChat } from "@chat-widget/providers/chat-provider";
+import { MessageAPI } from "@chat-widget/apis/AMessage";
+import SIZE from "@chat-widget/constants/size";
+import { Direction } from "@chat-widget/constants/enum";
 
 type MessageContextType = {
   messages: Message[];

@@ -1,8 +1,8 @@
 "use client";
 
-import { LoginAPI } from "@/apis/ALogin";
-import { TOKEN } from "@/constants/token";
-import { UserDTO } from "@/models/user";
+import { LoginAPI } from "@chat-widget/apis/ALogin";
+import { TOKEN } from "@chat-widget/constants/token";
+import { UserDTO } from "@chat-widget/models/user";
 import Cookies from "js-cookie";
 import { createContext, ReactNode, useContext, useEffect, useState } from "react";
 

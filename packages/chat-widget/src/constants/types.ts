@@ -1,4 +1,4 @@
-import { Mode, Role } from "@/constants/enum";
+import { Mode, Role } from "@chat-widget/constants/enum";
 import React from "react";
 import { Socket } from "socket.io-client";
 
