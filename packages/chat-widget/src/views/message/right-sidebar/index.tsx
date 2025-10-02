@@ -6,7 +6,7 @@ import { Message } from "@/models/message";
 import { useChat } from "@/providers/chat-provider";
 import { useMessageProvider } from "@/providers/messages-provider";
 import { useUser } from "@/providers/user-provider";
-// import Image from "next/image";
+import { useScope } from "@/providers/scope-provider";
 import { useEffect, useRef, useState } from "react";
 import Highlighter from "react-highlight-words";
 import Notfound from "./not-found";
@@ -28,7 +28,7 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
   const [listSearch, setListSearch] = useState<Message[]>([]);
   const [hasMore, setHasMore] = useState(true);
   const listRef = useRef<HTMLDivElement | null>(null);
-
+  const { scope } = useScope();
   const { data, isLoading } = useSearchConversation(
     currentChat?.id || "",
     {
@@ -87,7 +87,7 @@ export default function SearchSidebar({ open, onClose }: { open: boolean; onClos
     <>
       {open && <div className="fixed inset-0 bg-black/40 z-40" onClick={onClose} />}
       <div
-        className={`fixed top-0 right-0 z-50 md:w-1/4 w-full h-screen bg-white dark:bg-gray-800 shadow-lg transform transition-transform duration-300 ${
+        className={`fixed top-0 right-0 z-50 ${scope === "external" ? "max-w-[500px]" : "md:w-1/4"} w-full h-screen bg-white dark:bg-gray-800 shadow-lg transform transition-transform duration-300 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >

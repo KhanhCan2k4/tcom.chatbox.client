@@ -36,8 +36,6 @@ export function MessageSidebarContainer() {
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const { scope } = useScope();
-  console.log(scope);
-  //
   const { currentChat } = useChat();
   const { setUnreadMessages, setChatId } = useMessage();
   const router = useNavigate();
@@ -319,19 +317,22 @@ export function MessageSidebarContainer() {
 
   return (
     <div className="flex flex-col h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
-      <div className="p-3 flex  justify-between items-start gap-3 border-b border-gray-200 dark:border-gray-700">
-        <div>
-          <ButtonCustom
-            variant="pill"
-            icon={<Icons.AddIcon className="size-4" />}
-            label="New Chat"
-            size="sm"
-            color="blue"
-            onClick={() => openUserModal()}
-          />
-        </div>
+      <div className="p-3 flex justify-between items-start gap-3 border-b border-gray-200 dark:border-gray-700">
+        {scope !== "external" ? (
+          <div>
+            <ButtonCustom
+              variant="pill"
+              icon={<Icons.AddIcon className="size-4" />}
+              label="New Chat"
+              size="sm"
+              color="blue"
+              onClick={() => openUserModal()}
+            />
+          </div>
+        ) : (
+          <strong className="w-full text-center text-xl">Messages</strong>
+        )}
       </div>
-
       <div className="relative w-full p-3 border-b border-gray-200 dark:border-gray-700">
         <input
           type="text"

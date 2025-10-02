@@ -21,18 +21,21 @@ export default function MessagesContainer({
     <div className="flex h-full">
       <aside
         className={`
-      w-full md:w-[300px] shrink-0 
-      h-full md:min-h-screen
-      ${isDetailPage ? "hidden md:block" : ""}
-    `}
+          shrink-0 h-full 
+          ${
+            scope === "external"
+              ? "w-[300px]"
+              : `w-full md:w-[300px] ${isDetailPage ? "hidden md:block" : ""}`
+          }
+        `}
       >
         <MessageSidebarContainer />
       </aside>
 
       <main
         className={`
-          flex-1 
-          ${currentChat ? "block" : "hidden md:block"}
+          flex-1
+          ${scope === "external" ? "block" : currentChat ? "block" : "hidden md:block"}
         `}
       >
         {children}

@@ -1,5 +1,5 @@
-const API_URL = "https://72pvbbn7-3001.asse.devtunnels.ms/api";
-const SOCKET_URL = "https://72pvbbn7-4000.asse.devtunnels.ms/chat";
+const API_URL = "http://192.168.1.27:3001/api";
+const SOCKET_URL = "http://192.168.1.27:4000/chat";
 
 const API_END_POINTS = {
   AUTH: {
