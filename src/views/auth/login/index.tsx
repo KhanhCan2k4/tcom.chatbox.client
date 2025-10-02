@@ -47,23 +47,18 @@ function LoginContainers() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     let hasError = false;
     const newErrors: { email?: string; password?: string; apiError?: string } = {};
-
-    // Validate email
     if (!form.email.trim()) {
       newErrors.email = "Email is required.";
       hasError = true;
     } else if (form.email.length > 255) {
       newErrors.email = "Email must not exceed 255 characters.";
       hasError = true;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    } else if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(form.email)) {
       newErrors.email = "Email must be a valid email address.";
       hasError = true;
     }
-
-    // Validate password
     if (!form.password.trim()) {
       newErrors.password = "Password is required.";
       hasError = true;

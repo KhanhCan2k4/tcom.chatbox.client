@@ -16,22 +16,15 @@ function ResetPasswordContainer() {
   const [alertMessage, setAlertMessage] = useState("");
   const TEXT = appText.RESET_PASSWORD_SCREEN;
   const handleContinue = async () => {
-    // Trim để tránh user nhập khoảng trắng
     const trimmedEmail = email.trim();
-
-    // Kiểm tra rỗng
     if (!trimmedEmail) {
       setError(TEXT.Please_enter_email);
       return;
     }
-
-    // Kiểm tra độ dài
     if (trimmedEmail.length > 255) {
       setError("email too long");
       return;
     }
-
-    // Kiểm tra định dạng email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(trimmedEmail)) {
       setError("Email must be a valid email address.");
