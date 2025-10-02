@@ -79,7 +79,7 @@ function ResetPasswordContainer() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-            {error && <p className="text-yellow-500 text-sm mt-1">{error}</p>}
+            {error && <p className="text-yellow-500 text-center text-sm mt-1">{error}</p>}
           </div>
           <Button
             label={loading ? "Loading..." : "Continue"}

@@ -95,7 +95,7 @@ function ChangePasswordContainer() {
                       ${error ? "border-yellow-500" : "border-gray-300"}`}
           />
         </div>
-        {error && <p className="text-yellow-500 text-sm mt-1">{error}</p>}
+        {error && <p className="text-yellow-500 text-center text-sm mt-1">{error}</p>}
         <Button
           label={loading ? "Processing..." : "Submit"}
           variant="submit"
