@@ -45,18 +45,22 @@ const InputCustom: React.FC<IInputProps> = ({
       {label && (
         <label
           className={`
-            absolute left-4 text-gray-500 pointer-events-none
-            transition-all duration-200 ease-in-out
-            transform
-            peer-placeholder-shown:top-1/2 
-            peer-placeholder-shown:-translate-y-1/2 
-            peer-placeholder-shown:text-base
-            peer-placeholder-shown:text-gray-400
-            peer-focus:top-2 
-            peer-focus:text-xs 
-            peer-focus:text-blue-500 
-            peer-focus:-translate-y-0
-          `}
+      absolute left-4 
+      text-gray-500 pointer-events-none
+      transition-all duration-200 ease-in-out
+      transform bg-white px-1
+      peer-placeholder-shown:top-1/2 
+      peer-placeholder-shown:-translate-y-1/2 
+      peer-placeholder-shown:text-base
+      peer-placeholder-shown:text-gray-400
+      peer-focus:-top-2
+      peer-focus:text-xs 
+      peer-focus:text-blue-500 
+      peer-focus:-translate-y-0
+      peer-[&:not(:placeholder-shown)]:-top-2
+      peer-[&:not(:placeholder-shown)]:text-xs
+      peer-[&:not(:placeholder-shown)]:-translate-y-0
+    `}
         >
           {label}
         </label>

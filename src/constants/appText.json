@@ -1,5 +1,5 @@
 {
- "CHANGE_PASSWORD_SCREEN": {
+  "CHANGE_PASSWORD_SCREEN": {
     "title": "Change password",
     "Passwords_do_not_match": "New password and confirm password do not match!",
     "Please_enter_all_information": "Please enter all required information!",
@@ -47,8 +47,8 @@
     "Enter_email_to_get_otp": "Enter your email to receive the OTP for resetting your password.",
     "Input_your_email": "Input your email",
     "Back_to_login": "Back to login",
-    "Emai_too_long":"Email too long",
-    "Email_must_be_a_valid_email_address":"Email must be a valid email address."
+    "Emai_too_long": "Email too long",
+    "Email_must_be_a_valid_email_address": "Email must be a valid email address."
   },
   "HISTORY_VIEW": {}
 }

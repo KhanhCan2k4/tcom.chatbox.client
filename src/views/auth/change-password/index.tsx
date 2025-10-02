@@ -20,36 +20,36 @@ function ChangePasswordContainer() {
 
   const TEXT = appText.CHANGE_PASSWORD_SCREEN;
 
-const handleContinue = async (e: { preventDefault: () => void }) => {
-  e.preventDefault();
-  if (!oldPassword || !newPassword || !confirmPassword) {
-    setError(TEXT.Please_enter_all_information);
-    return;
-  }
-  if (newPassword.length < 6 || newPassword.length > 36) {
-    setError(TEXT.Password_length_invalid);
-    return;
-  }
-  if (newPassword !== confirmPassword) {
-    setError(TEXT.Passwords_do_not_match);
-    return;
-  }
-  setError("");
-  try {
-    setLoading(true);
-    await AuthAPI.changePassword(oldPassword, newPassword);
-    setAlertMessage(TEXT.Change_password_success);
-    setTimeout(() => {
-      setAlertMessage("");
-      router.push("/");
-    }, 1500);
-  } catch (error) {
-    console.error("Change password failed:", error);
-    setError(TEXT.Change_password_failed);
-  } finally {
-    setLoading(false);
-  }
-};
+  const handleContinue = async (e: { preventDefault: () => void }) => {
+    e.preventDefault();
+    if (!oldPassword || !newPassword || !confirmPassword) {
+      setError(TEXT.Please_enter_all_information);
+      return;
+    }
+    if (newPassword.length < 6 || newPassword.length > 36) {
+      setError(TEXT.Password_length_invalid);
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setError(TEXT.Passwords_do_not_match);
+      return;
+    }
+    setError("");
+    try {
+      setLoading(true);
+      await AuthAPI.changePassword(oldPassword, newPassword);
+      setAlertMessage(TEXT.Change_password_success);
+      setTimeout(() => {
+        setAlertMessage("");
+        router.push("/");
+      }, 1500);
+    } catch (error) {
+      console.error("Change password failed:", error);
+      setError(TEXT.Change_password_failed);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <LayoutWrapper>
