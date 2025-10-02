@@ -73,7 +73,6 @@ function LoginContainers() {
     } else if (form.password.length > 36) {
       newErrors.password = "Password must not exceed 36 characters.";
       hasError = true;
-    
     }
 
     if (hasError) {
