@@ -47,7 +47,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
     if (!newPassword) {
       setPasswordError(TEXT.Please_enter_new_password);
       hasError = true;
-    } else if (newPassword.length < 8 || newPassword.length > 36) {
+    } else if (newPassword.length < 6 || newPassword.length > 36) {
       setPasswordError(TEXT.Password_length_invalid);
       hasError = true;
     } else {
@@ -129,7 +129,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               name="verificationCode"
               className="w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900"
             />
-            {otpError && <p className="text-yellow-500 text-sm">{otpError}</p>}
+            {otpError && <p className="text-red-500  text-sm">{otpError}</p>}
             {resendSuccess && <p className="text-green-500 text-sm">{resendSuccess}</p>}
           </div>
 
@@ -141,7 +141,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               name="newPassword"
               className="w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900"
             />
-            {passwordError && <p className="text-yellow-500 text-sm">{passwordError}</p>}
+            {passwordError && <p className="text-red-500 r text-sm">{passwordError}</p>}
           </div>
 
           <div>
@@ -153,11 +153,11 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               className="w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900"
             />
             {confirmPasswordError && (
-              <p className="text-yellow-500 text-sm">{confirmPasswordError}</p>
+              <p className="text-red-500  text-sm">{confirmPasswordError}</p>
             )}
           </div>
 
-          {apiError && <p className="text-yellow-500 text-sm">{apiError}</p>}
+          {apiError && <p className="text-red-500 t text-sm">{apiError}</p>}
 
           <div className="flex gap-3 mt-4">
             <ButtonCustom

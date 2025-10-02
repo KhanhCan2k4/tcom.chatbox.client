@@ -22,36 +22,30 @@ function ChangePasswordContainer() {
 
   const handleContinue = async (e: { preventDefault: () => void }) => {
     e.preventDefault();
-
     if (!oldPassword || !newPassword || !confirmPassword) {
-      setError("Please enter all information");
+      setError(TEXT.Please_enter_all_information);
       return;
     }
-
     if (newPassword.length < 6 || newPassword.length > 36) {
-      setError("Password must be 6-36 characters");
+      setError(TEXT.Password_length_invalid);
       return;
     }
-
     if (newPassword !== confirmPassword) {
-      setError("Passwords do not match");
+      setError(TEXT.Passwords_do_not_match);
       return;
     }
-
     setError("");
     try {
       setLoading(true);
       await AuthAPI.changePassword(oldPassword, newPassword);
-
-      setAlertMessage("Password changed successfully");
-
+      setAlertMessage(TEXT.Change_password_success);
       setTimeout(() => {
         setAlertMessage("");
         router.push("/");
       }, 1500);
     } catch (error) {
       console.error("Change password failed:", error);
-      setError("Password change failed, please check your password and try again.");
+      setError(TEXT.Change_password_failed);
     } finally {
       setLoading(false);
     }
@@ -76,7 +70,7 @@ function ChangePasswordContainer() {
             onChange={(e) => setOldPassword(e.target.value)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
                       focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
-                      ${error ? "border-yellow-500" : "border-gray-300"}`}
+                      ${error ? "border-red-500" : "border-gray-300"}`}
           />
         </div>
         <div>
@@ -87,7 +81,7 @@ function ChangePasswordContainer() {
             onChange={(e) => setNewPassword(e.target.value)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
                       focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
-                      ${error ? "border-yellow-500" : "border-gray-300"}`}
+                      ${error ? "border-red-500" : "border-gray-300"}`}
           />
         </div>
         <div>
@@ -98,10 +92,10 @@ function ChangePasswordContainer() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
                       focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
-                      ${error ? "border-yellow-500" : "border-gray-300"}`}
+                      ${error ? "border-red-500" : "border-gray-300"}`}
           />
         </div>
-        {error && <p className="text-yellow-500 text-sm mt-1">{error}</p>}
+        {error && <p className="text-red-500  text-sm mt-1">{error}</p>}
         <Button
           label={loading ? "Processing..." : "Submit"}
           variant="submit"

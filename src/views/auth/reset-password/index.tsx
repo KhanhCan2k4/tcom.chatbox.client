@@ -16,23 +16,33 @@ function ResetPasswordContainer() {
   const [alertMessage, setAlertMessage] = useState("");
   const TEXT = appText.RESET_PASSWORD_SCREEN;
   const handleContinue = async () => {
-    if (!email) {
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
       setError(TEXT.Please_enter_email);
       return;
     }
+    if (trimmedEmail.length > 255) {
+      setError(TEXT.Emai_too_long);
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(trimmedEmail)) {
+      setError(TEXT.Email_must_be_a_valid_email_address);
+      return;
+    }
+
     setError("");
     try {
       setLoading(true);
-      await AuthAPI.sendOTP(email);
+      await AuthAPI.sendOTP(trimmedEmail);
 
       setAlertMessage(TEXT.Otp_sent_success);
       setTimeout(() => {
         setAlertMessage("");
         setShowVerificationModal(true);
       }, 1500);
-    } catch (error) {
-      // console.error("❌ Gửi OTP thất bại:", error);
-      setError(TEXT.Otp_send_failed);
+    } catch (error: any) {
+      setError(error?.response?.data?.message || TEXT.Otp_send_failed);
     } finally {
       setLoading(false);
     }
@@ -64,12 +74,12 @@ function ResetPasswordContainer() {
               type="text"
               label={TEXT.Input_your_email}
               className={`w-full px-3 py-2 h-12 sm:h-14 border rounded-3xl dark:bg-gray-900 ${
-                error ? "border-yellow-500" : "border-gray-300"
+                error ? "border-red-500" : "border-gray-300"
               }`}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-            {error && <p className="text-yellow-500 text-sm mt-1">{error}</p>}
+            {error && <p className="text-red-500  text-sm mt-1">{error}</p>}
           </div>
           <Button
             label={loading ? "Loading..." : "Continue"}

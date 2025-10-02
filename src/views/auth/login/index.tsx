@@ -47,20 +47,26 @@ function LoginContainers() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     let hasError = false;
-    const newErrors: { email?: string; password?: string } = {};
-
+    const newErrors: { email?: string; password?: string; apiError?: string } = {};
     if (!form.email.trim()) {
       newErrors.email = TEXT.Error_email_required;
       hasError = true;
-    } else if (form.email.length > 100) {
+    } else if (form.email.length > 255) {
       newErrors.email = TEXT.Error_email_too_long;
       hasError = true;
+    } else if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(form.email)) {
+      newErrors.email = TEXT.Error_email_invalid;
+      hasError = true;
     }
-
     if (!form.password.trim()) {
       newErrors.password = TEXT.Error_password_required;
+      hasError = true;
+    } else if (form.password.length < 6) {
+      newErrors.password = TEXT.Error_password_too_short;
+      hasError = true;
+    } else if (form.password.length > 36) {
+      newErrors.password = TEXT.Error_password_too_long;
       hasError = true;
     }
 
@@ -81,7 +87,6 @@ function LoginContainers() {
     } catch (error) {
       console.error("Login failed:", error);
       setError({
-        // ...error,
         apiError: "Login failed, please check your email or password.",
       });
     } finally {
@@ -112,10 +117,10 @@ function LoginContainers() {
             value={form.email}
             onChange={handleChange}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
-              error.email ? "border-yellow-500" : "border-gray-300"
+              error.email ? "border-red-500 " : "border-gray-300"
             }`}
           />
-          {error.email && <p className="text-yellow-500 text-sm">{error.email}</p>}
+          {error.email && <p className="text-red-500  text-sm">{error.email}</p>}
         </div>
         <div>
           <InputCustom
@@ -126,12 +131,13 @@ function LoginContainers() {
             value={form.password}
             onChange={handleChange}
             className={`w-full h-12 sm:h-14 px-4 border rounded-3xl dark:bg-gray-900 ${
-              error.password ? "border-yellow-500" : "border-gray-300"
+              error.password ? "border-red-500" : "border-gray-300"
             }`}
           />
-          {error.password && <p className="text-yellow-500 text-sm">{error.password}</p>}
+          {error.password && <p className="w-full text-red-500  text-sm">{error.password}</p>}
         </div>
-        {error.apiError && <p className="text-yellow-500 text-sm">{error.apiError}</p>}
+        {error.apiError && <p className="w-full text-red-500  text-sm">{error.apiError}</p>}
+
         <Button
           label={loading ? "Loading..." : "Login"}
           variant="submit"

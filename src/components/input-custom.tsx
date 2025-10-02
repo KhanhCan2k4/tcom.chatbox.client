@@ -24,11 +24,10 @@ const InputCustom: React.FC<IInputProps> = ({
   const inputType = isPassword ? (showPassword ? "text" : "password") : type;
 
   const sizeClasses: Record<string, string> = {
-    sm: "px-3 pt-5 pb-1 text-sm",
-    md: "px-4 pt-6 pb-2 text-base",
-    lg: "px-5 pt-7 pb-3 text-lg",
+    sm: "h-10 text-sm leading-[40px] px-3",
+    md: "h-12 text-base leading-[48px] px-4",
+    lg: "h-14 text-lg leading-[56px] px-5",
   };
-
   return (
     <div className="relative w-full">
       <input
@@ -45,18 +44,22 @@ const InputCustom: React.FC<IInputProps> = ({
       {label && (
         <label
           className={`
-            absolute left-4 text-gray-500 pointer-events-none
-            transition-all duration-200 ease-in-out
-            transform
-            peer-placeholder-shown:top-1/2 
-            peer-placeholder-shown:-translate-y-1/2 
-            peer-placeholder-shown:text-base
-            peer-placeholder-shown:text-gray-400
-            peer-focus:top-2 
-            peer-focus:text-xs 
-            peer-focus:text-blue-500 
-            peer-focus:-translate-y-0
-          `}
+      absolute left-4 
+      text-gray-500 pointer-events-none
+      transition-all duration-200 ease-in-out
+      transform bg-white px-1
+      peer-placeholder-shown:top-1/2 
+      peer-placeholder-shown:-translate-y-1/2 
+      peer-placeholder-shown:text-base
+      peer-placeholder-shown:text-gray-400
+      peer-focus:-top-2
+      peer-focus:text-xs 
+      peer-focus:text-blue-500 
+      peer-focus:-translate-y-0
+      peer-[&:not(:placeholder-shown)]:-top-2
+      peer-[&:not(:placeholder-shown)]:text-xs
+      peer-[&:not(:placeholder-shown)]:-translate-y-0
+    `}
         >
           {label}
         </label>
