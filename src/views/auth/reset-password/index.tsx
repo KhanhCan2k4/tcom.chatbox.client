@@ -22,12 +22,12 @@ function ResetPasswordContainer() {
       return;
     }
     if (trimmedEmail.length > 255) {
-      setError("email too long");
+      setError(TEXT.Emai_too_long);
       return;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(trimmedEmail)) {
-      setError("Email must be a valid email address.");
+      setError(TEXT.Email_must_be_a_valid_email_address);
       return;
     }
 

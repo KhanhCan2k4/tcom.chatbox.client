@@ -1,10 +1,11 @@
 {
-  "CHANGE_PASSWORD_SCREEN": {
+ "CHANGE_PASSWORD_SCREEN": {
     "title": "Change password",
     "Passwords_do_not_match": "New password and confirm password do not match!",
     "Please_enter_all_information": "Please enter all required information!",
+    "Password_length_invalid": "Password must be between 6 and 36 characters!",
     "Change_password_success": "Password changed successfully!",
-    "Change_password_failed": "Unable to change password. Please try again.",
+    "Change_password_failed": "Password change failed, please check your password and try again.",
     "Old_password": "Your old password",
     "New_password": "Your new password",
     "Confirm_new_password": "Confirm new password",
@@ -16,10 +17,13 @@
     "Email_address": "Email address",
     "Enter_your_password": "Enter your password",
     "Enter_your_email": "Enter your email",
-    "Error_email_required": "Email is required",
-    "Error_email_too_long": "Email is too long",
-    "Error_password_required": "Password is required",
-    "Error_login_failed": "Login failed. Please try again!"
+    "Error_email_required": "Email is required.",
+    "Error_email_too_long": "Email must not exceed 255 characters.",
+    "Error_email_invalid": "Email must be a valid email address.",
+    "Error_password_required": "Password is required.",
+    "Error_password_too_short": "Password must be at least 6 characters.",
+    "Error_password_too_long": "Password must not exceed 36 characters.",
+    "Error_login_failed": "Login failed, please check your email or password."
   },
   "RESET_PASSWORD_VERIFICATIONMODAL": {
     "Please_enter_otp": "⚠️ Please enter OTP!",
@@ -42,7 +46,9 @@
     "Otp_send_failed": "Unable to send OTP. Please check your email or try again.",
     "Enter_email_to_get_otp": "Enter your email to receive the OTP for resetting your password.",
     "Input_your_email": "Input your email",
-    "Back_to_login": "Back to login"
+    "Back_to_login": "Back to login",
+    "Emai_too_long":"Email too long",
+    "Email_must_be_a_valid_email_address":"Email must be a valid email address."
   },
   "HISTORY_VIEW": {}
 }

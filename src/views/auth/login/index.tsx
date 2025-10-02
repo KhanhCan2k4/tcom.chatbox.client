@@ -50,23 +50,23 @@ function LoginContainers() {
     let hasError = false;
     const newErrors: { email?: string; password?: string; apiError?: string } = {};
     if (!form.email.trim()) {
-      newErrors.email = "Email is required.";
+      newErrors.email = TEXT.Error_email_required;
       hasError = true;
     } else if (form.email.length > 255) {
-      newErrors.email = "Email must not exceed 255 characters.";
+      newErrors.email = TEXT.Error_email_too_long;
       hasError = true;
     } else if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(form.email)) {
-      newErrors.email = "Email must be a valid email address.";
+      newErrors.email = TEXT.Error_email_invalid;
       hasError = true;
     }
     if (!form.password.trim()) {
-      newErrors.password = "Password is required.";
+      newErrors.password = TEXT.Error_password_required;
       hasError = true;
     } else if (form.password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters.";
+      newErrors.password = TEXT.Error_password_too_short;
       hasError = true;
     } else if (form.password.length > 36) {
-      newErrors.password = "Password must not exceed 36 characters.";
+      newErrors.password = TEXT.Error_password_too_long;
       hasError = true;
     }
 
