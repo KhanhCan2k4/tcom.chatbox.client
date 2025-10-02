@@ -49,19 +49,31 @@ function LoginContainers() {
     e.preventDefault();
 
     let hasError = false;
-    const newErrors: { email?: string; password?: string } = {};
+    const newErrors: { email?: string; password?: string; apiError?: string } = {};
 
+    // Validate email
     if (!form.email.trim()) {
-      newErrors.email = TEXT.Error_email_required;
+      newErrors.email = "Email is required.";
       hasError = true;
-    } else if (form.email.length > 100) {
-      newErrors.email = TEXT.Error_email_too_long;
+    } else if (form.email.length > 255) {
+      newErrors.email = "Email must not exceed 255 characters.";
+      hasError = true;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      newErrors.email = "Email must be a valid email address.";
       hasError = true;
     }
 
+    // Validate password
     if (!form.password.trim()) {
-      newErrors.password = TEXT.Error_password_required;
+      newErrors.password = "Password is required.";
       hasError = true;
+    } else if (form.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters.";
+      hasError = true;
+    } else if (form.password.length > 36) {
+      newErrors.password = "Password must not exceed 36 characters.";
+      hasError = true;
+    
     }
 
     if (hasError) {
@@ -81,7 +93,6 @@ function LoginContainers() {
     } catch (error) {
       console.error("Login failed:", error);
       setError({
-        // ...error,
         apiError: "Login failed, please check your email or password.",
       });
     } finally {

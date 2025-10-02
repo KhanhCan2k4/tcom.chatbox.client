@@ -47,7 +47,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
     if (!newPassword) {
       setPasswordError(TEXT.Please_enter_new_password);
       hasError = true;
-    } else if (newPassword.length < 8 || newPassword.length > 36) {
+    } else if (newPassword.length < 6 || newPassword.length > 36) {
       setPasswordError(TEXT.Password_length_invalid);
       hasError = true;
     } else {

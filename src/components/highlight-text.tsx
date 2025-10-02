@@ -3,7 +3,7 @@ import React from "react";
 export function HighlightText(
   text: string,
   pattern: string,
-  className = "px-[2px] bg-amber-100"
+  className = "px-[2px] bg-amber-200"
 ): React.ReactNode[] {
   if (!pattern) return [text];
 
