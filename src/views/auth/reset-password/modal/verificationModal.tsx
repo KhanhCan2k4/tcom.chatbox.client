@@ -141,9 +141,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               name="newPassword"
               className="w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900"
             />
-            {passwordError && (
-              <p className="text-red-500 r text-sm">{passwordError}</p>
-            )}
+            {passwordError && <p className="text-red-500 r text-sm">{passwordError}</p>}
           </div>
 
           <div>

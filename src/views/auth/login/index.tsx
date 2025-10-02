@@ -134,13 +134,9 @@ function LoginContainers() {
               error.password ? "border-red-500" : "border-gray-300"
             }`}
           />
-          {error.password && (
-            <p className="w-full text-red-500  text-sm">{error.password}</p>
-          )}
+          {error.password && <p className="w-full text-red-500  text-sm">{error.password}</p>}
         </div>
-        {error.apiError && (
-          <p className="w-full text-red-500  text-sm">{error.apiError}</p>
-        )}
+        {error.apiError && <p className="w-full text-red-500  text-sm">{error.apiError}</p>}
 
         <Button
           label={loading ? "Loading..." : "Login"}

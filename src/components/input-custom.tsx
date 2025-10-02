@@ -23,11 +23,11 @@ const InputCustom: React.FC<IInputProps> = ({
   const isPassword = type === "password";
   const inputType = isPassword ? (showPassword ? "text" : "password") : type;
 
-const sizeClasses: Record<string, string> = {
-  sm: "h-10 text-sm leading-[40px] px-3",   
-  md: "h-12 text-base leading-[48px] px-4", 
-  lg: "h-14 text-lg leading-[56px] px-5", 
-};
+  const sizeClasses: Record<string, string> = {
+    sm: "h-10 text-sm leading-[40px] px-3",
+    md: "h-12 text-base leading-[48px] px-4",
+    lg: "h-14 text-lg leading-[56px] px-5",
+  };
   return (
     <div className="relative w-full">
       <input
