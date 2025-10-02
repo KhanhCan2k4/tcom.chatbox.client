@@ -25,7 +25,14 @@
       "@components/*": ["./src/components/*"],
       "@styles/*": ["./src/styles/*"],
       "@views/*": ["./src/views/*"],
-      "@libs/*": ["./src/libs/*"]
+      "@libs/*": ["./src/libs/*"],
+      "@chat-widget/*": ["./packages/chat-widget/src/*"],
+      "@chat-widget/app/*": ["./packages/chat-widget/src/app/*"],
+      "@chat-widget/assets/*": ["./public/assets/*"],
+      "@chat-widget/components/*": ["./packages/chat-widget/src/components/*"],
+      "@chat-widget/styles/*": ["./packages/chat-widget/src/styles/*"],
+      "@chat-widget/views/*": ["./packages/chat-widget/src/views/*"],
+      "@chat-widget/libs/*": ["./packages/chat-widget/src/libs/*"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

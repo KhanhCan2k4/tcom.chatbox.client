@@ -17,13 +17,13 @@
     "outDir": "dist",
     "types": ["react", "react-dom"],
     "paths": {
-      "@/*": ["./src/*"],
-      "@app/*": ["./src/app/*"],
-      "@assets/*": ["./public/assets/*"],
-      "@components/*": ["./src/components/*"],
-      "@styles/*": ["./src/styles/*"],
-      "@views/*": ["./src/views/*"],
-      "@libs/*": ["./src/libs/*"]
+      "@chat-widget/*": ["./src/*"],
+      "@chat-widget/app/*": ["./src/app/*"],
+      "@chat-widget/assets/*": ["./public/assets/*"],
+      "@chat-widget/components/*": ["./src/components/*"],
+      "@chat-widget/styles/*": ["./src/styles/*"],
+      "@chat-widget/views/*": ["./src/views/*"],
+      "@chat-widget/libs/*": ["./src/libs/*"]
     }
   },
   "include": ["src", "src/global.d.ts"]

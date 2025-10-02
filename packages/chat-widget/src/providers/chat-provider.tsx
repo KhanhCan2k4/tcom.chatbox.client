@@ -1,9 +1,9 @@
 "use client";
 
-import { ChatAPI } from "@/apis/AChat";
-import { SOCKET_EVENTS } from "@/constants/socket-events";
-import socket from "@/lib/socket";
-import { Chat } from "@/models/chat";
+import { ChatAPI } from "@chat-widget/apis/AChat";
+import { SOCKET_EVENTS } from "@chat-widget/constants/socket-events";
+import socket from "@chat-widget/lib/socket";
+import { Chat } from "@chat-widget/models/chat";
 import {
   createContext,
   useContext,
@@ -13,8 +13,8 @@ import {
   Dispatch,
   SetStateAction,
 } from "react";
-import { useUser } from "@/providers/user-provider";
-import { useMessage } from "@/providers/unread-messages";
+import { useUser } from "@chat-widget/providers/user-provider";
+import { useMessage } from "@chat-widget/providers/unread-messages";
 
 interface ChatContextType {
   currentChat: Chat | null;
@@ -28,7 +28,6 @@ export const ChatProvider = ({ children }: { children: ReactNode }) => {
   const params = window.location.pathname.split("messages/");
   const routeChatId = params[1] as string | undefined;
   const userId = useUser().user?.sub;
-  const { setUnreadMessages } = useMessage();
 
   useEffect(() => {
     if (!userId) return;

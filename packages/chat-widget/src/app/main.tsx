@@ -1,9 +1,9 @@
-import ChatContainer from "@views/message/chat/index";
-import LoadContainer from "@views/message/load/index";
-import MessageContainer from "@views/message";
-import Providers from "@/providers/providers";
+import ChatContainer from "@chat-widget/views/message/chat/index";
+import LoadContainer from "@chat-widget/views/message/load/index";
+import MessageContainer from "@chat-widget/views/message";
+import Providers from "@chat-widget/providers/providers";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
-import { Scope, useScope } from "@/providers/scope-provider";
+import { Scope, useScope } from "@chat-widget/providers/scope-provider";
 
 export type ChatWidgetProps = {
   scope?: Scope;

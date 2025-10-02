@@ -1,8 +1,8 @@
 "use client";
 import React from "react";
-import { MessageSidebarContainer } from "@views/message/sidebar";
-import { useChat } from "@/providers/chat-provider";
-import { Scope, useScope } from "../../providers/scope-provider";
+import { MessageSidebarContainer } from "@chat-widget/views/message/sidebar";
+import { useChat } from "@chat-widget/providers/chat-provider";
+import { Scope, useScope } from "@chat-widget/providers/scope-provider";
 
 export default function MessagesContainer({
   children,

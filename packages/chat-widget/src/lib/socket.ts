@@ -1,4 +1,4 @@
-import { SOCKET_URL } from "@/constants/end-points";
+import { SOCKET_URL } from "@chat-widget/constants/end-points";
 import { io } from "socket.io-client";
 
 const socket = io(SOCKET_URL, {

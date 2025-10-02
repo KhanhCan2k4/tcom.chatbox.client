@@ -1,18 +1,18 @@
-import { Direction } from "@/constants/enum";
-import { formatRelativeTime, getSnippet } from "@/helper";
-import { useSearchConversation } from "@/hooks/message/use-message";
-import useDebounce from "@/hooks/use-debounce";
-import { Message } from "@/models/message";
-import { useChat } from "@/providers/chat-provider";
-import { useMessageProvider } from "@/providers/messages-provider";
-import { useUser } from "@/providers/user-provider";
-import { useScope } from "@/providers/scope-provider";
+import { Direction } from "@chat-widget/constants/enum";
+import { formatRelativeTime, getSnippet } from "@chat-widget/helper";
+import { useSearchConversation } from "@chat-widget/hooks/message/use-message";
+import useDebounce from "@chat-widget/hooks/use-debounce";
+import { Message } from "@chat-widget/models/message";
+import { useChat } from "@chat-widget/providers/chat-provider";
+import { useMessageProvider } from "@chat-widget/providers/messages-provider";
+import { useUser } from "@chat-widget/providers/user-provider";
+import { useScope } from "@chat-widget/providers/scope-provider";
 import { useEffect, useRef, useState } from "react";
 import Highlighter from "react-highlight-words";
 import Notfound from "./not-found";
-import ButtonCustom from "@/components/button";
-import Icons from "@/constants/icons";
-import InputCustom from "@/components/input-custom";
+import ButtonCustom from "@chat-widget/components/button";
+import Icons from "@chat-widget/constants/icons";
+import InputCustom from "@chat-widget/components/input-custom";
 import DateDropdown from "./date-dropdown";
 
 export default function SearchSidebar({ open, onClose }: { open: boolean; onClose: () => void }) {

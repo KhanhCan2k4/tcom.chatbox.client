@@ -1,26 +1,25 @@
 "use client";
-import Icons from "@/constants/icons";
-import ButtonCustom from "@/components/button";
-import { ChatAPI } from "@/apis/AChat";
-import SIZE from "@/constants/size";
+import Icons from "@chat-widget/constants/icons";
+import { ChatAPI } from "@chat-widget/apis/AChat";
+import SIZE from "@chat-widget/constants/size";
 import { useEffect, useRef, useState } from "react";
-import { Chat } from "@/models/chat";
-import { useChat } from "@/providers/chat-provider";
-import { useSocket } from "@/providers/socket-provider";
-import { useUser } from "@/providers/user-provider";
+import { Chat } from "@chat-widget/models/chat";
+import { useChat } from "@chat-widget/providers/chat-provider";
+import { useSocket } from "@chat-widget/providers/socket-provider";
+import { useUser } from "@chat-widget/providers/user-provider";
 import MessageSidebarSkeleton from "./skeleton";
-import { IModal } from "@/constants/interface";
-import MODAL_TYPES from "@/constants/modal-type";
+import { IModal } from "@chat-widget/constants/interface";
+import MODAL_TYPES from "@chat-widget/constants/modal-type";
 import UserModal from "../modal/user-modal";
-import { useMessage } from "@/providers/unread-messages";
-import { Message } from "@/models/message";
-import { SOCKET_EVENTS } from "@/constants/socket-events";
+import { useMessage } from "@chat-widget/providers/unread-messages";
+import { Message } from "@chat-widget/models/message";
+import { SOCKET_EVENTS } from "@chat-widget/constants/socket-events";
 import DeleteChatModal from "../modal/delete-chat-modal";
-import { LoadingTime } from "@/constants/enum";
+import { LoadingTime } from "@chat-widget/constants/enum";
 import ChatItem from "./items/chat-item";
-import URLS from "@/constants/urls";
+import URLS from "@chat-widget/constants/urls";
 import { useNavigate } from "react-router-dom";
-import { useScope } from "@/providers/scope-provider";
+import { useScope } from "@chat-widget/providers/scope-provider";
 
 export function MessageSidebarContainer() {
   const [chats, setChats] = useState<Chat[]>([]);
@@ -318,7 +317,7 @@ export function MessageSidebarContainer() {
   return (
     <div className="flex flex-col h-screen bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700">
       <div className="p-3 flex justify-between items-start gap-3 border-b border-gray-200 dark:border-gray-700">
-        {scope !== "external" ? (
+        {/* {scope !== "external" ? (
           <div>
             <ButtonCustom
               variant="pill"
@@ -331,7 +330,8 @@ export function MessageSidebarContainer() {
           </div>
         ) : (
           <strong className="w-full text-center text-xl">Messages</strong>
-        )}
+        )} */}
+        <h2 className="w-full text-center text-xl">Messages</h2>
       </div>
       <div className="relative w-full p-3 border-b border-gray-200 dark:border-gray-700">
         <input

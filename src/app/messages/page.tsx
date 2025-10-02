@@ -1,10 +1,6 @@
-import MessagesContainer from "../../../packages/chat-widget/src/views/message";
-import LoadContainer from "../../../packages/chat-widget/src/views/message/load";
+"use client";
+import { ChatWidget } from "@chat-widget/index";
 
 export default function MessagePage() {
-  return (
-    <MessagesContainer>
-      <LoadContainer />
-    </MessagesContainer>
-  );
+  return <ChatWidget />;
 }

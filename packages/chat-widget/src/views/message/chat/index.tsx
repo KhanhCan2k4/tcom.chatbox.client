@@ -2,18 +2,18 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import PostContainer from "../post";
-import { useSocket } from "@/providers/socket-provider";
-import Icons from "@/constants/icons";
-import { useChat } from "@/providers/chat-provider";
-import { useUser } from "@/providers/user-provider";
-import { Message } from "@/models/message";
-import MessageInput from "@/components/message-input";
+import { useSocket } from "@chat-widget/providers/socket-provider";
+import Icons from "@chat-widget/constants/icons";
+import { useChat } from "@chat-widget/providers/chat-provider";
+import { useUser } from "@chat-widget/providers/user-provider";
+import { Message } from "@chat-widget/models/message";
+import MessageInput from "@chat-widget/components/message-input";
 import ChatHeader from "./chat-header";
-import { SOCKET_EVENTS } from "@/constants/socket-events";
-import { useMessage } from "@/providers/unread-messages";
-import { useMessageProvider } from "@/providers/messages-provider";
-import { Action, Direction } from "@/constants/enum";
-import URLS from "@/constants/urls";
+import { SOCKET_EVENTS } from "@chat-widget/constants/socket-events";
+import { useMessage } from "@chat-widget/providers/unread-messages";
+import { useMessageProvider } from "@chat-widget/providers/messages-provider";
+import { Action, Direction } from "@chat-widget/constants/enum";
+import URLS from "@chat-widget/constants/urls";
 
 export default function ChatContainer() {
   const socket = useSocket();
