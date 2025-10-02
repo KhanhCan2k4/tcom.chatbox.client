@@ -70,7 +70,7 @@ function ChangePasswordContainer() {
             onChange={(e) => setOldPassword(e.target.value)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
                       focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
-                      ${error ? "border-yellow-500" : "border-gray-300"}`}
+                      ${error ? "border-red-500" : "border-gray-300"}`}
           />
         </div>
         <div>
@@ -81,7 +81,7 @@ function ChangePasswordContainer() {
             onChange={(e) => setNewPassword(e.target.value)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
                       focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
-                      ${error ? "border-yellow-500" : "border-gray-300"}`}
+                      ${error ? "border-red-500" : "border-gray-300"}`}
           />
         </div>
         <div>
@@ -92,10 +92,10 @@ function ChangePasswordContainer() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
                       focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
-                      ${error ? "border-yellow-500" : "border-gray-300"}`}
+                      ${error ? "border-red-500" : "border-gray-300"}`}
           />
         </div>
-        {error && <p className="text-yellow-500 text-center text-sm mt-1">{error}</p>}
+        {error && <p className="text-red-500  text-sm mt-1">{error}</p>}
         <Button
           label={loading ? "Processing..." : "Submit"}
           variant="submit"

@@ -117,10 +117,10 @@ function LoginContainers() {
             value={form.email}
             onChange={handleChange}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
-              error.email ? "border-yellow-500 " : "border-gray-300"
+              error.email ? "border-red-500 " : "border-gray-300"
             }`}
           />
-          {error.email && <p className="text-yellow-500 text-center text-sm">{error.email}</p>}
+          {error.email && <p className="text-red-500  text-sm">{error.email}</p>}
         </div>
         <div>
           <InputCustom
@@ -131,15 +131,15 @@ function LoginContainers() {
             value={form.password}
             onChange={handleChange}
             className={`w-full h-12 sm:h-14 px-4 border rounded-3xl dark:bg-gray-900 ${
-              error.password ? "border-yellow-500" : "border-gray-300"
+              error.password ? "border-red-500" : "border-gray-300"
             }`}
           />
           {error.password && (
-            <p className="w-full text-yellow-500 text-center text-sm">{error.password}</p>
+            <p className="w-full text-red-500  text-sm">{error.password}</p>
           )}
         </div>
         {error.apiError && (
-          <p className="w-full text-yellow-500 text-center text-sm">{error.apiError}</p>
+          <p className="w-full text-red-500  text-sm">{error.apiError}</p>
         )}
 
         <Button

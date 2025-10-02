@@ -74,12 +74,12 @@ function ResetPasswordContainer() {
               type="text"
               label={TEXT.Input_your_email}
               className={`w-full px-3 py-2 h-12 sm:h-14 border rounded-3xl dark:bg-gray-900 ${
-                error ? "border-yellow-500" : "border-gray-300"
+                error ? "border-red-500" : "border-gray-300"
               }`}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-            {error && <p className="text-yellow-500 text-center text-sm mt-1">{error}</p>}
+            {error && <p className="text-red-500  text-sm mt-1">{error}</p>}
           </div>
           <Button
             label={loading ? "Loading..." : "Continue"}
