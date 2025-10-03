@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import { MessageSidebarContainer } from "@chat-widget/views/message/sidebar";
 import { useChat } from "@chat-widget/providers/chat-provider";
 import { Scope, useScope } from "@chat-widget/providers/scope-provider";
@@ -17,7 +17,8 @@ export default function MessagesContainer({
   const isDetailPage = /^\/messages\/[^/]+$/.test(pathname);
   const { currentChat } = useChat();
   const { setScope } = useScope();
-  setScope(scope);
+
+  useEffect(() => setScope(scope), [scope]);
 
   return (
     <div className="flex h-full">

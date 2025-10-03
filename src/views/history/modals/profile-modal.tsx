@@ -1,16 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import MenuItem from "@/components/menu-item";
 import Icons from "@/constants/icons";
 import URLS from "@/constants/urls";
 import { IoIosLogOut } from "react-icons/io";
-import Cookies from "js-cookie";
-import { TOKEN } from "@/constants/token";
 import ModalCustom from "@/components/modal-custom";
-import { ModeTheme } from "@/constants/mode-themes";
-import { useTheme } from "next-themes";
 import { useUser } from "@/providers/user-provider";
 
 type TProfileModalProps = {
@@ -21,15 +17,10 @@ type TProfileModalProps = {
 
 export default function ProfileModal({ onClose, position, isOpen }: TProfileModalProps) {
   const router = useRouter();
-  const { theme, setTheme } = useTheme();
   const { logout } = useUser();
   const handleLogout = () => {
     logout();
     router.push(URLS.AUTH.LOGIN);
-  };
-
-  const handleTheme = (value: string) => {
-    setTheme(value);
   };
 
   return (

@@ -4,6 +4,7 @@ import MessageContainer from "@chat-widget/views/message";
 import Providers from "@chat-widget/providers/providers";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 import { Scope } from "@chat-widget/providers/scope-provider";
+import { Navigate } from "react-router-dom";
 
 export type ChatWidgetProps = {
   scope?: Scope;
@@ -36,6 +37,7 @@ export default function ChatWidget({
               </MessageContainer>
             }
           />
+          <Route path="*" element={<Navigate to="/messages" replace />} />
         </Routes>
       </Providers>
     </Router>
