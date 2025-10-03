@@ -4,8 +4,6 @@ import React, { FC, useRef, useState } from "react";
 import { AuthAPI } from "@/apis/AAuth";
 import { useRouter } from "next/navigation";
 import appText from "@/constants/appText.json";
-import LinkCustom from "@/components/link-custom";
-import LayoutWrapper from "../..";
 
 interface IVerificationModalProps {
   show: boolean;
@@ -17,6 +15,10 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const router = useRouter();
+  const [otp, setOtp] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
   const [otpError, setOtpError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
@@ -24,52 +26,67 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
   const [resendSuccess, setResendSuccess] = useState("");
   const [alertMessage, setAlertMessage] = useState("");
   const TEXT = appText.RESET_PASSWORD_VERIFICATIONMODAL;
-  const formRef = useRef<HTMLFormElement>(null);
+
+  const validateField = (name: string, value: string) => {
+    let message = "";
+
+    if (name === "verificationCode") {
+      if (!value.trim()) {
+        message = TEXT.Please_enter_otp;
+      } else if (value.length !== 6) {
+        message = TEXT.OTP_must_be_6_characters;
+      }
+      setOtpError(message);
+    }
+
+    if (name === "newPassword") {
+      if (!value.trim()) {
+        message = TEXT.Please_enter_new_password;
+      } else if (value.length < 6 || value.length > 36) {
+        message = TEXT.Password_length_invalid;
+      }
+      setPasswordError(message);
+    }
+
+    if (name === "confirmPassword") {
+      if (!value.trim()) {
+        message = TEXT.Confirm_new_password;
+      } else if (value !== newPassword) {
+        message = TEXT.Confirm_password_not_match;
+      }
+      setConfirmPasswordError(message);
+    }
+
+    return message === "";
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+
+    if (name === "verificationCode") setOtp(value);
+    if (name === "newPassword") setNewPassword(value);
+    if (name === "confirmPassword") setConfirmPassword(value);
+
+    validateField(name, value);
+  };
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    validateField(name, value);
+  };
 
   const handleVerify = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (!formRef.current) return;
 
-    const formData = new FormData(formRef.current);
-    const otp = formData.get("verificationCode") as string;
-    const newPassword = formData.get("newPassword") as string;
-    const confirmPassword = formData.get("confirmPassword") as string;
+    const validOtp = validateField("verificationCode", otp);
+    const validPassword = validateField("newPassword", newPassword);
+    const validConfirm = validateField("confirmPassword", confirmPassword);
 
-    let hasError = false;
-
-    if (!otp) {
-      setOtpError(TEXT.Please_enter_otp);
-      hasError = true;
-    } else {
-      setOtpError("");
-    }
-
-    if (!newPassword) {
-      setPasswordError(TEXT.Please_enter_new_password);
-      hasError = true;
-    } else if (newPassword.length < 6 || newPassword.length > 36) {
-      setPasswordError(TEXT.Password_length_invalid);
-      hasError = true;
-    } else {
-      setPasswordError("");
-    }
-
-    if (!confirmPassword) {
-      setConfirmPasswordError(TEXT.Confirm_new_password);
-      hasError = true;
-    } else if (confirmPassword !== newPassword) {
-      setConfirmPasswordError(TEXT.Confirm_password_not_match);
-      hasError = true;
-    } else {
-      setConfirmPasswordError("");
-    }
-
-    if (hasError) return;
+    if (!validOtp || !validPassword || !validConfirm) return;
 
     try {
       setLoading(true);
       setApiError("");
-      const res = await AuthAPI.resetPassword(email, otp, newPassword);
+      await AuthAPI.resetPassword(email, otp, newPassword);
 
       setAlertMessage(TEXT.Change_password_success);
 
@@ -116,48 +133,62 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
         <div className="flex items-center justify-center">
           <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
         </div>
-        <h2 className="font-bold text-center text-xl sm:text-2xl dark:text-white mb-3 mt-4">
+        <h2 className="font-bold text-center text-xl sm:text-2xl dark:text-white my-7">
           Reset Password
         </h2>
 
-        <form ref={formRef} className="space-y-4">
+        <form className="space-y-4" onSubmit={handleVerify}>
           <div>
             <Input
               type="text"
               placeholder={TEXT.Enter_otp}
               label="Verification Code"
               name="verificationCode"
-              className="w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900"
+              value={otp}
+              error={otpError}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+                otpError ? "border-red-500" : "border-gray-300"
+              }`}
             />
-            {otpError && <p className="text-red-500  text-sm">{otpError}</p>}
+            {otpError && <p className="text-red-500 text-sm">{otpError}</p>}
             {resendSuccess && <p className="text-green-500 text-sm">{resendSuccess}</p>}
           </div>
-
           <div>
             <Input
               type="password"
               placeholder={TEXT.Enter_new_password}
               label="New Password"
               name="newPassword"
-              className="w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900"
+              error={passwordError}
+              value={newPassword}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              className={`w-full h-12 sm:h-14 px-4 border rounded-3xl dark:bg-gray-900 ${
+                passwordError ? "border-red-500" : "border-gray-300"
+              }`}
             />
-            {passwordError && <p className="text-red-500 r text-sm">{passwordError}</p>}
+            {passwordError && <p className="text-red-500 text-sm">{passwordError}</p>}
           </div>
-
           <div>
             <Input
               type="password"
               placeholder={TEXT.Confirm_new_password}
               label="Confirm Password"
               name="confirmPassword"
-              className="w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900"
+              value={confirmPassword}
+              error={confirmPasswordError}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              className={`w-full h-12 sm:h-14 px-4 border rounded-3xl dark:bg-gray-900 ${
+                confirmPasswordError ? "border-red-500" : "border-gray-300"
+              }`}
             />
-            {confirmPasswordError && (
-              <p className="text-red-500  text-sm">{confirmPasswordError}</p>
-            )}
+            {confirmPasswordError && <p className="text-red-500 text-sm">{confirmPasswordError}</p>}
           </div>
 
-          {apiError && <p className="text-red-500 t text-sm">{apiError}</p>}
+          {apiError && <p className="text-red-500 text-sm">{apiError}</p>}
 
           <div className="flex gap-3 mt-4">
             <ButtonCustom
@@ -169,7 +200,6 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
             />
             <ButtonCustom
               label={loading ? "Processing..." : "Change Password"}
-              onClick={handleVerify}
               variant="submit"
               color="blue"
               disabled={loading}

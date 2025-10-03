@@ -9,6 +9,7 @@ const API_END_POINTS = {
     CHANGE_PASSWORD: `/auth/change-password`,
     ME: `/auth/me`,
   },
+
   MESSAGES: {
     GET_LIST: `/messages`,
     SEARCH_IN_MESSAGES: (chatId: string) => `/messages/${chatId}/search`,

@@ -15,34 +15,41 @@ function ResetPasswordContainer() {
   const [loading, setLoading] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const TEXT = appText.RESET_PASSWORD_SCREEN;
-  const handleContinue = async () => {
-    const trimmedEmail = email.trim();
+
+  const validateEmail = (value: string) => {
+    const trimmedEmail = value.trim();
     if (!trimmedEmail) {
       setError(TEXT.Please_enter_email);
-      return;
+      return false;
     }
     if (trimmedEmail.length > 255) {
       setError(TEXT.Emai_too_long);
-      return;
+      return false;
     }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
     if (!emailRegex.test(trimmedEmail)) {
       setError(TEXT.Email_must_be_a_valid_email_address);
-      return;
+      return false;
     }
 
     setError("");
+    return true;
+  };
+
+  const handleContinue = async () => {
+    if (!validateEmail(email) || error) return;
+
     try {
       setLoading(true);
-      await AuthAPI.sendOTP(trimmedEmail);
+      await AuthAPI.sendOTP(email.trim());
 
       setAlertMessage(TEXT.Otp_sent_success);
       setTimeout(() => {
         setAlertMessage("");
         setShowVerificationModal(true);
       }, 1500);
-    } catch (error: any) {
-      setError(error?.response?.data?.message || TEXT.Otp_send_failed);
+    } catch (err: any) {
+      setError(err?.response?.data?.message || TEXT.Otp_send_failed);
     } finally {
       setLoading(false);
     }
@@ -55,10 +62,10 @@ function ResetPasswordContainer() {
           <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
         </div>
         <div className="flex flex-col items-center space-y-2 mb-4">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-center dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-center dark:text-white mt-5">
             {TEXT.title}
           </h1>
-          <h2 className="text-sm sm:text-base text-center text-gray-900 dark:text-gray-300">
+          <h2 className="text-sm sm:text-base text-center text-gray-900 dark:text-gray-300 mb-5">
             {TEXT.Enter_email_to_get_otp}
           </h2>
         </div>
@@ -78,15 +85,16 @@ function ResetPasswordContainer() {
               }`}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              onBlur={() => validateEmail(email)}
+              error={error}
             />
-            {error && <p className="text-red-500  text-sm mt-1">{error}</p>}
+            {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
           </div>
           <Button
             label={loading ? "Loading..." : "Continue"}
             variant="submit"
             size="lg"
             color="blue"
-            disabled={loading}
           />
         </form>
         <div className="flex justify-start mt-4">
