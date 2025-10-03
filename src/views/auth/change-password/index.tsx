@@ -89,7 +89,7 @@ function ChangePasswordContainer() {
         <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
       </div>
       <div className="flex flex-col items-center space-y-1 mb-3 mt-3">
-        <h1 className="text-2xl sm:text-3xl font-semibold text-center text-black dark:text-white">
+        <h1 className="text-2xl sm:text-3xl font-semibold text-center text-black dark:text-white my-5">
           Change Password
         </h1>
       </div>
@@ -100,6 +100,7 @@ function ChangePasswordContainer() {
             type="password"
             label={TEXT.Old_password}
             value={oldPassword}
+            error={errors.oldPassword}
             onChange={(e) => setOldPassword(e.target.value)}
             onBlur={() => validateField("oldPassword", oldPassword)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
@@ -114,6 +115,7 @@ function ChangePasswordContainer() {
             type="password"
             label={TEXT.New_password}
             value={newPassword}
+                error={errors.newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             onBlur={() => validateField("newPassword", newPassword)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
@@ -128,11 +130,12 @@ function ChangePasswordContainer() {
             type="password"
             label={TEXT.Confirm_new_password}
             value={confirmPassword}
+                     error={errors.confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             onBlur={() => validateField("confirmPassword", confirmPassword)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
               focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
-              ${errors.confirmPassword ? "border-red-500" : "border-gray-300"}`}
+              ${errors.confirmPassword ? "border-red-500 " : "border-gray-300"}`}
           />
           {errors.confirmPassword && (
             <p className="text-red-500 text-sm mt-1">{errors.confirmPassword}</p>

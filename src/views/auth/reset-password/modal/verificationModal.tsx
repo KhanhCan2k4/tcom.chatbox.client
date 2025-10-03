@@ -133,7 +133,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
         <div className="flex items-center justify-center">
           <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
         </div>
-        <h2 className="font-bold text-center text-xl sm:text-2xl dark:text-white mb-3 mt-4">
+        <h2 className="font-bold text-center text-xl sm:text-2xl dark:text-white my-7">
           Reset Password
         </h2>
 
@@ -146,6 +146,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               label="Verification Code"
               name="verificationCode"
               value={otp}
+               error={otpError}
               onChange={handleChange}
               onBlur={handleBlur}
               className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
@@ -161,6 +162,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               placeholder={TEXT.Enter_new_password}
               label="New Password"
               name="newPassword"
+              error={passwordError}
               value={newPassword}
               onChange={handleChange}
               onBlur={handleBlur}
@@ -177,6 +179,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               label="Confirm Password"
               name="confirmPassword"
               value={confirmPassword}
+              error={confirmPasswordError}
               onChange={handleChange}
               onBlur={handleBlur}
               className={`w-full h-12 sm:h-14 px-4 border rounded-3xl dark:bg-gray-900 ${

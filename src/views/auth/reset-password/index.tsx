@@ -62,10 +62,10 @@ function ResetPasswordContainer() {
           <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
         </div>
         <div className="flex flex-col items-center space-y-2 mb-4">
-          <h1 className="text-2xl sm:text-3xl font-semibold text-center dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-center dark:text-white mt-5">
             {TEXT.title}
           </h1>
-          <h2 className="text-sm sm:text-base text-center text-gray-900 dark:text-gray-300">
+          <h2 className="text-sm sm:text-base text-center text-gray-900 dark:text-gray-300 mb-5">
             {TEXT.Enter_email_to_get_otp}
           </h2>
         </div>
@@ -86,6 +86,7 @@ function ResetPasswordContainer() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               onBlur={() => validateEmail(email)}
+                error={error}
             />
             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
           </div>

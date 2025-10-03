@@ -124,14 +124,14 @@ function LoginContainers() {
         <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
       </div>
       <div className="flex flex-col items-center space-y-1 mb-3 mt-3">
-        <h1 className="text-2xl sm:text-3xl font-semibold text-center text-black dark:text-white mb-10">
+        <h1 className="text-2xl sm:text-3xl font-semibold text-center text-black dark:text-white my-5">
           {TEXT.Title}
         </h1>
       </div>
 
       <form className="space-y-4" onSubmit={handleSubmit}>
         {/* Email */}
-        <div>
+        <div className="flex flex-col">
           <InputCustom
             type="email"
             placeholder={TEXT.Enter_your_email}
@@ -140,12 +140,14 @@ function LoginContainers() {
             value={form.email}
             onChange={handleChange}
             onBlur={handleBlur}
-            className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${
+            error={error.email} // chỉ báo có lỗi để đổi màu border & label
+            className={`w-full h-12 sm:h-14 px-4 border rounded-3xl dark:bg-gray-900 ${
               error.email ? "border-red-500" : "border-gray-300"
             }`}
           />
-          {error.email && <p className="text-red-500 text-sm">{error.email}</p>}
+          {error.email && <p className="mt-1 text-sm text-red-500">{error.email}</p>}
         </div>
+
         {/* Password */}
         <div>
           <InputCustom
@@ -156,12 +158,14 @@ function LoginContainers() {
             value={form.password}
             onChange={handleChange}
             onBlur={handleBlur}
+            error={error.password}
             className={`w-full h-12 sm:h-14 px-4 border rounded-3xl dark:bg-gray-900 ${
               error.password ? "border-red-500" : "border-gray-300"
             }`}
           />
-          {error.password && <p className="w-full text-red-500 text-sm">{error.password}</p>}
         </div>
+
+        {/* API error */}
         {error.apiError && <p className="w-full text-red-500 text-sm">{error.apiError}</p>}
 
         <Button
