@@ -26,8 +26,6 @@ function ResetPasswordContainer() {
       setError(TEXT.Emai_too_long);
       return false;
     }
-
-    // Regex chặt hơn
     const emailRegex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
     if (!emailRegex.test(trimmedEmail)) {
       setError(TEXT.Email_must_be_a_valid_email_address);
@@ -39,7 +37,6 @@ function ResetPasswordContainer() {
   };
 
   const handleContinue = async () => {
-    // Nếu email không hợp lệ hoặc vẫn còn error -> dừng
     if (!validateEmail(email) || error) return;
 
     try {

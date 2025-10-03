@@ -80,7 +80,6 @@ function LoginContainers() {
   };
 
   const handleLoginSuccess = async (token: string) => {
-
     Cookies.set(TOKEN.ACCESS, token, {
       expires: 7,
       secure: process.env.NODE_ENV === "production",
@@ -106,7 +105,7 @@ function LoginContainers() {
 
       if (res.data) {
         const token = res.data.tokens.accessToken;
-        await handleLoginSuccess(token); 
+        await handleLoginSuccess(token);
         router.push("/");
       }
     } catch (error) {
