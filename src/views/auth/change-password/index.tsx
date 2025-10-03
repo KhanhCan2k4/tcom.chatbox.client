@@ -1,7 +1,7 @@
 "use client";
 import Button from "@/components/button";
 import LinkCustom from "@/components/link-custom";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 import { AuthAPI } from "@/apis/AAuth";
 import Input from "@/components/input-custom";
@@ -13,31 +13,64 @@ function ChangePasswordContainer() {
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState("");
+
+  const [errors, setErrors] = useState({
+    oldPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+    global: "",
+  });
+
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
   const [alertMessage, setAlertMessage] = useState("");
+  const router = useRouter();
 
   const TEXT = appText.CHANGE_PASSWORD_SCREEN;
 
-  const handleContinue = async (e: { preventDefault: () => void }) => {
+  // Validate riêng từng ô input
+  const validateField = (field: string, value: string) => {
+    let message = "";
+
+    switch (field) {
+      case "oldPassword":
+        if (!value) message = TEXT.Please_enter_all_information;
+        else if (value.length < 6 || value.length > 36)
+          message = TEXT.Password_length_invalid;
+        break;
+
+      case "newPassword":
+        if (!value) message = TEXT.Please_enter_all_information;
+        else if (value.length < 6 || value.length > 36)
+          message = TEXT.Password_length_invalid;
+        break;
+
+      case "confirmPassword":
+        if (!value) message = TEXT.Please_enter_all_information;
+        else if (value !== newPassword)
+          message = TEXT.Passwords_do_not_match;
+        break;
+
+      default:
+        break;
+    }
+
+    setErrors((prev) => ({ ...prev, [field]: message }));
+    return message === "";
+  };
+
+  const handleContinue = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!oldPassword || !newPassword || !confirmPassword) {
-      setError(TEXT.Please_enter_all_information);
-      return;
-    }
-    if (newPassword.length < 6 || newPassword.length > 36) {
-      setError(TEXT.Password_length_invalid);
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setError(TEXT.Passwords_do_not_match);
-      return;
-    }
-    setError("");
+
+    const isOldValid = validateField("oldPassword", oldPassword);
+    const isNewValid = validateField("newPassword", newPassword);
+    const isConfirmValid = validateField("confirmPassword", confirmPassword);
+
+    if (!isOldValid || !isNewValid || !isConfirmValid) return;
+
     try {
       setLoading(true);
       await AuthAPI.changePassword(oldPassword, newPassword);
+
       setAlertMessage(TEXT.Change_password_success);
       setTimeout(() => {
         setAlertMessage("");
@@ -45,7 +78,10 @@ function ChangePasswordContainer() {
       }, 1500);
     } catch (error) {
       console.error("Change password failed:", error);
-      setError(TEXT.Change_password_failed);
+      setErrors((prev) => ({
+        ...prev,
+        global: TEXT.Change_password_failed,
+      }));
     } finally {
       setLoading(false);
     }
@@ -61,6 +97,7 @@ function ChangePasswordContainer() {
           Change Password
         </h1>
       </div>
+
       <form className="space-y-4" onSubmit={handleContinue}>
         <div>
           <Input
@@ -68,34 +105,46 @@ function ChangePasswordContainer() {
             label={TEXT.Old_password}
             value={oldPassword}
             onChange={(e) => setOldPassword(e.target.value)}
+            onBlur={() => validateField("oldPassword", oldPassword)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
-                      focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
-                      ${error ? "border-red-500" : "border-gray-300"}`}
+              focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
+              ${errors.oldPassword ? "border-red-500" : "border-gray-300"}`}
           />
+          {errors.oldPassword && <p className="text-red-500 text-sm mt-1">{errors.oldPassword}</p>}
         </div>
+
         <div>
           <Input
             type="password"
             label={TEXT.New_password}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
+            onBlur={() => validateField("newPassword", newPassword)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
-                      focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
-                      ${error ? "border-red-500" : "border-gray-300"}`}
+              focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
+              ${errors.newPassword ? "border-red-500" : "border-gray-300"}`}
           />
+          {errors.newPassword && <p className="text-red-500 text-sm mt-1">{errors.newPassword}</p>}
         </div>
+
         <div>
           <Input
             type="password"
             label={TEXT.Confirm_new_password}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
+            onBlur={() => validateField("confirmPassword", confirmPassword)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
-                      focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
-                      ${error ? "border-red-500" : "border-gray-300"}`}
+              focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all
+              ${errors.confirmPassword ? "border-red-500" : "border-gray-300"}`}
           />
+          {errors.confirmPassword && (
+            <p className="text-red-500 text-sm mt-1">{errors.confirmPassword}</p>
+          )}
         </div>
-        {error && <p className="text-red-500  text-sm mt-1">{error}</p>}
+
+        {errors.global && <p className="text-red-500 text-sm mt-1">{errors.global}</p>}
+
         <Button
           label={loading ? "Processing..." : "Submit"}
           variant="submit"
@@ -104,6 +153,7 @@ function ChangePasswordContainer() {
           disabled={loading}
         />
       </form>
+
       <div className="flex justify-start mt-3">
         <LinkCustom
           href="/"

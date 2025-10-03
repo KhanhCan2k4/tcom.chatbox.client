@@ -4,22 +4,29 @@ import { TOKEN } from "./constants/token";
 
 export function middleware(req: NextRequest) {
   const rawToken = req.cookies.get(TOKEN.ACCESS)?.value;
-  const hasToken = Boolean(rawToken) && rawToken !== "undefined" && rawToken !== "null";
+  const hasToken =
+    Boolean(rawToken) && rawToken !== "undefined" && rawToken !== "null";
 
   const pathname = req.nextUrl.pathname;
-  const loginPath = "/auth";
-  const isLoginPath = pathname === loginPath || pathname.startsWith(loginPath + "/");
+
+  const loginRoot = "/auth";
+  const isAuthPath = pathname === loginRoot || pathname.startsWith(loginRoot + "/");
   const isMessagesPath = pathname.startsWith(URLS.MAIN.MESSAGES);
   const isChangePasswordPath = pathname.startsWith("/change-password");
+
+  // ❌ Chưa đăng nhập mà vào /messages => chuyển về /auth
   if (!hasToken && isMessagesPath) {
-    const loginUrl = new URL(loginPath, req.url);
-    return NextResponse.redirect(loginUrl);
+    return NextResponse.redirect(new URL("/", req.url));
   }
+
+  // ❌ Chưa đăng nhập mà vào /change-password => chuyển về /
   if (!hasToken && isChangePasswordPath) {
     return NextResponse.redirect(new URL("/", req.url));
   }
-  if (hasToken && isLoginPath) {
-    return NextResponse.redirect(new URL(URLS.MAIN.HOME, req.url));
+
+  // ✅ Đã đăng nhập mà vào bất kỳ /auth/* (login/register/forgot/...) => về Home
+  if (hasToken && isAuthPath) {
+    return NextResponse.redirect(new URL("/", req.url));
   }
 
   return NextResponse.next();
