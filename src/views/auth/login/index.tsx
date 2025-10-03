@@ -35,7 +35,7 @@ function LoginContainers() {
     if (token) {
       router.replace("/");
     } else {
-      setChecking(false); // chỉ render form nếu không có token
+      setChecking(false);
     }
   }, [router]);
 
@@ -80,7 +80,6 @@ function LoginContainers() {
   };
 
   const handleLoginSuccess = async (token: string) => {
-    // console.log("✅ Access Token:", token); // <-- In token ra đây
 
     Cookies.set(TOKEN.ACCESS, token, {
       expires: 7,
@@ -89,9 +88,8 @@ function LoginContainers() {
       path: "/",
     });
 
-    // Lấy thông tin user sau khi set token
     const res = await LoginAPI.getMe();
-    console.log("✅ User info:", res.data); // in luôn user info
+
     setUser(res.data);
   };
 
@@ -108,8 +106,8 @@ function LoginContainers() {
 
       if (res.data) {
         const token = res.data.tokens.accessToken;
-        await handleLoginSuccess(token); // ✅ chờ set token + getMe xong
-        router.push("/"); // ✅ redirect sau khi user đã set
+        await handleLoginSuccess(token); 
+        router.push("/");
       }
     } catch (error) {
       console.error("Login failed:", error);

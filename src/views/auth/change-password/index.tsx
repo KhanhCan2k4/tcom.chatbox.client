@@ -27,7 +27,6 @@ function ChangePasswordContainer() {
 
   const TEXT = appText.CHANGE_PASSWORD_SCREEN;
 
-  // Validate riêng từng ô input
   const validateField = (field: string, value: string) => {
     let message = "";
 
