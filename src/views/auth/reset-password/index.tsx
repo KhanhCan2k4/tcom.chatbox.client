@@ -62,11 +62,7 @@ function ResetPasswordContainer() {
     <>
       <LayoutWrapper>
         <div className="flex items-center justify-center mb-4">
-          <img
-            src="/assets/TcomMainLogo.png"
-            alt="Message"
-            className="w-32 sm:w-40 lg:w-48"
-          />
+          <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
         </div>
         <div className="flex flex-col items-center space-y-2 mb-4">
           <h1 className="text-2xl sm:text-3xl font-semibold text-center dark:text-white">
@@ -101,7 +97,6 @@ function ResetPasswordContainer() {
             variant="submit"
             size="lg"
             color="blue"
-         
           />
         </form>
         <div className="flex justify-start mt-4">

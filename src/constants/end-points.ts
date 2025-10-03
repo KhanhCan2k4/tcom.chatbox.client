@@ -3,12 +3,12 @@ const SOCKET_URL = `${process.env.SOCKET_URL}`;
 
 const API_END_POINTS = {
   AUTH: {
-  LOGIN: `/auth/login`,
-  FORGOT_PASSWORD: `/auth/forgot-password`,
-  RESET_PASSWORD: `/auth/reset-password`,
-  CHANGE_PASSWORD: `/auth/change-password`,
-  ME: `/auth/me`,
-},
+    LOGIN: `/auth/login`,
+    FORGOT_PASSWORD: `/auth/forgot-password`,
+    RESET_PASSWORD: `/auth/reset-password`,
+    CHANGE_PASSWORD: `/auth/change-password`,
+    ME: `/auth/me`,
+  },
 
   MESSAGES: {
     GET_LIST: `/messages`,

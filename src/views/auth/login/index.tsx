@@ -29,20 +29,19 @@ function LoginContainers() {
   }>({});
 
   const TEXT = appText.LOGIN_SCREEN;
-  
 
   useEffect(() => {
-  const token = Cookies.get(TOKEN.ACCESS);
-  if (token) {
-    router.replace("/"); 
-  } else {
-    setChecking(false); // chỉ render form nếu không có token
-  }
-}, [router]);
+    const token = Cookies.get(TOKEN.ACCESS);
+    if (token) {
+      router.replace("/");
+    } else {
+      setChecking(false); // chỉ render form nếu không có token
+    }
+  }, [router]);
 
-if (checking) {
-  return <div className="flex items-center justify-center h-screen">Loading...</div>;
-}
+  if (checking) {
+    return <div className="flex items-center justify-center h-screen">Loading...</div>;
+  }
   const validateField = (name: string, value: string) => {
     let message = "";
 
@@ -80,22 +79,21 @@ if (checking) {
     validateField(name, value);
   };
 
+  const handleLoginSuccess = async (token: string) => {
+    // console.log("✅ Access Token:", token); // <-- In token ra đây
 
-const handleLoginSuccess = async (token: string) => {
-  // console.log("✅ Access Token:", token); // <-- In token ra đây
+    Cookies.set(TOKEN.ACCESS, token, {
+      expires: 7,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "Lax",
+      path: "/",
+    });
 
-  Cookies.set(TOKEN.ACCESS, token, {
-    expires: 7,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "Lax",
-    path: "/",
-  });
-
-  // Lấy thông tin user sau khi set token
-  const res = await LoginAPI.getMe();
-  console.log("✅ User info:", res.data); // in luôn user info
-  setUser(res.data);
-};
+    // Lấy thông tin user sau khi set token
+    const res = await LoginAPI.getMe();
+    console.log("✅ User info:", res.data); // in luôn user info
+    setUser(res.data);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -126,11 +124,7 @@ const handleLoginSuccess = async (token: string) => {
   return (
     <LayoutWrapper>
       <div className="flex items-center justify-center">
-        <img
-          src="/assets/TcomMainLogo.png"
-          alt="Message"
-          className="w-32 sm:w-40 lg:w-48"
-        />
+        <img src="/assets/TcomMainLogo.png" alt="Message" className="w-32 sm:w-40 lg:w-48" />
       </div>
       <div className="flex flex-col items-center space-y-1 mb-3 mt-3">
         <h1 className="text-2xl sm:text-3xl font-semibold text-center text-black dark:text-white mb-10">
@@ -169,13 +163,9 @@ const handleLoginSuccess = async (token: string) => {
               error.password ? "border-red-500" : "border-gray-300"
             }`}
           />
-          {error.password && (
-            <p className="w-full text-red-500 text-sm">{error.password}</p>
-          )}
+          {error.password && <p className="w-full text-red-500 text-sm">{error.password}</p>}
         </div>
-        {error.apiError && (
-          <p className="w-full text-red-500 text-sm">{error.apiError}</p>
-        )}
+        {error.apiError && <p className="w-full text-red-500 text-sm">{error.apiError}</p>}
 
         <Button
           label={loading ? "Loading..." : "Login"}

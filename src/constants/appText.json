@@ -38,7 +38,7 @@
     "Enter_new_password": "Enter new password",
     "Enter_otp": "Enter OTP",
     "Confirm_new_password": "Confirm new password",
-    "OTP_must_be_6_characters":"OTP must be 6 characters"
+    "OTP_must_be_6_characters": "OTP must be 6 characters"
   },
   "RESET_PASSWORD_SCREEN": {
     "title": "Reset password",

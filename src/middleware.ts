@@ -4,8 +4,7 @@ import { TOKEN } from "./constants/token";
 
 export function middleware(req: NextRequest) {
   const rawToken = req.cookies.get(TOKEN.ACCESS)?.value;
-  const hasToken =
-    Boolean(rawToken) && rawToken !== "undefined" && rawToken !== "null";
+  const hasToken = Boolean(rawToken) && rawToken !== "undefined" && rawToken !== "null";
 
   const pathname = req.nextUrl.pathname;
 

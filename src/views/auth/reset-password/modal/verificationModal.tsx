@@ -27,38 +27,38 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
   const [alertMessage, setAlertMessage] = useState("");
   const TEXT = appText.RESET_PASSWORD_VERIFICATIONMODAL;
 
-const validateField = (name: string, value: string) => {
-  let message = "";
+  const validateField = (name: string, value: string) => {
+    let message = "";
 
-  if (name === "verificationCode") {
-    if (!value.trim()) {
-      message = TEXT.Please_enter_otp;
-    } else if (value.length !== 6) {
-      message = TEXT.OTP_must_be_6_characters; 
+    if (name === "verificationCode") {
+      if (!value.trim()) {
+        message = TEXT.Please_enter_otp;
+      } else if (value.length !== 6) {
+        message = TEXT.OTP_must_be_6_characters;
+      }
+      setOtpError(message);
     }
-    setOtpError(message);
-  }
 
-  if (name === "newPassword") {
-    if (!value.trim()) {
-      message = TEXT.Please_enter_new_password;
-    } else if (value.length < 6 || value.length > 36) {
-      message = TEXT.Password_length_invalid;
+    if (name === "newPassword") {
+      if (!value.trim()) {
+        message = TEXT.Please_enter_new_password;
+      } else if (value.length < 6 || value.length > 36) {
+        message = TEXT.Password_length_invalid;
+      }
+      setPasswordError(message);
     }
-    setPasswordError(message);
-  }
 
-  if (name === "confirmPassword") {
-    if (!value.trim()) {
-      message = TEXT.Confirm_new_password;
-    } else if (value !== newPassword) {
-      message = TEXT.Confirm_password_not_match;
+    if (name === "confirmPassword") {
+      if (!value.trim()) {
+        message = TEXT.Confirm_new_password;
+      } else if (value !== newPassword) {
+        message = TEXT.Confirm_password_not_match;
+      }
+      setConfirmPasswordError(message);
     }
-    setConfirmPasswordError(message);
-  }
 
-  return message === "";
-};
+    return message === "";
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;

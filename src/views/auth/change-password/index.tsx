@@ -34,20 +34,17 @@ function ChangePasswordContainer() {
     switch (field) {
       case "oldPassword":
         if (!value) message = TEXT.Please_enter_all_information;
-        else if (value.length < 6 || value.length > 36)
-          message = TEXT.Password_length_invalid;
+        else if (value.length < 6 || value.length > 36) message = TEXT.Password_length_invalid;
         break;
 
       case "newPassword":
         if (!value) message = TEXT.Please_enter_all_information;
-        else if (value.length < 6 || value.length > 36)
-          message = TEXT.Password_length_invalid;
+        else if (value.length < 6 || value.length > 36) message = TEXT.Password_length_invalid;
         break;
 
       case "confirmPassword":
         if (!value) message = TEXT.Please_enter_all_information;
-        else if (value !== newPassword)
-          message = TEXT.Passwords_do_not_match;
+        else if (value !== newPassword) message = TEXT.Passwords_do_not_match;
         break;
 
       default:
