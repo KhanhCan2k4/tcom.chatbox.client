@@ -138,7 +138,6 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
         </h2>
 
         <form className="space-y-4" onSubmit={handleVerify}>
-          {/* OTP */}
           <div>
             <Input
               type="text"
@@ -146,7 +145,7 @@ const VerificationModal: FC<IVerificationModalProps> = ({ show, email, onClose }
               label="Verification Code"
               name="verificationCode"
               value={otp}
-               error={otpError}
+              error={otpError}
               onChange={handleChange}
               onBlur={handleBlur}
               className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 ${

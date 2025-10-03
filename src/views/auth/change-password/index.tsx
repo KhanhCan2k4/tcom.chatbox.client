@@ -115,7 +115,7 @@ function ChangePasswordContainer() {
             type="password"
             label={TEXT.New_password}
             value={newPassword}
-                error={errors.newPassword}
+            error={errors.newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             onBlur={() => validateField("newPassword", newPassword)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 
@@ -130,7 +130,7 @@ function ChangePasswordContainer() {
             type="password"
             label={TEXT.Confirm_new_password}
             value={confirmPassword}
-                     error={errors.confirmPassword}
+            error={errors.confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             onBlur={() => validateField("confirmPassword", confirmPassword)}
             className={`w-full h-12 sm:h-14 px-4 py-2.5 border rounded-3xl dark:bg-gray-900 

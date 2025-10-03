@@ -86,7 +86,7 @@ function ResetPasswordContainer() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               onBlur={() => validateEmail(email)}
-                error={error}
+              error={error}
             />
             {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
           </div>

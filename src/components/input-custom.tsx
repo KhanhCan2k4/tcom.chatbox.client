@@ -32,9 +32,9 @@ const InputCustom: React.FC<IInputProps> = ({
   return (
     <div className="relative w-full">
       <input
-  {...props}
-  type={inputType}
-  className={`peer w-full rounded-full
+        {...props}
+        type={inputType}
+        className={`peer w-full rounded-full
     focus:outline-none focus:ring-2 focus:border-transparent
     dark:bg-neutral-800 dark:text-white
     ${sizeClasses[inputSize]} ${className}
@@ -45,12 +45,12 @@ const InputCustom: React.FC<IInputProps> = ({
         : "border-gray-300 focus:ring-blue-500 placeholder:text-gray-400"
     }
   `}
-  placeholder=" " // giữ floating label
-/>
+        placeholder=" " 
+      />
 
       {label && (
-      <label
-  className={`
+        <label
+          className={`
     absolute left-4 bg-white px-1 transition-all duration-200 ease-in-out
     pointer-events-none transform
     ${
@@ -68,10 +68,9 @@ const InputCustom: React.FC<IInputProps> = ({
     peer-[&:not(:placeholder-shown)]:text-xs
     peer-[&:not(:placeholder-shown)]:-translate-y-0
   `}
->
-  {label}
-</label>
-
+        >
+          {label}
+        </label>
       )}
 
       {isPassword && (
@@ -83,8 +82,6 @@ const InputCustom: React.FC<IInputProps> = ({
           {showPassword ? <FiEye className="w-5 h-5" /> : <FiEyeOff className="w-5 h-5" />}
         </button>
       )}
-
-      {/* {error && <p className="mt-1 text-sm text-red-500">{error}</p>} */}
     </div>
   );
 };
