@@ -1,6 +1,4 @@
 "use client";
-import { ChatWidget } from "@chat-widget/index";
+import MessagePage from "../page";
 
-export default function ChatPage() {
-  return <ChatWidget />;
-}
+export default MessagePage;
