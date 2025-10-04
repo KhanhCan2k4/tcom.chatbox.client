@@ -1,7 +1,7 @@
 export const MODES = [
   {
-    key: "chatbox",
-    name: "TCOM chatbox AI",
+    key: "chatbot",
+    name: "TCOM Chatbot AI",
     description: "Quick support with available resources",
   },
   {
