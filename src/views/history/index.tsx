@@ -1,5 +1,4 @@
 "use client";
-import logo from "@assets/message.png";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -11,7 +10,6 @@ import Icons from "@/constants/icons";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 import { useUser } from "@/providers/user-provider";
 import ChatList from "./chat/chat-list";
-import Button from "@/components/button";
 
 export default function HistoryView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -71,7 +69,7 @@ export default function HistoryView() {
     <div
       className={`h-screen relative flex flex-col transition-all duration-300 ease-in-out
     ${isHistoryOpen ? "w-full sm:w-[260px]" : "w-0 sm:w-12"} 
-    bg-gray-100 dark:bg-[#181818] z-50`}
+    bg-gray-100 z-50`}
     >
       {/* Header toggle */}
       <div className="menu pt-3 px-3 flex items-center justify-between">
@@ -79,7 +77,7 @@ export default function HistoryView() {
           <>
             <ToggleSidebar />
             <button
-              className="h-9 w-9 p-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700 
+              className="h-9 w-9 p-1 rounded hover:bg-gray-200
             flex items-center justify-center transition-colors cursor-e-resize"
               onClick={() => setIsHistoryOpen(false)}
             >
@@ -91,14 +89,11 @@ export default function HistoryView() {
 
       {/* Sidebar content */}
       {isHistoryOpen ? (
-        <>
-          <div className="ListItem px-3 py-2 space-y-1 ">
-            {sidebarActionsItem.slice(1).map((item, index) => (
-              <MenuItem key={index} icon={item.icon} name={item.name} onClick={item.action} />
-            ))}
-          </div>
-          <ChatList />
-        </>
+        <div className="ListItem px-3 py-2 space-y-1 ">
+          {sidebarActionsItem.slice(1).map((item, index) => (
+            <MenuItem key={index} icon={item.icon} name={item.name} onClick={item.action} />
+          ))}
+        </div>
       ) : (
         <>
           <button
@@ -114,7 +109,7 @@ export default function HistoryView() {
             {sidebarActionsItem.map((item, index) => (
               <div key={index} className="relative group flex justify-center">
                 <button
-                  className="p-2 rounded hover:bg-gray-200 dark:hover:bg-[#424242] 
+                  className="p-2 rounded hover:bg-gray-200 
                 dark:text-white transition-colors flex items-center justify-center"
                   onClick={item.action}
                 >
@@ -122,7 +117,7 @@ export default function HistoryView() {
                 </button>
                 <span
                   className="absolute left-full ml-2 top-1/2 -translate-y-1/2 whitespace-nowrap 
-                bg-gray-200 dark:bg-[#424242] dark:text-white text-sm px-1 py-1.5 rounded shadow 
+                bg-gray-200 text-sm px-1 py-1.5 rounded shadow 
                 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-50"
                 >
                   {item.name}
@@ -132,18 +127,19 @@ export default function HistoryView() {
           </div>
         </>
       )}
+      <ChatList isShown={isHistoryOpen} />
 
       <div
         className={`px-3 py-2 mt-auto
-    ${isHistoryOpen ? "border-t dark:border-gray-300/20 border-gray-300" : ""}
+    ${isHistoryOpen ? "border-t border-gray-300" : ""}
   `}
       >
         <button
           className={
             isHistoryOpen
               ? `profile w-full flex items-center justify-center rounded-xl py-2
-        transition-all duration-300 hover:bg-gray-300 dark:hover:bg-[#e9e4e4]
-        cursor-pointer ${isProfileModalOpen ? "bg-gray-200 dark:bg-[#232323]" : ""}`
+        transition-all duration-300 hover:bg-gray-300
+        cursor-pointer ${isProfileModalOpen ? "bg-gray-200" : ""}`
               : `rounded-full cursor-pointer`
           }
           onClick={handleProfileClick}
@@ -151,7 +147,7 @@ export default function HistoryView() {
           {isHistoryOpen ? (
             <>
               <UserItem name={user?.fullname + ""} />
-              <Icons.IoIosArrowUp className="mr-2 text-xl text-black dark:text-white" />
+              <Icons.IoIosArrowUp className="mr-2 text-xl text-black" />
             </>
           ) : (
             <Image
@@ -164,8 +160,6 @@ export default function HistoryView() {
           )}
         </button>
       </div>
-
-      {/* Modals */}
       <SearchModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
       <ProfileModal
         isOpen={isProfileModalOpen}

@@ -4,12 +4,12 @@ import { ChatAPI } from "@/apis/AChat";
 import { useRouter } from "next/navigation";
 import ModalCustom from "@/components/modal-custom";
 import { IChatHistoryItem } from "@/constants/interface";
-import { BiConversation } from "react-icons/bi";
 import { IoCloseOutline } from "react-icons/io5";
 import dayjs from "dayjs";
 import isToday from "dayjs/plugin/isToday";
 import { HighlightText } from "@/components/highlight-text";
 import HistorySearchListSkeleton from "../skeletons/history-search-skeleton-list";
+import Icons from "@/constants/icons";
 
 dayjs.extend(isToday);
 type TSearchModalProps = {
@@ -83,7 +83,7 @@ export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
       backdrop="blur-2xl"
       modalBackground="bg-transparent"
     >
-      <div className="w-full bg-white dark:bg-[#353535] rounded-2xl shadow-3xl border-1 border-gray-300 dark:border-gray-400 relative z-[1000] py-5">
+      <div className="w-full bg-white rounded-2xl shadow-3xl border-1 border-gray-300 relative z-[1000] py-5">
         {/* seach bar header*/}
         <div className="flex gap-2 items-center px-5 pb-5 border-b-1 border-gray-400 mb-3">
           <input
@@ -94,7 +94,7 @@ export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
           />
           <button
             onClick={onClose}
-            className="w-6 h-6 cursor-pointer rounded-full flex items-center justify-center dark:hover:bg-[#424242]"
+            className="w-6 h-6 cursor-pointer rounded-full flex items-center justify-center"
           >
             <IoCloseOutline size={20} />
           </button>
@@ -108,17 +108,17 @@ export default function SearchModal({ onClose, isOpen }: TSearchModalProps) {
                 <div
                   onClick={() => handleClickHistoryItem(item.id)}
                   key={index}
-                  className="px-3 py-2 hover:bg-gray-300 dark:hover:bg-[#424242] flex items-center justify-start gap-3 rounded-xl cursor-pointer mb-2"
+                  className="px-3 py-2 hover:bg-gray-100  flex items-center justify-start gap-3 rounded-xl cursor-pointer mb-2"
                 >
                   <div className="w-8 h-8">
-                    <BiConversation size={20} />
+                    <Icons.TbMessageChatbot size={25} />
                   </div>
 
                   <div>
                     <h5 className="text-[14px] break-all">
                       {HighlightText(item.title || "", searchText)}
                     </h5>
-                    <span className="text-[10px] dark:text-gray-300 text-gray-500">
+                    <span className="text-[10px] text-gray-500">
                       {date.isToday()
                         ? `Hôm nay lúc ${date.format("HH:mm")}`
                         : date.format("DD/MM/YYYY HH:mm")}{" "}

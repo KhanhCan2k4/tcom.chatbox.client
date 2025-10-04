@@ -36,8 +36,8 @@ export default function HistoryItem({
 
   const finishRename = (validValue: string | null) => {
     if (!validValue) {
-      setValue(title); // giữ lại tên cũ
-      onRenameDone?.(title); // báo về callback bằng tên cũ thay vì null
+      setValue(title);
+      onRenameDone?.(title);
     } else {
       setValue(validValue);
       onRenameDone?.(validValue);
@@ -52,7 +52,7 @@ export default function HistoryItem({
         type: "error",
         position: "top-center",
       });
-      finishRename(null); // ❌ invalid thì quay lại tên cũ
+      finishRename(null);
       return;
     }
     finishRename(trimmed);
@@ -68,10 +68,10 @@ export default function HistoryItem({
 
   return (
     <div
-      className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 hover:bg-gray-200 dark:hover:bg-[#424242]
-      ${isSelected || isActive ? "dark:bg-[#212121] bg-gray-300" : ""} 
+      className={`group flex items-center w-full py-3 rounded-lg text-sm transition-colors duration-200 hover:bg-gray-200
+      ${isSelected || isActive ? " bg-gray-200 shadow transition-shadow" : ""} 
     `}
-      onClick={onClick} // ✅ click vào bất kỳ chỗ nào trong vùng xanh lá đều gọi onClick
+      onClick={onClick}
     >
       {isRenaming ? (
         <div className="relative flex-1">
@@ -94,7 +94,7 @@ export default function HistoryItem({
           ${isSelected || isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"}
         `}
           onClick={(e) => {
-            e.stopPropagation(); // ✅ chặn click lan ra div cha
+            e.stopPropagation();
             onMore?.(e);
           }}
         >

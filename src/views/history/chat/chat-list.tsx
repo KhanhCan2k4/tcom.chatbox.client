@@ -3,14 +3,15 @@ import HistoryItem from "@/components/history-item";
 import { useChatBoxHistory } from "@/providers/chatbox-history-provider";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import ProfileModal from "../modals/profile-modal";
 import DeleteChatModal from "../modals/delete-chat-modal";
 import MoreModal from "../modals/more-modal";
-import SearchModal from "../modals/search-modal";
-import { TChatFilter } from "@/constants/types";
 import ChatsSkeleton from "../skeletons/chats-skeleton";
 
-export default function ChatList() {
+type ChatListProps = {
+  isShown?: boolean;
+};
+
+export default function ChatList({ isShown = true }: ChatListProps) {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [isModalDeleteOpen, setIsModalDeleteOpen] = useState(false);
   const { historyList, setHistoryList } = useChatBoxHistory();
@@ -30,6 +31,7 @@ export default function ChatList() {
     setSelectdChatAction(chatId);
     router.push(`/c/${chatId}`);
   };
+
   const handleMoreClick = (e: React.MouseEvent<HTMLButtonElement>, index: number) => {
     setSelectdChatAction(historyList[index].id);
     referenceEl.current = e.currentTarget;
@@ -49,6 +51,7 @@ export default function ChatList() {
       setRenamingId(null);
     }
   };
+
   const handleDelete = async (id: string) => {
     if (!isModalDeleteOpen) {
       setIsModalDeleteOpen(true);
@@ -109,9 +112,26 @@ export default function ChatList() {
     setCSelected(null);
     setSelectdChatAction(null);
   }, [chatId]);
+
+  useEffect(() => {
+    let timeId = undefined;
+    if (isShown) {
+      setIsLoading(true);
+      timeId = setTimeout(() => setIsLoading(false), 1000);
+    }
+
+    return () => {
+      clearTimeout(timeId);
+    };
+  }, [isShown]);
+
+  if (!isShown) {
+    return <></>;
+  }
+
   return (
     <>
-      <span className="font-bold mx-6">Chat History</span>
+      <span className="font-bold mx-6">Conversation History</span>
       <div className="history flex-1 overflow-y-auto py-1 px-3" onScroll={handleScroll}>
         <div className="name w-full rounded-lg flex items-center py-0.5 mb-2"></div>
         <div className="listItem space-y-1 cursor-pointer">
@@ -130,13 +150,18 @@ export default function ChatList() {
             );
           })}
 
-          {isLoading && <ChatsSkeleton />}
-          {!hasMore && (
-            <p className="text-[14px] text-gray-400 text-center">
-              {page === 1 && historyList.length === 0
-                ? "chat history empty"
-                : historyList.length > FETCH_HISTORY_SIZE && "out of data"}
-            </p>
+          {isLoading ? (
+            <ChatsSkeleton />
+          ) : (
+            !hasMore && (
+              <p className="text-[14px] text-gray-400 text-center">
+                <i>
+                  {page === 1 && historyList.length === 0
+                    ? "There is no conversations to display"
+                    : historyList.length > FETCH_HISTORY_SIZE && "Nothing more to load"}
+                </i>
+              </p>
+            )
           )}
         </div>
       </div>

@@ -139,7 +139,7 @@ function LoginContainers() {
             value={form.email}
             onChange={handleChange}
             onBlur={handleBlur}
-            error={error.email} 
+            error={error.email}
             className={`w-full h-12 sm:h-14 px-4 border rounded-3xl dark:bg-gray-900 ${
               error.email ? "border-red-500" : "border-gray-300"
             }`}
@@ -160,6 +160,7 @@ function LoginContainers() {
               error.password ? "border-red-500" : "border-gray-300"
             }`}
           />
+          {error.password && <p className="mt-1 text-sm text-red-500">{error.password}</p>}
         </div>
         {error.apiError && <p className="w-full text-red-500 text-sm">{error.apiError}</p>}
         <Button
