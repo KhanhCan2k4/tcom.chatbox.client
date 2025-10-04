@@ -38,9 +38,7 @@ export default function Header({ seletedMode, onSelectMode, chatId }: HeaderProp
                   transition={{ duration: 0.4, ease: "easeInOut" }}
                   className="absolute cursor-pointer top-5 left-0 min-w-80 rounded-xl shadow-xl mb-5 text-start bg-gray-100 overflow-hidden border-1 border-gray-300"
                 >
-                  <h4 className="text-gray-500 font-bold mb-3 px-4 pt-3">
-                    Choose mode conversation
-                  </h4>
+                  <h2 className="text-base font-bold mb-3 px-4 pt-3">Choose mode conversation</h2>
                   {MODES.map((mode, index) => (
                     <ModeItem
                       key={index}

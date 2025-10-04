@@ -23,7 +23,8 @@ function Greeting() {
           font-bold 
           bg-gradient-to-tr from-gray-500 via-blue-500 to-blue-800 
           bg-clip-text 
-          text-transparent 
+          text-transparent
+          py-2 
         "
       >
         {greeting},{" "}
