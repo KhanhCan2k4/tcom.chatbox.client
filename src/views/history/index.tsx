@@ -10,6 +10,7 @@ import Icons from "@/constants/icons";
 import { ToggleSidebar } from "@/components/toggle-sidebar";
 import { useUser } from "@/providers/user-provider";
 import ChatList from "./chat/chat-list";
+import { SearchIcon } from "@/constants/svgs";
 
 export default function HistoryView() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -34,7 +35,7 @@ export default function HistoryView() {
     {
       icon: (
         <div className="cursor-e-resize">
-          <Icons.LuPanelRightClose />
+          <Icons.LuPanelRightClose className="w-5 h-5" />
         </div>
       ),
       name: "Open",
@@ -43,7 +44,7 @@ export default function HistoryView() {
     {
       icon: (
         <div className="cursor-pointer">
-          <Icons.RiChatNewLine />
+          <Icons.TbMessageChatbot className="w-6 h-6 text-black-400" />
         </div>
       ),
       name: "Create New Conversation",
@@ -54,7 +55,7 @@ export default function HistoryView() {
     {
       icon: (
         <div className="cursor-pointer">
-          <Icons.BsSearch />
+          <SearchIcon className="relative w-5 h-5 text-black-400" />
         </div>
       ),
       name: "Search Conversation",

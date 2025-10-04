@@ -2,13 +2,14 @@ import { Mode } from "@/constants/enum";
 import Icons from "@/constants/icons";
 import URLS from "@/constants/urls";
 import { useAppProvider } from "@/providers/app-provider";
-import { cn } from "@/utils/util";
+import { useUser } from "@/providers/user-provider";
+import { cn, getFirstAndLast } from "@/utils/util";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 
 export function ToggleSidebar() {
   const { mode, setMode } = useAppProvider();
+  const { user } = useUser();
   const router = useRouter();
   const toggle = () => {
     if (mode === Mode.Bot) {
@@ -32,39 +33,25 @@ export function ToggleSidebar() {
         transition={{ type: "spring", stiffness: 300, damping: 25 }}
         className={cn(
           "absolute w-7 h-7 rounded-full shadow-md flex items-center justify-center",
-          mode === Mode.Bot
-            ? "left-1 bg-gradient-to-r from-blue-500 to-blue-600"
-            : "right-1 bg-gradient-to-r from-emerald-500 to-emerald-600"
+          mode === Mode.Bot ? "left-1" : "right-1"
         )}
       >
         {mode === Mode.Bot ? (
-          <Icons.Bot className="w-4 h-4 text-white" />
+          <Icons.TbMessageChatbot className="w-4 h-4 text-black" />
         ) : (
-          <Icons.User className="w-4 h-4 text-white" />
+          <img
+            src={`https://avatar.iran.liara.run/username?username=${getFirstAndLast(user?.fullname) || "U"}`}
+            alt={user?.fullname}
+            width={40}
+            height={40}
+            className="rounded-full"
+          />
         )}
       </motion.div>
 
       <div className="flex justify-between w-full text-xs font-semibold px-2 select-none">
-        <span
-          className={cn(
-            "transition-colors",
-            mode === Mode.Bot
-              ? "text-blue-600 dark:text-blue-400"
-              : "text-gray-500 dark:text-gray-400"
-          )}
-        >
-          {mode !== Mode.Bot && "Bot"}
-        </span>
-        <span
-          className={cn(
-            "transition-colors",
-            mode === Mode.Bot
-              ? "text-emerald-600 dark:text-emerald-400"
-              : "text-gray-500 dark:text-gray-400"
-          )}
-        >
-          {mode !== Mode.User && "User"}
-        </span>
+        <span className={"text-gray-500"}>{mode !== Mode.Bot && "Bot"}</span>
+        <span className={"text-gray-500"}>{mode !== Mode.User && "User"}</span>
       </div>
     </div>
   );

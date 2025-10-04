@@ -38,12 +38,17 @@ export default function ProfileModal({ onClose, position, isOpen }: TProfileModa
         <div className="px-2">
           <div className="w-full px-2 bg-white border-gray-200 border-1 dark:border-none dark:bg-[#353535] rounded-2xl p-2 shadow-3xl">
             <MenuItem
-              icon={<Icons.MdLockReset />}
+              icon={<Icons.MdLockReset className="w-5 h-5" />}
               name="Change Password"
               onClick={() => router.push(URLS.AUTH.CHANGE_PASSWORD)}
             />
 
-            <MenuItem type="danger" icon={<IoIosLogOut />} onClick={handleLogout} name="Logout" />
+            <MenuItem
+              type="danger"
+              icon={<IoIosLogOut className="w-5 h-5" />}
+              onClick={handleLogout}
+              name="Logout"
+            />
           </div>
         </div>
       </ModalCustom>
