@@ -18,9 +18,6 @@ import ToastCustom from "@/components/toast-custom";
 import { useToast } from "@/providers/toast-provider";
 import { TFetchChatBotCallbacks } from "@/constants/types";
 import Greeting from "../home/greeting";
-import ModeItem from "./mode-item";
-import { useUser } from "@/providers/user-provider";
-import { AnimatePresence, motion } from "framer-motion";
 import { MODES } from "@/constants/conversation-mode";
 
 interface IMessage {
@@ -44,7 +41,6 @@ export default function HomeView() {
   const { setHistoryList } = useChatBoxHistory();
   const searchParams = useSearchParams();
   const mode = searchParams.get("mode");
-  const { user } = useUser();
   const { addToast } = useToast();
   const DURATION_CHAT_NOT_EXTITS = 3000;
   const DELAY_TO_MESSAGES = 1000;
@@ -259,7 +255,7 @@ export default function HomeView() {
   const hasMessages = messages.length > 0;
   return (
     <div className="h-screen relative flex flex-col dark:bg-[#212121]">
-      <Header />
+      <Header seletedMode={seletedMode ?? ""} onSelectMode={handleSelectMode} chatId={chatId} />
       <div className="w-full">
         <div className="px-2 flex flex-col items-center justify-center w-full mx-auto">
           <div className="relative pt-12 h-[calc(90vh-80px)] flex flex-col w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl xl:max-w-3xl">
@@ -293,30 +289,6 @@ export default function HomeView() {
           >
             <div className="w-full text-center">
               {!chatId && !hasMessages && <Greeting />}
-              <AnimatePresence>
-                {!chatId && !hasMessages && user && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
-                    className="rounded-xl shadow-xl mb-5 text-start bg-[#f0f4f9] overflow-hidden border-1 border-gray-300"
-                  >
-                    <h4 className="text-gray-500 font-bold mb-3 px-4 pt-3">
-                      Choose mode conversation
-                    </h4>
-                    {MODES.map((mode, index) => (
-                      <ModeItem
-                        key={index}
-                        isActice={seletedMode === mode.key}
-                        onClick={() => handleSelectMode(mode.key)}
-                        name={mode.name}
-                        description={mode.description}
-                      />
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
               {seletedMode && (
                 <div className="px-2 lg:px-0">
                   <MessageInput
